@@ -2,9 +2,5 @@
   "sdk": {
     "version": "10.0.402",
     "rollForward": "latestFeature"
-  },
-  "msbuild-sdks":
-  {
-    "MSBuild.Sdk.Extras":"3.0.23"
   }
 }

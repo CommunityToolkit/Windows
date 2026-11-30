@@ -54,7 +54,6 @@ public sealed partial class AnimationBuilder
     /// </summary>
     private sealed record AnimationFactory<T>(
         string Property,
-#pragma warning restore CS0518 // Predefined type 'System.Runtime.CompilerServices.IsExternalInit' is not defined or imported
         T To,
         T? From,
         TimeSpan Delay,
@@ -258,7 +257,7 @@ public sealed partial class AnimationBuilder
             // IL_000b: unbox.any !!TValue
             // IL_0010: ret
             // =============================
-            // The key point is that the JIT (and AOT compilers such as .NET Native) can recognize this
+            // The key point is that the JIT (and AOT compilers such as NativeAOT) can recognize this
             // pattern and optimize the boxing away in case the types match. This is the case whenever
             // the generic arguments are value types, which due to generic types in .NET being reified
             // results in a completely different generic instantiation of the same method, making the

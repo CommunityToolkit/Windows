@@ -24,11 +24,6 @@
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Common" Version="8.2.1" />
 
-    <PackageReference Include="PolySharp" Version="1.13.1">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>
-
     <!-- TODO: We should figure out a better way to share internal helpers without duplication -->
     <!-- e.g. Animations is using ThrowIfNull helper... -->
     <InternalsVisibleTo Include="CommunityToolkit.WinUI.Animations" />

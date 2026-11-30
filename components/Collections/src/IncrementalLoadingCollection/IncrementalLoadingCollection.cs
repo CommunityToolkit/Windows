@@ -17,7 +17,6 @@ namespace CommunityToolkit.WinUI.Collections;
 /// <seealso cref="ISupportIncrementalLoading"/>
 #pragma warning disable CA1001 // Types that own disposable fields should be disposable
 #pragma warning disable CS8625 // Cannot convert null literal to non-nullable reference type.
-#pragma warning disable CS1061
 #pragma warning disable CS8619
 public class IncrementalLoadingCollection<TSource, IType> : ObservableCollection<IType>,
      ISupportIncrementalLoading
@@ -130,9 +129,7 @@ public class IncrementalLoadingCollection<TSource, IType> : ObservableCollection
     /// An <see cref="Action"/> that is called if an error occurs during data retrieval.
     /// </param>
     /// <seealso cref="IIncrementalSource{TSource}"/>
-#if NET8_0_OR_GREATER
     [System.Diagnostics.CodeAnalysis.RequiresUnreferencedCode("This constructor is not AOT compatible and will be removed in a future version.")]
-#endif
     [EditorBrowsable(EditorBrowsableState.Never)]
     [Obsolete("This constructor is not AOT compatible and will be removed in a future version. Use the other constructor and provide a source collection to use.")]
     public IncrementalLoadingCollection(int itemsPerPage = 20, Action onStartLoading = null, Action onEndLoading = null, Action<Exception> onError = null)
@@ -237,11 +234,7 @@ public class IncrementalLoadingCollection<TSource, IType> : ObservableCollection
                         throw t.Exception!;
                     }
 
-#if HAS_UNO
-                    if (t.IsCompleted && t.Status == TaskStatus.RanToCompletion)
-#else
                     if (t.IsCompletedSuccessfully)
-#endif
                     {
                         CurrentPageIndex += 1;
                     }
@@ -312,5 +305,4 @@ public class IncrementalLoadingCollection<TSource, IType> : ObservableCollection
 }
 #pragma warning restore CA1001 // Types that own disposable fields should be disposable
 #pragma warning restore CS8625 // Cannot convert null literal to non-nullable reference type.
-#pragma warning restore CS1061
 #pragma warning restore CS8619

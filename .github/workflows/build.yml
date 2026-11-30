@@ -205,13 +205,6 @@ jobs:
           name: build-logs-${{ matrix.multitarget }}-winui${{ matrix.winui }}
           path: ./**/*.*log
 
-      - name: Artifact - ILC Repro
-        uses: actions/upload-artifact@v4
-        if: ${{ (env.ENABLE_DIAGNOSTICS == 'true' || env.COREHOST_TRACE != '') && always() }}
-        with:
-          name: ilc-repro-${{ matrix.multitarget }}-winui${{ matrix.winui }}
-          path: ./*.zip
-
       # https://github.com/dorny/paths-filter#custom-processing-of-changed-files
       - name: Detect If any Dump Files
         id: detect-dump
