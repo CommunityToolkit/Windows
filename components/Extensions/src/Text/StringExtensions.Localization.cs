@@ -2,7 +2,7 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
-// TODO: Need to better understand how this works/maps on Uno between Uno.UI/Uno.WinUI
+// TODO: Need to better understand how this works/maps on Uno
 // Differences to understand with https://github.com/unoplatform/Uno.WindowsCommunityToolkit/blob/uno/CommunityToolkit.WinUI/Extensions/StringExtensions.cs
 #if WINAPPSDK && !HAS_UNO
 using Microsoft.Windows.ApplicationModel.Resources;

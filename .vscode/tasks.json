@@ -6,7 +6,7 @@
         {
             "label": "generateAllSolution",
             "type": "shell",
-            "command": "pwsh ./tooling/GenerateAllSolution.ps1",
+            "command": "pwsh ./tooling/GenerateAllSolution.ps1 -MultiTargets wasm -Launch $false",
             "group": "build"
         }
     ]

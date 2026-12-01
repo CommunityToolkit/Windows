@@ -1,7 +1,7 @@
 <!--
     WinUI 2 under UWP and WinUI 3 under WinAppSdk both use TargetFramework net*-windows10.*
     (use the 'IsUwp' and 'IsWinAppSdk' properties below to tell them apart)
-    However, under Uno-powered platforms, both WinUI 2 and 3 can share the same TargetFramework.
+    Uno-powered platforms use WinUI 3.
     
     MSBuild doesn't play nicely with this out of the box, so we've made it easy for you.
 
@@ -14,18 +14,13 @@
         <!-- <PackageReference Include="Microsoft.Toolkit.Uwp.UI.Controls.Primitives" Version="7.1.2"/> -->
     </ItemGroup>
 
-    <!-- WinUI 2 / Uno -->
-    <ItemGroup Condition="'$(IsUno)' == 'true' AND '$(WinUIMajorVersion)' == '2'">
-        <!-- <PackageReference Include="Uno.Microsoft.Toolkit.Uwp.UI.Controls.Primitives" Version="7.1.11"/> -->
-    </ItemGroup>
-
     <!-- WinUI 3 / WinAppSdk -->
     <ItemGroup Condition="'$(IsWinAppSdk)' == 'true'">
         <!-- <PackageReference Include="CommunityToolkit.WinUI.UI.Controls.Primitives" Version="7.1.2"/> -->
     </ItemGroup>
     
     <!-- WinUI 3 / Uno -->
-    <ItemGroup Condition="'$(IsUno)' == 'true' AND '$(WinUIMajorVersion)' == '3'">
+    <ItemGroup Condition="'$(IsUno)' == 'true'">
         <!-- <PackageReference Include="Uno.CommunityToolkit.WinUI.UI.Controls.Primitives" Version="7.1.100-dev.15.g12261e2626"/> -->
     </ItemGroup>
 </Project>

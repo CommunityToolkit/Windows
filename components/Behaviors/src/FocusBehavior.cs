@@ -2,9 +2,9 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
-#if WINDOWS_UWP || HAS_UNO && WINUI2
+#if WINDOWS_UWP
 using Windows.System;
-#elif WINDOWS_WINAPPSDK || HAS_UNO && WINUI3
+#elif WINAPPSDK
 using Microsoft.UI.Dispatching;
 #endif
 
