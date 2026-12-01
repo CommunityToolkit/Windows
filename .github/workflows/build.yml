@@ -288,6 +288,7 @@ jobs:
 
       # See the matching step in the build job.
       - name: Remove .NET SDKs newer than global.json
+        if: ${{ matrix.winui == '3' }}
         shell: pwsh
         run: |
           $selected = [System.Management.Automation.SemanticVersion](dotnet --version)
@@ -297,6 +298,7 @@ jobs:
           dotnet --list-sdks
 
       - name: Run Uno Check to Install Dependencies
+        if: ${{ matrix.winui == '3' }}
         run: >
           dotnet tool run uno-check
           --ci
