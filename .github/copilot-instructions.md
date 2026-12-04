@@ -1,6 +1,6 @@
 # Copilot instructions: Windows Community Toolkit
 
-Stable WinUI components (`components/<Name>/{src,samples,tests}`) shipped as `CommunityToolkit.Uwp.*` (UWP, WinUI 2) and `CommunityToolkit.WinUI.*` (Windows App SDK and Uno, WinUI 3) NuGet packages. The build system, sample/test heads, generators and scripts live in the `tooling/` git submodule; this repo is the consumer layout they are designed for, so tooling scripts run in place here. New features start in Windows Community Toolkit Labs (`CommunityToolkit/Labs-Windows`); this repo takes fixes and components migrated from Labs (the PR template asks for a link to the migration approval).
+Stable WinUI components (`components/<Name>/{src,samples,tests}`) shipped as `CommunityToolkit.Uwp.*` (UWP, WinUI 2), `CommunityToolkit.WinUI.*` (Windows App SDK, WinUI 3) and `CommunityToolkit.Uno.*` (Uno Platform) NuGet packages: each UI framework has its own set, packed separately, and a package never mixes target frameworks of different UI frameworks. The build system, sample/test heads, generators and scripts live in the `tooling/` git submodule; this repo is the consumer layout they are designed for, so tooling scripts run in place here. New features start in Windows Community Toolkit Labs (`CommunityToolkit/Labs-Windows`); this repo takes fixes and components migrated from Labs (the PR template asks for a link to the migration approval).
 
 ## Tooling docs (not auto-loaded)
 Copilot only loads `.github` from this repo root, so read these explicitly:
