@@ -4,7 +4,8 @@
   </ItemGroup>
 
   <PropertyGroup>
-    <CommonTags>$(CommonTags);UWP;WinUI;Uno;Platform;WindowsAppSDK;WASDK;WinAppSDK;Universal</CommonTags>
+    <CommonTags>$(CommonTags);UWP;WinUI;Platform;WindowsAppSDK;WASDK;WinAppSDK;Universal</CommonTags>
+    <CommonTags Condition="'$(PackageIdVariant)' == 'WinUI'">$(CommonTags);Uno</CommonTags>
     <PackageTags Condition="'$(PackageTags)' != ''">$(CommonTags);$(PackageTags)</PackageTags>
     <PackageTags Condition="'$(PackageTags)' == ''">$(CommonTags)</PackageTags>
   </PropertyGroup>
@@ -13,13 +14,6 @@
     <None Include="$(RepositoryDirectory)icon.png" Pack="true" PackagePath="\" />
     <None Include="$(RepositoryDirectory)License.md" Pack="true" PackagePath="\" />
     <!--<None Include="$(RepositoryDirectory)ThirdPartyNotices.txt" Pack="true" PackagePath="\" />-->
-  </ItemGroup>
-
-  <ItemGroup>
-    <SlnGenSolutionItem Include="$(MSBuildThisFileDirectory).editorconfig" />
-    <SlnGenSolutionItem Include="$(MSBuildThisFileDirectory)settings.xamlstyler" />
-    <SlnGenSolutionItem Include="$(MSBuildThisFileDirectory)*.md" />
-    <SlnGenSolutionItem Include="$(MSBuildThisFileDirectory)tooling\GlobalUsings*.cs" />
   </ItemGroup>
 
 </Project>

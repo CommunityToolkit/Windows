@@ -65,7 +65,8 @@ git clone --recurse-submodules https://github.com/CommunityToolkit/Windows.git
 ```
 
 ### 3. Run build scripts & open solution
-- Run `dotnet tool restore` from the project root to install SlnGen
+- Run `dotnet tool restore` from the project root to install the .NET tools used by the build scripts
+- Run `tooling\GenerateAllSolution.ps1` from the project root to generate `CommunityToolkit.AllComponents.slnx` (opening `.slnx` files requires Visual Studio 2022 17.13 or later, or the .NET 9 SDK or later)
 - Run build scripts from the [Developer Command Prompt for Visual Studio](https://learn.microsoft.com/visualstudio/ide/reference/command-prompt-powershell) or from elsewhere after adding `MSBuild.exe` to your PATH
 
 
@@ -83,8 +84,8 @@ NuGet is a standard package manager for .NET applications which is built into Vi
 
 There are now two sets of packages for each component:
 
-- `CommunityToolkit.Uwp.*` for UWP + WinUI 2 or Uno.UI
-- `CommunityToolkit.WinUI.*` for Windows App SDK + WinUI 3 or Uno.WinUI
+- `CommunityToolkit.Uwp.*` for UWP + WinUI 2
+- `CommunityToolkit.WinUI.*` for Windows App SDK + WinUI 3 or Uno.WinUI (Uno Platform apps should use these packages)
 
 
 ## 💠 Principles

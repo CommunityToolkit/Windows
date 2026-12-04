@@ -5,7 +5,7 @@
 		}
 	],
 	"settings": {
-		"omnisharp.defaultLaunchSolution": "CommunityToolkit.AllComponents.sln",
+		"omnisharp.defaultLaunchSolution": "CommunityToolkit.AllComponents.slnx",
 		"omnisharp.disableMSBuildDiagnosticWarning": true,
 		"omnisharp.enableRoslynAnalyzers": true,
 		"omnisharp.useGlobalMono": "never",
