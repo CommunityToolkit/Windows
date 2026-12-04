@@ -13,7 +13,9 @@ This package contains the following controls in the `CommunityToolkit.WinUI.Cont
 
 If you're developing with _UWP/WinUI 2_ you should be using the `CommunityToolkit.Uwp.Controls.TokenizingTextBox` package.
 
-If you're developing with _WindowsAppSDK/WinUI 3 or Uno.WinUI_ you should be using the `CommunityToolkit.WinUI.Controls.TokenizingTextBox` package.
+If you're developing with _WindowsAppSDK/WinUI 3_ you should be using the `CommunityToolkit.WinUI.Controls.TokenizingTextBox` package.
+
+If you're developing with _Uno Platform (Uno.WinUI)_ you should be using the `CommunityToolkit.Uno.Controls.TokenizingTextBox` package.
 
 ## WinUI Resources (UWP)
 

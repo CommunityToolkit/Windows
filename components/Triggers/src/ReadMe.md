@@ -20,7 +20,9 @@ This package contains the following triggers in the `CommunityToolkit.WinUI` nam
 
 If you're developing with _UWP/WinUI 2_ you should be using the `CommunityToolkit.Uwp.Triggers` package.
 
-If you're developing with _WindowsAppSDK/WinUI 3 or Uno.WinUI_ you should be using the `CommunityToolkit.WinUI.Triggers` package.
+If you're developing with _WindowsAppSDK/WinUI 3_ you should be using the `CommunityToolkit.WinUI.Triggers` package.
+
+If you're developing with _Uno Platform (Uno.WinUI)_ you should be using the `CommunityToolkit.Uno.Triggers` package.
 
 ## WinUI Resources (UWP)
 
