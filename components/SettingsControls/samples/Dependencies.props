@@ -1,6 +1,6 @@
 <!--
-    WinUI 2 under UWP uses TargetFramework uap10.0.*
-    WinUI 3 under WinAppSdk uses TargetFramework net6.0-windows10.*
+    WinUI 2 under UWP and WinUI 3 under WinAppSdk both use TargetFramework net*-windows10.*
+    (use the 'IsUwp' and 'IsWinAppSdk' properties below to tell them apart)
     However, under Uno-powered platforms, both WinUI 2 and 3 can share the same TargetFramework.
     
     MSBuild doesn't play nicely with this out of the box, so we've made it easy for you.

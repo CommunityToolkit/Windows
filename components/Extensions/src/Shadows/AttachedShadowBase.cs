@@ -179,15 +179,10 @@ public abstract partial class AttachedShadowBase : DependencyObject, IAttachedSh
     /// <inheritdoc/>
     public IEnumerable<AttachedShadowElementContext> EnumerateElementContexts()
     {
-#if !NETSTANDARD2_0
         foreach (var kvp in ShadowElementContextTable)
         {
             yield return kvp.Value;
         }
-#else
-        // TODO: If Uno supports composition, we also need a ConditionalWeakTable polyfill...
-        return Enumerable.Empty<AttachedShadowElementContext>();
-#endif
     }
 
     /// <summary>
@@ -201,7 +196,6 @@ public abstract partial class AttachedShadowBase : DependencyObject, IAttachedSh
 
     private void CallPropertyChangedForEachElement(DependencyProperty property, object oldValue, object newValue)
     {
-#if !NETSTANDARD2_0
         foreach (var context in ShadowElementContextTable)
         {
             if (context.Value.IsInitialized)
@@ -209,7 +203,6 @@ public abstract partial class AttachedShadowBase : DependencyObject, IAttachedSh
                 OnPropertyChanged(context.Value, property, oldValue, newValue);
             }
         }
-#endif
     }
 
     /// <summary>
