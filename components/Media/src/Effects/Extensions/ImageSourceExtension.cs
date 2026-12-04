@@ -14,7 +14,7 @@ public sealed partial class ImageSourceExtension : ImageSourceBaseExtension
     /// <inheritdoc/>
     protected override object ProvideValue()
     {
-        default(ArgumentNullException).ThrowIfNull(Uri);
+        ArgumentNullException.ThrowIfNull(Uri);
         return PipelineBuilder.FromImage(Uri, DpiMode, CacheMode);
     }
 }

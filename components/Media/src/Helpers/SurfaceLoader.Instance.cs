@@ -155,7 +155,7 @@ public sealed partial class SurfaceLoader : IDisposable
     /// <returns><see cref="CompositionDrawingSurface"/></returns>
     public async Task<CompositionDrawingSurface> LoadFromUri(Uri uri, Size sizeTarget)
     {
-        default(ArgumentNullException).ThrowIfNull(compositionDevice);
+        ArgumentNullException.ThrowIfNull(compositionDevice);
 
         var bitmap = await CanvasBitmap.LoadAsync(canvasDevice, uri);
         var sizeSource = bitmap.Size;
@@ -190,7 +190,7 @@ public sealed partial class SurfaceLoader : IDisposable
     /// <returns><see cref="CompositionDrawingSurface"/></returns>
     public CompositionDrawingSurface LoadText(string text, Size sizeTarget, CanvasTextFormat textFormat, Color textColor, Color bgColor)
     {
-        default(ArgumentNullException).ThrowIfNull(compositionDevice);
+        ArgumentNullException.ThrowIfNull(compositionDevice);
 
         var surface = compositionDevice.CreateDrawingSurface(
             sizeTarget,
@@ -215,7 +215,7 @@ public sealed partial class SurfaceLoader : IDisposable
     /// <returns><see cref="CompositionDrawingSurface"/></returns>
     public async Task<CompositionDrawingSurface> LoadFromUri(Uri uri, Size sizeTarget, LoadTimeEffectHandler loadEffectHandler)
     {
-        default(ArgumentNullException).ThrowIfNull(compositionDevice);
+        ArgumentNullException.ThrowIfNull(compositionDevice);
 
         if (loadEffectHandler != null)
         {
