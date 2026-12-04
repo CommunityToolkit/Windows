@@ -23,7 +23,7 @@ public partial class FontIconExtension : TextIconExtension
     /// <inheritdoc/>
     protected override object ProvideValue()
     {
-        default(ArgumentNullException).ThrowIfNull(Glyph);
+        ArgumentNullException.ThrowIfNull(Glyph);
 
         var fontIcon = new FontIcon
         {

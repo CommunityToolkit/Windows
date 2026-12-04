@@ -91,7 +91,7 @@ public abstract class Animation<TValue, TKeyFrame> : Animation
     /// <inheritdoc/>
     public override AnimationBuilder AppendToBuilder(AnimationBuilder builder, TimeSpan? delayHint, TimeSpan? durationHint, EasingType? easingTypeHint, EasingMode? easingModeHint)
     {
-        default(ArgumentNullException).ThrowIfNull(ExplicitTarget);
+        ArgumentNullException.ThrowIfNull(ExplicitTarget);
 
         return builder.NormalizedKeyFrames<TKeyFrame, (Animation<TValue, TKeyFrame> This, EasingType? EasingTypeHint, EasingMode? EasingModeHint)>(
             property: ExplicitTarget,

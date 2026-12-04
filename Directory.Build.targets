@@ -1,8 +1,4 @@
 <Project>
-  <ItemGroup Condition="'$(Configuration)' == 'Release'">
-    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="1.1.1" PrivateAssets="All" />
-  </ItemGroup>
-
   <PropertyGroup>
     <CommonTags>$(CommonTags);UWP;WinUI;Platform;WindowsAppSDK;WASDK;WinAppSDK;Universal</CommonTags>
     <CommonTags Condition="'$(PackageIdVariant)' == 'WinUI'">$(CommonTags);Uno</CommonTags>

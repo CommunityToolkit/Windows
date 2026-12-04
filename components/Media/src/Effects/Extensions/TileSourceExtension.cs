@@ -15,7 +15,7 @@ public sealed partial class TileSourceExtension : ImageSourceBaseExtension
     /// <inheritdoc/>
     protected override object ProvideValue()
     {
-        default(ArgumentNullException).ThrowIfNull(Uri);
+        ArgumentNullException.ThrowIfNull(Uri);
         return PipelineBuilder.FromTiles(Uri, DpiMode, CacheMode);
     }
 }

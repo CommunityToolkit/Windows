@@ -8,7 +8,7 @@
       never loads WinUI. Keeping it platform-agnostic means the staleness check can run as a
       fast standalone CI job instead of waiting on the Uno/WinUI build matrix.
     -->
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>CommunityToolkit.SampleIndex</RootNamespace>
     <AssemblyName>CommunityToolkit.SampleIndexExporter</AssemblyName>
     <Nullable>enable</Nullable>

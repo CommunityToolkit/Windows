@@ -9,6 +9,15 @@
   <!-- Sets this up as a toolkit component's sample project -->
   <Import Project="$(ToolingDirectory)\ToolkitComponent.SampleProject.props" />
 
+  <!--
+    The Uno XAML generator emits code calling Microsoft.Xaml.Interactivity behaviors/actions, which are annotated with RequiresUnreferencedCode (IL2026).
+    The iOS and Mac Catalyst SDKs always enable the trim analyzer, so this is an error in Release. Same suppression the tooling sample app heads use.
+    TODO: Remove once Uno fixes the generated code or Interactivity package annotations.
+  -->
+  <PropertyGroup Condition="'$(IsiOS)' == 'true' OR '$(IsMacOS)' == 'true'">
+    <NoWarn>$(NoWarn);IL2026</NoWarn>
+  </PropertyGroup>
+
   <ItemGroup>
     <ProjectReference Include="$(ToolkitExtensionsSourceProject)"></ProjectReference>
   </ItemGroup>
