@@ -7,7 +7,12 @@ namespace TokenizingTextBoxExperiment.Samples;
 /// <summary>
 /// Sample of strongly-typed data for <see cref="CommunityToolkit.WinUI.Controls.TokenizingTextBox"/>.
 /// </summary>
-public class SampleDataType
+#if WINDOWS_UWP || WINDOWS_WINAPPSDK
+// Bound with '{Binding}' and 'TextMemberPath' (which can't use x:Bind), so it needs
+// a trimming and AOT safe 'ICustomPropertyProvider' implementation.
+[WinRT.GeneratedBindableCustomProperty]
+#endif
+public partial class SampleDataType
 {
     /// <summary>
     /// Gets or sets symbol to display.
