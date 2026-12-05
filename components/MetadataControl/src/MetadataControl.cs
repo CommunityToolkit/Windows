@@ -8,6 +8,7 @@ using Microsoft.UI.Xaml.Documents;
 #else
 using Windows.UI.Xaml.Documents;
 #endif
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Controls;
 
@@ -99,11 +100,13 @@ public sealed partial class MetadataControl : Control
     /// </summary>
     public Style TextBlockStyle
     {
+        [DynamicWindowsRuntimeCast(typeof(Style))]
         get => (Style)GetValue(TextBlockStyleProperty);
         set => SetValue(TextBlockStyleProperty, value);
     }
 
     /// <inheritdoc/>
+    [DynamicWindowsRuntimeCast(typeof(TextBlock))]
     protected override void OnApplyTemplate()
     {
         _textContainer = GetTemplateChild(TextContainerPart) as TextBlock;

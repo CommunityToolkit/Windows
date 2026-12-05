@@ -15,6 +15,7 @@ using Windows.UI.Composition;
 using Windows.UI.Xaml.Hosting;
 using Windows.UI.Xaml.Shapes;
 #endif
+using WinRT;
 
 namespace CommunityToolkit.WinUI;
 
@@ -81,6 +82,7 @@ public sealed class AttachedDropShadow : AttachedShadowBase
     /// </summary>
     public FrameworkElement CastTo
     {
+        [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
         get { return (FrameworkElement)GetValue(CastToProperty); }
         set { SetValue(CastToProperty, value); }
     }
@@ -93,6 +95,8 @@ public sealed class AttachedDropShadow : AttachedShadowBase
 
     private ContainerVisual? _container;
 
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+    [DynamicWindowsRuntimeCast(typeof(ContainerVisual))]
     private static void OnCastToPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         if (d is AttachedDropShadow shadow)
@@ -212,6 +216,7 @@ public sealed class AttachedDropShadow : AttachedShadowBase
         CastToElement_SizeChanged(null, null);
     }
 
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     private void Element_VisibilityChanged(DependencyObject sender, DependencyProperty dp)
     {
         if (sender is FrameworkElement element
@@ -238,6 +243,9 @@ public sealed class AttachedDropShadow : AttachedShadowBase
     }
 
     /// <inheritdoc/>
+    [DynamicWindowsRuntimeCast(typeof(Image))]
+    [DynamicWindowsRuntimeCast(typeof(Shape))]
+    [DynamicWindowsRuntimeCast(typeof(TextBlock))]
     protected override CompositionBrush? GetShadowMask(AttachedShadowElementContext context)
     {
         CompositionBrush? mask = null;
@@ -338,6 +346,7 @@ public sealed class AttachedDropShadow : AttachedShadowBase
         source.StartAnimation("Size", bindSizeAnimation);
     }
 
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     private void CustomMaskedElement_Loaded(object sender, RoutedEventArgs e)
     {
         if (sender is FrameworkElement element && GetElementContext(element) is AttachedShadowElementContext context)

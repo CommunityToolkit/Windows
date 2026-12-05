@@ -9,6 +9,7 @@ using Windows.UI.Composition;
 using Windows.UI.Xaml.Hosting;
 #endif
 using Windows.ApplicationModel;
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Animations;
 
@@ -60,6 +61,7 @@ public static class ItemsReorderAnimation
     /// </summary>
     /// <param name="d">The target object the property was changed for.</param>
     /// <param name="e">The <see cref="DependencyPropertyChangedEventArgs"/> instance for the current event.</param>
+    [DynamicWindowsRuntimeCast(typeof(ListViewBase))]
     private static void OnDurationChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         if (DesignMode.DesignModeEnabled)
@@ -84,6 +86,7 @@ public static class ItemsReorderAnimation
     /// </summary>
     /// <param name="listView">The target <see cref="ListViewBase"/> instance.</param>
     /// <param name="duration">The duration of the animation.</param>
+    [DynamicWindowsRuntimeCast(typeof(ImplicitAnimationCollection))]
     private static void AssignReorderAnimation(ListViewBase listView, TimeSpan duration)
     {
         Compositor compositor = ElementCompositionPreview.GetElementVisual(listView).Compositor;
@@ -121,6 +124,7 @@ public static class ItemsReorderAnimation
     /// </summary>
     /// <param name="sender">The sender <see cref="ListViewBase"/> instance.</param>
     /// <param name="args">The <see cref="ContainerContentChangingEventArgs"/> instance for the current container change.</param>
+    [DynamicWindowsRuntimeCast(typeof(ImplicitAnimationCollection))]
     private static void OnContainerContentChanging(ListViewBase sender, ContainerContentChangingEventArgs args)
     {
         if (args.InRecycleQueue)

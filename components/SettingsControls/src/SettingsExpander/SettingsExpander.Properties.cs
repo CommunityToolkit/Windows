@@ -2,6 +2,8 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using WinRT;
+
 namespace CommunityToolkit.WinUI.Controls;
 
 [ContentProperty(Name = nameof(Content))]
@@ -96,6 +98,7 @@ public partial class SettingsExpander
     /// </summary>
     public IconElement HeaderIcon
     {
+        [DynamicWindowsRuntimeCast(typeof(IconElement))]
         get => (IconElement)GetValue(HeaderIconProperty);
         set => SetValue(HeaderIconProperty, value);
     }
@@ -114,6 +117,7 @@ public partial class SettingsExpander
     /// </summary>
     public UIElement ItemsHeader
     {
+        [DynamicWindowsRuntimeCast(typeof(UIElement))]
         get => (UIElement)GetValue(ItemsHeaderProperty);
         set => SetValue(ItemsHeaderProperty, value);
     }
@@ -123,6 +127,7 @@ public partial class SettingsExpander
     /// </summary>
     public UIElement ItemsFooter
     {
+        [DynamicWindowsRuntimeCast(typeof(UIElement))]
         get => (UIElement)GetValue(ItemsFooterProperty);
         set => SetValue(ItemsFooterProperty, value);
     }

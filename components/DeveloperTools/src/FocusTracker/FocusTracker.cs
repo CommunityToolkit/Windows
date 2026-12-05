@@ -2,6 +2,8 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using WinRT;
+
 namespace CommunityToolkit.WinUI.DeveloperTools;
 
 //// <summary>
@@ -63,6 +65,7 @@ public partial class FocusTracker : Control
     /// <summary>
     /// Update the visual state of the control when its template is changed.
     /// </summary>
+    [DynamicWindowsRuntimeCast(typeof(TextBlock))]
     protected override void OnApplyTemplate()
     {
         controlName = GetTemplateChild(PartControlName) as TextBlock;
@@ -71,6 +74,7 @@ public partial class FocusTracker : Control
         controlFirstParentWithName = GetTemplateChild(PartControlFirstParentWithName) as TextBlock;
     }
 
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     private void Start()
     {
         // Get currently focused control once when we start
@@ -99,6 +103,7 @@ public partial class FocusTracker : Control
         ClearContent();
     }
 
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     private void FocusManager_GotFocus(object sender, FocusManagerGotFocusEventArgs e)
     {
         if (e.NewFocusedElement is FrameworkElement element)
@@ -160,6 +165,7 @@ public partial class FocusTracker : Control
         }
     }
 
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     private FrameworkElement? FindVisualAscendantWithName(FrameworkElement element)
     {
         var parent = VisualTreeHelper.GetParent(element) as FrameworkElement;

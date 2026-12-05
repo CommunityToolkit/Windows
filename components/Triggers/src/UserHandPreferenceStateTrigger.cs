@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for more information.
 
 using Windows.UI.ViewManagement;
+using WinRT;
 
 namespace CommunityToolkit.WinUI;
 /// <summary>
@@ -35,6 +36,7 @@ public class UserHandPreferenceStateTrigger : StateTriggerBase
     /// <value>A value from the <see cref="HandPreference"/> enum.</value>
     public HandPreference HandPreference
     {
+        [DynamicWindowsRuntimeCast(typeof(HandPreference))]
         get { return (HandPreference)GetValue(HandPreferenceProperty); }
         set { SetValue(HandPreferenceProperty, value); }
     }
@@ -45,6 +47,7 @@ public class UserHandPreferenceStateTrigger : StateTriggerBase
     public static readonly DependencyProperty HandPreferenceProperty =
         DependencyProperty.Register(nameof(HandPreference), typeof(HandPreference), typeof(UserHandPreferenceStateTrigger), new PropertyMetadata(HandPreference.RightHanded, OnHandPreferencePropertyChanged));
 
+    [DynamicWindowsRuntimeCast(typeof(HandPreference))]
     private static void OnHandPreferencePropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         var obj = (UserHandPreferenceStateTrigger)d;

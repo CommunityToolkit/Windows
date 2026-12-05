@@ -5,6 +5,7 @@
 using CommunityToolkit.Tests;
 using CommunityToolkit.WinUI.Controls;
 using Windows.UI;
+using WinRT;
 
 namespace TokenizingTextBoxTests;
 
@@ -13,6 +14,7 @@ public class Test_TokenizingTextBox_General : VisualUITestBase
 {
     [TestCategory("Test_TokenizingTextBox_General")]
     [TestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public async Task Test_ClearTokens()
     {
         await App.DispatcherQueue.EnqueueAsync(async () =>
@@ -59,6 +61,7 @@ public class Test_TokenizingTextBox_General : VisualUITestBase
 
     [TestCategory("Test_TokenizingTextBox_General")]
     [TestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public async Task Test_ClearTokenCancel()
     {
         await App.DispatcherQueue.EnqueueAsync(async () =>
@@ -104,6 +107,7 @@ public class Test_TokenizingTextBox_General : VisualUITestBase
 
     [TestCategory("Test_TokenizingTextBox_General")]
     [TestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public async Task Test_MaximumTokens()
     {
         await App.DispatcherQueue.EnqueueAsync(async () =>
@@ -163,6 +167,9 @@ $@"<Page
     [DataTestMethod]
     [DataRow(0)]
     [DataRow(3)]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+    [DynamicWindowsRuntimeCast(typeof(TextBlock))]
+    [DynamicWindowsRuntimeCast(typeof(SolidColorBrush))]
     public async Task Test_TokenCounterForegroundFollowsLocalTheme(int initialTokens)
     {
         await App.DispatcherQueue.EnqueueAsync(async () =>
@@ -251,6 +258,7 @@ $@"<Page
 
     [TestCategory("Test_TokenizingTextBox_General")]
     [TestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public async Task Test_SetInitialText()
     {
         await App.DispatcherQueue.EnqueueAsync(async () =>
@@ -287,6 +295,7 @@ $@"<Page
 
     [TestCategory("Test_TokenizingTextBox_General")]
     [TestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public async Task Test_ChangeText()
     {
         await App.DispatcherQueue.EnqueueAsync(async () =>
@@ -332,6 +341,7 @@ $@"<Page
 
     [TestCategory("Test_TokenizingTextBox_General")]
     [TestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public async Task Test_ClearText()
     {
         await App.DispatcherQueue.EnqueueAsync(async () =>
@@ -375,6 +385,7 @@ $@"<Page
 
     [TestCategory("Test_TokenizingTextBox_General")]
     [TestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public async Task Test_SetInitialTextWithDelimiter()
     {
         await App.DispatcherQueue.EnqueueAsync(async () =>
@@ -414,6 +425,7 @@ $@"<Page
 
     [TestCategory("Test_TokenizingTextBox_General")]
     [TestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public async Task Test_SetInitialTextWithDelimiterAll()
     {
         await App.DispatcherQueue.EnqueueAsync(async () =>

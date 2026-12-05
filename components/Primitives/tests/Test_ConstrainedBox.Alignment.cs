@@ -4,6 +4,7 @@
 
 using CommunityToolkit.Tests;
 using CommunityToolkit.WinUI.Controls;
+using WinRT;
 
 namespace PrimitivesTests;
 
@@ -25,6 +26,9 @@ public partial class Test_ConstrainedBox : VisualUITestBase
     [DataRow("Center", 75, "Bottom", 100, DisplayName = "CenterBottom")]
     [DataRow("Left", 0, "Bottom", 100, DisplayName = "LeftBottom")]
     [DataRow("Center", 75, "Center", 50, DisplayName = "CenterCenter")]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+    [DynamicWindowsRuntimeCast(typeof(Grid))]
+    [DynamicWindowsRuntimeCast(typeof(Border))]
     public async Task Test_ConstrainedBox_Alignment_Aspect(string horizontalAlignment, int expectedLeft, string verticalAlignment, int expectedTop)
     {
         await App.DispatcherQueue.EnqueueAsync(async () =>

@@ -2,6 +2,8 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using WinRT;
+
 namespace CommunityToolkit.WinUI;
 
 /// <summary>
@@ -115,6 +117,7 @@ public class ControlSizeTrigger : StateTriggerBase
     /// </summary>
     public FrameworkElement TargetElement
     {
+        [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
         get => (FrameworkElement)GetValue(TargetElementProperty);
         set => SetValue(TargetElementProperty, value);
     }
@@ -136,6 +139,7 @@ public class ControlSizeTrigger : StateTriggerBase
     /// </summary>
     public bool IsActive { get; private set; }
 
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     private static void OnTargetElementPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         ((ControlSizeTrigger)d).UpdateTargetElement((FrameworkElement)e.OldValue, (FrameworkElement)e.NewValue);

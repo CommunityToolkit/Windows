@@ -11,6 +11,7 @@ using Windows.UI.Composition;
 using Windows.UI.Xaml.Hosting;
 using ListViewBase = Windows.UI.Xaml.Controls.ListViewBase;
 #endif
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Behaviors.Internal;
 
@@ -173,6 +174,8 @@ public abstract class HeaderBehaviorBase : BehaviorBase<FrameworkElement>
         AssignAnimation();
     }
 
+    [DynamicWindowsRuntimeCast(typeof(ScrollViewer))]
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     private void ScrollViewer_GotFocus(object sender, RoutedEventArgs e)
     {
         var scroller = (ScrollViewer)sender;

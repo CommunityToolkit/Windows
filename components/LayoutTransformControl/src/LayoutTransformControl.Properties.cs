@@ -2,6 +2,8 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using WinRT;
+
 namespace CommunityToolkit.WinUI.Controls;
 
 /// <summary>
@@ -18,6 +20,7 @@ public partial class LayoutTransformControl : Control
     /// </remarks>
     public FrameworkElement? Child
     {
+        [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
         get { return (FrameworkElement)GetValue(ChildProperty); }
         set { SetValue(ChildProperty, value); }
     }
@@ -37,6 +40,7 @@ public partial class LayoutTransformControl : Control
     /// </summary>
     /// <param name="o">The source of the event.</param>
     /// <param name="e">Information about the event.</param>
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     private static void ChildChanged(DependencyObject o, DependencyPropertyChangedEventArgs e)
     {
         ((LayoutTransformControl)o).OnChildChanged((FrameworkElement)e.NewValue);
@@ -73,6 +77,7 @@ public partial class LayoutTransformControl : Control
     public Transform Transform
 #pragma warning restore CS0114 // Member does not hide an inherited member; new keyword is not required
     {
+        [DynamicWindowsRuntimeCast(typeof(Transform))]
         get { return (Transform)GetValue(TransformProperty); }
         set { SetValue(TransformProperty, value); }
     }
@@ -92,6 +97,7 @@ public partial class LayoutTransformControl : Control
     /// </summary>
     /// <param name="o">The source of the event.</param>
     /// <param name="e">Information about the event.</param>
+    [DynamicWindowsRuntimeCast(typeof(Transform))]
     private static void TransformChanged(DependencyObject o, DependencyPropertyChangedEventArgs e)
     {
         ((LayoutTransformControl)o).OnTransformChanged(
@@ -133,6 +139,11 @@ public partial class LayoutTransformControl : Control
         _transformPropertyChangeEventSources.Remove(transform);
     }
 
+    [DynamicWindowsRuntimeCast(typeof(TransformGroup))]
+    [DynamicWindowsRuntimeCast(typeof(RotateTransform))]
+    [DynamicWindowsRuntimeCast(typeof(ScaleTransform))]
+    [DynamicWindowsRuntimeCast(typeof(SkewTransform))]
+    [DynamicWindowsRuntimeCast(typeof(MatrixTransform))]
     private void SubscribeToTransformPropertyChanges(Transform transform)
     {
         var transformGroup = transform as TransformGroup;

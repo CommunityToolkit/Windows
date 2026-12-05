@@ -8,6 +8,7 @@ using Microsoft.UI.Xaml.Hosting;
 #else
 using Windows.UI.Xaml.Hosting;
 #endif
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Controls;
 
@@ -467,6 +468,8 @@ public partial class ImageCropper
     /// <summary>
     /// Update the mask layer.
     /// </summary>
+    [DynamicWindowsRuntimeCast(typeof(RectangleGeometry))]
+    [DynamicWindowsRuntimeCast(typeof(EllipseGeometry))]
     private void UpdateMaskArea(bool animate = false)
     {
         if (_layoutGrid == null || _maskAreaGeometryGroup.Children.Count < 2)

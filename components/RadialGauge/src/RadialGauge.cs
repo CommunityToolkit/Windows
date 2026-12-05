@@ -13,6 +13,7 @@ using Path = Windows.UI.Xaml.Shapes.Path;
 using Windows.UI.Xaml.Hosting;
 using Windows.UI.Composition;
 #endif
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Controls;
 /// <summary>
@@ -87,6 +88,7 @@ public partial class RadialGauge : RangeBase
     /// <summary>
     /// Update the visual state of the control when its template is changed.
     /// </summary>
+    [DynamicWindowsRuntimeCast(typeof(SolidColorBrush))]
     protected override void OnApplyTemplate()
     {
         PointerReleased -= RadialGauge_PointerReleased;
@@ -170,6 +172,8 @@ public partial class RadialGauge : RangeBase
         }
     }
 
+    [DynamicWindowsRuntimeCast(typeof(TextBlock))]
+    [DynamicWindowsRuntimeCast(typeof(Path))]
     private static void OnValueChanged(DependencyObject d)
     {
         RadialGauge radialGauge = (RadialGauge)d;
@@ -272,6 +276,7 @@ public partial class RadialGauge : RangeBase
         }
     }
 
+    [DynamicWindowsRuntimeCast(typeof(Path))]
     private static void OnScaleChanged(DependencyObject d)
     {
         RadialGauge radialGauge = (RadialGauge)d;
@@ -320,6 +325,7 @@ public partial class RadialGauge : RangeBase
         }
     }
 
+    [DynamicWindowsRuntimeCast(typeof(Grid))]
     private static void OnFaceChanged(DependencyObject d)
     {
         RadialGauge radialGauge = (RadialGauge)d;
@@ -443,6 +449,7 @@ public partial class RadialGauge : RangeBase
         // OnColorsChanged();
     }
 
+    [DynamicWindowsRuntimeCast(typeof(TextBlock))]
     private static void OnUnitChanged(DependencyObject d)
     {
         RadialGauge radialGauge = (RadialGauge)d;

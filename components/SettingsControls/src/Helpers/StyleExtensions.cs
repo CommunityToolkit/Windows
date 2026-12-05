@@ -2,6 +2,8 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using WinRT;
+
 namespace CommunityToolkit.WinUI.Controls;
 
 /// <summary>
@@ -20,6 +22,7 @@ public static partial class StyleExtensions
     /// <summary>
     /// Get a ResourceDictionary from a Style.
     /// </summary>
+    [DynamicWindowsRuntimeCast(typeof(ResourceDictionary))]
     public static ResourceDictionary GetResources(Style obj)
     {
         return (ResourceDictionary)obj.GetValue(ResourcesProperty);
@@ -39,6 +42,8 @@ public static partial class StyleExtensions
     public static readonly DependencyProperty ResourcesProperty =
         DependencyProperty.RegisterAttached("Resources", typeof(ResourceDictionary), typeof(StyleExtensions), new PropertyMetadata(null, ResourcesChanged));
 
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+    [DynamicWindowsRuntimeCast(typeof(ResourceDictionary))]
     private static void ResourcesChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
     {
         if (!(sender is FrameworkElement frameworkElement))

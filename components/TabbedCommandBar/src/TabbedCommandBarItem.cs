@@ -2,6 +2,8 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using WinRT;
+
 namespace CommunityToolkit.WinUI.Controls;
 
 /// <summary>
@@ -73,6 +75,7 @@ public partial class TabbedCommandBarItem : CommandBar
     /// </summary>
     public HorizontalAlignment OverflowButtonAlignment
     {
+        [DynamicWindowsRuntimeCast(typeof(HorizontalAlignment))]
         get => (HorizontalAlignment)GetValue(OverflowButtonAlignmentProperty);
         set => SetValue(OverflowButtonAlignmentProperty, value);
     }
@@ -91,11 +94,15 @@ public partial class TabbedCommandBarItem : CommandBar
     /// </summary>
     public HorizontalAlignment CommandAlignment
     {
+        [DynamicWindowsRuntimeCast(typeof(HorizontalAlignment))]
         get => (HorizontalAlignment)GetValue(CommandAlignmentProperty);
         set => SetValue(CommandAlignmentProperty, value);
     }
 
     /// <inheritdoc/>
+    [DynamicWindowsRuntimeCast(typeof(ItemsControl))]
+    [DynamicWindowsRuntimeCast(typeof(Button))]
+    [DynamicWindowsRuntimeCast(typeof(HorizontalAlignment))]
     protected override void OnApplyTemplate()
     {
         base.OnApplyTemplate();

@@ -2,6 +2,8 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using WinRT;
+
 namespace CommunityToolkit.WinUI.Controls;
 
 /// <summary>
@@ -25,6 +27,7 @@ public partial class GridSplitter : SizerBase
     /// </summary>
     private FrameworkElement? TargetControl
     {
+        [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
         get
         {
             if (ParentLevel == 0)
@@ -53,7 +56,11 @@ public partial class GridSplitter : SizerBase
     /// <summary>
     /// Gets GridSplitter Container Grid
     /// </summary>
-    private Grid? Resizable => TargetControl?.Parent as Grid;
+    private Grid? Resizable
+    {
+        [DynamicWindowsRuntimeCast(typeof(Grid))]
+        get => TargetControl?.Parent as Grid;
+    }
 
     /// <summary>
     /// Gets the current Column definition of the parent Grid

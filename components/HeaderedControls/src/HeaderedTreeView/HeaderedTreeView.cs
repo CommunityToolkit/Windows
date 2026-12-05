@@ -2,6 +2,7 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using WinRT;
 using TreeView = Microsoft.UI.Xaml.Controls.TreeView;
 
 namespace CommunityToolkit.WinUI.Controls;
@@ -54,6 +55,7 @@ public partial class HeaderedTreeView : TreeView
     /// </summary>
     public DataTemplate FooterTemplate
     {
+        [DynamicWindowsRuntimeCast(typeof(DataTemplate))]
         get { return (DataTemplate)GetValue(FooterTemplateProperty); }
         set { SetValue(FooterTemplateProperty, value); }
     }
@@ -90,6 +92,7 @@ public partial class HeaderedTreeView : TreeView
     /// </summary>
     public DataTemplate HeaderTemplate
     {
+        [DynamicWindowsRuntimeCast(typeof(DataTemplate))]
         get { return (DataTemplate)GetValue(HeaderTemplateProperty); }
         set { SetValue(HeaderTemplateProperty, value); }
     }

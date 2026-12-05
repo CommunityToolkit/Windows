@@ -4,6 +4,7 @@
 
 using Microsoft.UI.Xaml.Controls;
 using System.Collections.Specialized;
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Controls;
 
@@ -61,6 +62,7 @@ public partial class WrapLayout : VirtualizingLayout
     /// </summary>
     public Orientation Orientation
     {
+        [DynamicWindowsRuntimeCast(typeof(Orientation))]
         get => (Orientation)GetValue(OrientationProperty);
         set => SetValue(OrientationProperty, value);
     }

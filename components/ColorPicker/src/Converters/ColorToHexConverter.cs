@@ -4,6 +4,7 @@
 
 using CommunityToolkit.WinUI.Helpers;
 using Windows.UI;
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Controls;
 
@@ -13,6 +14,7 @@ namespace CommunityToolkit.WinUI.Controls;
 public partial class ColorToHexConverter : IValueConverter
 {
     /// <inheritdoc/>
+    [DynamicWindowsRuntimeCast(typeof(SolidColorBrush))]
     public object Convert(
         object value,
         Type targetType,

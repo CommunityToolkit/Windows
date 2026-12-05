@@ -5,6 +5,7 @@
 using CommunityToolkit.WinUI.Helpers;
 using System.Globalization;
 using Windows.UI;
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Controls;
 
@@ -52,6 +53,7 @@ public partial class AccentColorConverter : IValueConverter
     }
 
     /// <inheritdoc/>
+    [DynamicWindowsRuntimeCast(typeof(SolidColorBrush))]
     public object Convert(
         object value,
         Type targetType,

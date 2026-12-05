@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for more information.
 
 using System.Windows.Input;
+using WinRT;
 
 #if WINAPPSDK
 using Hyperlink = Microsoft.UI.Xaml.Documents.Hyperlink;
@@ -58,6 +59,7 @@ public static class HyperlinkExtensions
     /// <param name="value">The <see cref="object"/> to set the <see cref="CommandProperty"/> to</param>
     public static void SetCommandParameter(Hyperlink obj, object value) => obj.SetValue(CommandParameterProperty, value);
 
+    [DynamicWindowsRuntimeCast(typeof(Hyperlink))]
     private static void OnCommandPropertyChanged(DependencyObject sender, DependencyPropertyChangedEventArgs args)
     {
         if (sender is Hyperlink hyperlink)

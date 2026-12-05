@@ -9,6 +9,7 @@ using Windows.UI.Text;
 #endif
 using Windows.ApplicationModel.DataTransfer;
 using Windows.System;
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Controls;
 
@@ -171,6 +172,10 @@ public partial class RichSuggestBox : ItemsControl
     }
 
     /// <inheritdoc/>
+    [DynamicWindowsRuntimeCast(typeof(Popup))]
+    [DynamicWindowsRuntimeCast(typeof(RichEditBox))]
+    [DynamicWindowsRuntimeCast(typeof(ListViewBase))]
+    [DynamicWindowsRuntimeCast(typeof(Border))]
     protected override void OnApplyTemplate()
     {
         base.OnApplyTemplate();
@@ -465,6 +470,7 @@ public partial class RichSuggestBox : ItemsControl
         }
     }
 
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     private void ConditionallyLoadElement(object property, string elementName)
     {
         if (property != null && GetTemplateChild(elementName) is UIElement presenter)

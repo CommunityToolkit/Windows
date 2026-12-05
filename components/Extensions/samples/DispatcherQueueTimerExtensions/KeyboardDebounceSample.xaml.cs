@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for more information.
 
 using CommunityToolkit.WinUI;
+using WinRT;
 #if WINAPPSDK
 using DispatcherQueue = Microsoft.UI.Dispatching.DispatcherQueue;
 using DispatcherQueueTimer = Microsoft.UI.Dispatching.DispatcherQueueTimer;
@@ -24,6 +25,7 @@ public sealed partial class KeyboardDebounceSample : Page
         InitializeComponent();
     }
 
+    [DynamicWindowsRuntimeCast(typeof(TextBox))]
     private void TextBox_TextChanged(object sender, TextChangedEventArgs e)
     {
         if (sender is TextBox textBox)

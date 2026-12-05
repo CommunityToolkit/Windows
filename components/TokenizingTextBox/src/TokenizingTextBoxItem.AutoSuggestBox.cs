@@ -9,6 +9,7 @@ using Microsoft.UI;
 #else
 using Windows.UI;
 #endif
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Controls;
 
@@ -63,6 +64,7 @@ public partial class TokenizingTextBoxItem
     private bool _isSelectedFocusOnLastCharacter = false;
 
     /// Called from <see cref="OnApplyTemplate"/>
+    [DynamicWindowsRuntimeCast(typeof(FontIconSource))]
     private void OnApplyTemplateAutoSuggestBox(AutoSuggestBox auto)
     {
         if (_autoSuggestBox != null)
@@ -381,6 +383,7 @@ public partial class TokenizingTextBoxItem
         }
     }
 
+    [DynamicWindowsRuntimeCast(typeof(TextBlock))]
     private void UpdateTokensCounter(TokenizingTextBoxItem ttbi)
     {
         if (_autoSuggestBox?.FindDescendant(PART_TokensCounter) is TextBlock maxTokensCounter)
@@ -420,7 +423,8 @@ public partial class TokenizingTextBoxItem
         }
     }
 
-        internal void UpdateQueryIconVisibility()
+    [DynamicWindowsRuntimeCast(typeof(Button))]
+    internal void UpdateQueryIconVisibility()
     {
         if (_autoSuggestBox?.FindDescendant(QueryButton) is Button queryButton)
         {

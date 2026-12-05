@@ -2,6 +2,8 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using WinRT;
+
 namespace CommunityToolkit.WinUI.Behaviors;
 
 /// <summary>
@@ -71,6 +73,7 @@ public partial class ViewportBehavior : BehaviorBase<FrameworkElement>
         }
     }
 
+    [DynamicWindowsRuntimeCast(typeof(ScrollViewer))]
     private void ParentScrollViewer_ViewChanged(object? sender, ScrollViewerViewChangedEventArgs e)
     {
         var hostScrollViewer = (ScrollViewer)sender!;

@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for more information.
 
 using Windows.UI;
+using WinRT;
 
 #if WINAPPSDK
 using Colors = Microsoft.UI.Colors;
@@ -23,6 +24,7 @@ public partial class ContrastBrushConverter : IValueConverter
     public byte AlphaThreshold { get; set; } = 128;
 
     /// <inheritdoc/>
+    [DynamicWindowsRuntimeCast(typeof(SolidColorBrush))]
     public object Convert(
         object value,
         Type targetType,

@@ -4,6 +4,7 @@
 
 using CommunityToolkit.Tests;
 using CommunityToolkit.WinUI.Controls;
+using WinRT;
 
 namespace PrimitivesTests;
 
@@ -12,6 +13,7 @@ public class Test_WrapPanel_BasicLayout : VisualUITestBase
 {
     [TestCategory("WrapPanel")]
     [TestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public async Task Test_WrapPanel_Normal_Horizontal()
     {
         await App.DispatcherQueue.EnqueueAsync(async () =>
@@ -65,6 +67,7 @@ public class Test_WrapPanel_BasicLayout : VisualUITestBase
 
     [TestCategory("WrapPanel")]
     [TestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public async Task Test_WrapPanel_Normal_Vertical()
     {
         await App.DispatcherQueue.EnqueueAsync(async () =>
@@ -118,6 +121,7 @@ public class Test_WrapPanel_BasicLayout : VisualUITestBase
 
     [TestCategory("WrapPanel")]
     [TestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public async Task Test_WrapPanel_Normal_Horizontal_WithSpacing()
     {
         await App.DispatcherQueue.EnqueueAsync(async () =>
@@ -171,6 +175,7 @@ public class Test_WrapPanel_BasicLayout : VisualUITestBase
 
     [TestCategory("WrapPanel")]
     [TestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public async Task Test_WrapPanel_Normal_Vertical_WithSpacing()
     {
         await App.DispatcherQueue.EnqueueAsync(async () =>
@@ -224,6 +229,7 @@ public class Test_WrapPanel_BasicLayout : VisualUITestBase
 
     [TestCategory("WrapPanel")]
     [TestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public async Task Test_WrapPanel_Normal_Horizontal_WithSpacing_AndPadding()
     {
         await App.DispatcherQueue.EnqueueAsync(async () =>
@@ -277,6 +283,7 @@ public class Test_WrapPanel_BasicLayout : VisualUITestBase
 
     [TestCategory("WrapPanel")]
     [TestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public async Task Test_WrapPanel_Normal_Vertical_WithSpacing_AndPadding()
     {
         await App.DispatcherQueue.EnqueueAsync(async () =>

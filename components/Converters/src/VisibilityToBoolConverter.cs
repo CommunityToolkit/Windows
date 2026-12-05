@@ -2,6 +2,8 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using WinRT;
+
 namespace CommunityToolkit.WinUI.Converters;
 
 /// <summary>
@@ -17,6 +19,7 @@ public partial class VisibilityToBoolConverter : IValueConverter
     /// <param name="parameter">Optional parameter. Not used.</param>
     /// <param name="language">The language of the conversion. Not used</param>
     /// <returns>The value to be passed to the target dependency property.</returns>
+    [DynamicWindowsRuntimeCast(typeof(Visibility))]
     public object Convert(object value, Type targetType, object parameter, string language)
     {
         return value is Visibility visibility && visibility == Visibility.Visible;

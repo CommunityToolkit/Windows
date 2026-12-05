@@ -2,6 +2,8 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using WinRT;
+
 namespace CommunityToolkit.WinUI.Controls;
 
 /// <summary>
@@ -87,6 +89,7 @@ public partial class SettingsCard : ButtonBase
         IsEnabledChanged += OnIsEnabledChanged;
     }
 
+    [DynamicWindowsRuntimeCast(typeof(VisualStateGroup))]
     private void CheckInitialVisualState()
     {
         VisualStateManager.GoToState(this, IsEnabled ? NormalState : DisabledState, true);
@@ -102,6 +105,7 @@ public partial class SettingsCard : ButtonBase
     }
 
     // We automatically set the AutomationProperties.Name of the Content if not configured.
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     private void SetAccessibleContentName()
     {
         if (Header is string headerString && headerString != string.Empty)
@@ -240,7 +244,8 @@ public partial class SettingsCard : ButtonBase
 
         CheckHeaderIconState();
     }
-    
+
+    [DynamicWindowsRuntimeCast(typeof(BitmapIcon))]
     private void CheckHeaderIconState()
     {
         // The Disabled visual state will only set the right Foreground brush, but for images we need to lower the opacity so it looks disabled.
@@ -251,6 +256,7 @@ public partial class SettingsCard : ButtonBase
         }
     }
 
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     private void OnActionIconChanged()
     {
         if (GetTemplateChild(ActionIconPresenterHolder) is FrameworkElement actionIconPresenter)
@@ -266,6 +272,7 @@ public partial class SettingsCard : ButtonBase
         }
     }
 
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     private void OnHeaderIconChanged()
     {
         if (GetTemplateChild(HeaderIconPresenterHolder) is FrameworkElement headerIconPresenter)
@@ -276,6 +283,7 @@ public partial class SettingsCard : ButtonBase
         }
     }
 
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     private void OnDescriptionChanged()
     {
         if (GetTemplateChild(DescriptionPresenter) is FrameworkElement descriptionPresenter)
@@ -287,6 +295,7 @@ public partial class SettingsCard : ButtonBase
 
     }
 
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     private void OnHeaderChanged()
     {
         if (GetTemplateChild(HeaderPresenter) is FrameworkElement headerPresenter)
@@ -317,6 +326,7 @@ public partial class SettingsCard : ButtonBase
         }
     }
 
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     private FrameworkElement? GetFocusedElement()
     {
         if (ControlHelpers.IsXamlRootAvailable && XamlRoot != null)

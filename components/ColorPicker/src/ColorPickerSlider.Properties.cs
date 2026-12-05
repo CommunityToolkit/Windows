@@ -4,6 +4,7 @@
 
 using CommunityToolkit.WinUI.Helpers;
 using Windows.UI;
+using WinRT;
 
 #if WINAPPSDK
 using Colors = Microsoft.UI.Colors;
@@ -116,6 +117,7 @@ public partial class ColorPickerSlider : Slider
     /// </summary>
     public Brush DefaultForeground
     {
+        [DynamicWindowsRuntimeCast(typeof(Brush))]
         get => (Brush)this.GetValue(DefaultForegroundProperty);
         set
         {

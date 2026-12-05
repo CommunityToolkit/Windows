@@ -2,6 +2,8 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using WinRT;
+
 namespace CommunityToolkit.WinUI;
 
 /// <inheritdoc cref="FrameworkElementExtensions"/>
@@ -56,6 +58,7 @@ public static partial class FrameworkElementExtensions
     public static readonly DependencyProperty AncestorTypeProperty =
         DependencyProperty.RegisterAttached("AncestorType", typeof(Type), typeof(FrameworkElementExtensions), new PropertyMetadata(null, AncestorType_PropertyChanged));
 
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     private static void AncestorType_PropertyChanged(DependencyObject obj, DependencyPropertyChangedEventArgs args)
     {
         if (obj is FrameworkElement fe)
@@ -73,6 +76,7 @@ public static partial class FrameworkElementExtensions
         }
     }
 
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     private static void FrameworkElement_Loaded(object sender, RoutedEventArgs e)
     {
         if (sender is FrameworkElement fe)
@@ -84,6 +88,7 @@ public static partial class FrameworkElementExtensions
         }
     }
 
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     private static void FrameworkElement_Unloaded(object sender, RoutedEventArgs e)
     {
         if (sender is FrameworkElement fe)

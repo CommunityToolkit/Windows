@@ -2,6 +2,8 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using WinRT;
+
 namespace CommunityToolkit.WinUI.Controls;
 
 // Adapted from https://github.com/rudyhuyn/XamlPlus
@@ -12,6 +14,7 @@ internal static class ResourceDictionaryExtensions
     /// </summary>
     /// <param name="destination">ResourceDictionary to copy values to.</param>
     /// <param name="source">ResourceDictionary to copy values from.</param>
+    [DynamicWindowsRuntimeCast(typeof(ResourceDictionary))]
     internal static void CopyFrom(this ResourceDictionary destination, ResourceDictionary source)
     {
         if (source.Source != null)

@@ -2,6 +2,8 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using WinRT;
+
 namespace CommunityToolkit.WinUI.Controls;
 
 /// <summary>
@@ -55,6 +57,7 @@ public partial class HeaderedContentControl : ContentControl
     /// </remarks>
     public Orientation Orientation
     {
+        [DynamicWindowsRuntimeCast(typeof(Orientation))]
         get { return (Orientation)GetValue(OrientationProperty); }
         set { SetValue(OrientationProperty, value); }
     }
@@ -73,6 +76,7 @@ public partial class HeaderedContentControl : ContentControl
     /// </summary>
     public DataTemplate HeaderTemplate
     {
+        [DynamicWindowsRuntimeCast(typeof(DataTemplate))]
         get { return (DataTemplate)GetValue(HeaderTemplateProperty); }
         set { SetValue(HeaderTemplateProperty, value); }
     }
@@ -108,6 +112,7 @@ public partial class HeaderedContentControl : ContentControl
         control.OnHeaderChanged(e.OldValue, e.NewValue);
     }
 
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     private void SetHeaderVisibility()
     {
         if (GetTemplateChild(PartHeaderPresenter) is FrameworkElement headerPresenter)

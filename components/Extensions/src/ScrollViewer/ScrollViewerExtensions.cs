@@ -2,6 +2,8 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using WinRT;
+
 namespace CommunityToolkit.WinUI;
 
 /// <summary>
@@ -9,6 +11,7 @@ namespace CommunityToolkit.WinUI;
 /// </summary>
 public static partial class ScrollViewerExtensions
 {
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     private static void OnHorizontalScrollBarMarginPropertyChanged(DependencyObject sender, DependencyPropertyChangedEventArgs args)
     {
         if (sender is FrameworkElement baseElement)
@@ -29,6 +32,7 @@ public static partial class ScrollViewerExtensions
         }
     }
 
+    [DynamicWindowsRuntimeCast(typeof(ScrollViewer))]
     private static bool ChangeHorizontalScrollBarMarginProperty(FrameworkElement sender)
     {
         if (sender == null)
@@ -53,6 +57,7 @@ public static partial class ScrollViewerExtensions
         return true;
     }
 
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     private static void ChangeHorizontalScrollBarMarginProperty(object sender, RoutedEventArgs routedEventArgs)
     {
         if (sender is FrameworkElement baseElement)
@@ -64,6 +69,7 @@ public static partial class ScrollViewerExtensions
         }
     }
 
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     private static void OnVerticalScrollBarMarginPropertyChanged(DependencyObject sender, DependencyPropertyChangedEventArgs args)
     {
         if (sender is FrameworkElement baseElement)
@@ -84,6 +90,7 @@ public static partial class ScrollViewerExtensions
         }
     }
 
+    [DynamicWindowsRuntimeCast(typeof(ScrollViewer))]
     private static bool ChangeVerticalScrollBarMarginProperty(FrameworkElement sender)
     {
         if (sender == null)
@@ -108,6 +115,7 @@ public static partial class ScrollViewerExtensions
         return true;
     }
 
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     private static void ChangeVerticalScrollBarMarginProperty(object sender, RoutedEventArgs routedEventArgs)
     {
         if (sender is FrameworkElement baseElement)

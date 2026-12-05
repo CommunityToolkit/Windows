@@ -2,6 +2,8 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using WinRT;
+
 namespace CommunityToolkit.WinUI.Controls;
 
 public partial class SettingsCard : ButtonBase
@@ -27,6 +29,7 @@ public partial class SettingsCard : ButtonBase
     /// <summary>
     /// The backing <see cref="DependencyProperty"/> for the <see cref="HeaderIcon"/> property.
     /// </summary>
+    [DynamicWindowsRuntimeCast(typeof(IconElement))]
     public static readonly DependencyProperty HeaderIconProperty = DependencyProperty.Register(
         nameof(HeaderIcon),
         typeof(IconElement),
@@ -103,6 +106,7 @@ public partial class SettingsCard : ButtonBase
     /// </summary>
     public IconElement HeaderIcon
     {
+        [DynamicWindowsRuntimeCast(typeof(IconElement))]
         get => (IconElement)GetValue(HeaderIconProperty);
         set => SetValue(HeaderIconProperty, value);
     }
@@ -112,6 +116,7 @@ public partial class SettingsCard : ButtonBase
     /// </summary>
     public IconElement ActionIcon
     {
+        [DynamicWindowsRuntimeCast(typeof(IconElement))]
         get => (IconElement)GetValue(ActionIconProperty);
         set => SetValue(ActionIconProperty, value);
     }

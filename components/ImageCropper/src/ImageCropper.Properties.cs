@@ -7,6 +7,7 @@ using Microsoft.UI.Xaml.Media.Imaging;
 #else
 using Windows.UI.Xaml.Media.Imaging;
 #endif
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Controls;
 
@@ -30,6 +31,7 @@ public partial class ImageCropper
     /// </summary>
     public Rect CroppedRegion => _currentCroppedRect;
 
+    [DynamicWindowsRuntimeCast(typeof(WriteableBitmap))]
     private static void OnSourceChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         var target = (ImageCropper)d;
@@ -92,6 +94,7 @@ public partial class ImageCropper
     /// </summary>
     public WriteableBitmap? Source
     {
+        [DynamicWindowsRuntimeCast(typeof(WriteableBitmap))]
         get { return (WriteableBitmap)GetValue(SourceProperty); }
         set { SetValue(SourceProperty, value); }
     }
@@ -120,6 +123,7 @@ public partial class ImageCropper
     /// </summary>
     public Brush Mask
     {
+        [DynamicWindowsRuntimeCast(typeof(Brush))]
         get { return (Brush)GetValue(MaskProperty); }
         set { SetValue(MaskProperty, value); }
     }
@@ -129,6 +133,7 @@ public partial class ImageCropper
     /// </summary>
     public Brush Overlay
     {
+        [DynamicWindowsRuntimeCast(typeof(Brush))]
         get { return (Brush)GetValue(OverlayProperty); }
         set { SetValue(OverlayProperty, value); }
     }
@@ -138,6 +143,7 @@ public partial class ImageCropper
     /// </summary>
     public Style PrimaryThumbStyle
     {
+        [DynamicWindowsRuntimeCast(typeof(Style))]
         get { return (Style)GetValue(PrimaryThumbStyleProperty); }
         set { SetValue(PrimaryThumbStyleProperty, value); }
     }
@@ -147,6 +153,7 @@ public partial class ImageCropper
     /// </summary>
     public Style SecondaryThumbStyle
     {
+        [DynamicWindowsRuntimeCast(typeof(Style))]
         get { return (Style)GetValue(SecondaryThumbStyleProperty); }
         set { SetValue(SecondaryThumbStyleProperty, value); }
     }

@@ -11,6 +11,7 @@ using Microsoft.UI.Composition;
 #else
 using Windows.UI.Composition;
 #endif
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Animations;
 
@@ -312,6 +313,8 @@ public sealed partial class AnimationBuilder
         : ICompositionAnimationFactory
     {
         /// <inheritdoc/>
+        [DynamicWindowsRuntimeCast(typeof(Visual))]
+        [DynamicWindowsRuntimeCast(typeof(InsetClip))]
         public CompositionAnimation GetAnimation(CompositionObject targetHint, out CompositionObject? target)
         {
             Visual visual = (Visual)targetHint;
@@ -349,6 +352,8 @@ public sealed partial class AnimationBuilder
         : IXamlAnimationFactory
     {
         /// <inheritdoc/>
+        [DynamicWindowsRuntimeCast(typeof(UIElement))]
+        [DynamicWindowsRuntimeCast(typeof(CompositeTransform))]
         public Timeline GetAnimation(DependencyObject targetHint)
         {
             UIElement element = (UIElement)targetHint;

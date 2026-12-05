@@ -2,6 +2,7 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using WinRT;
 
 namespace CommunityToolkit.WinUI;
 
@@ -31,6 +32,7 @@ public static partial class ListViewExtensions
     /// </summary>
     /// <param name="obj">The <see cref="ListViewBase"/> to get the associated <see cref="Brush"/> from</param>
     /// <returns>The <see cref="Brush"/> associated with the <see cref="ListViewBase"/></returns>
+    [DynamicWindowsRuntimeCast(typeof(Brush))]
     public static Brush? GetAlternateColor(ListViewBase obj) => (Brush?)obj.GetValue(AlternateColorProperty);
 
     /// <summary>
@@ -45,6 +47,7 @@ public static partial class ListViewExtensions
     /// </summary>
     /// <param name="obj">The <see cref="ListViewBase"/> to get the associated <see cref="DataTemplate"/> from</param>
     /// <returns>The <see cref="DataTemplate"/> associated with the <see cref="ListViewBase"/></returns>
+    [DynamicWindowsRuntimeCast(typeof(DataTemplate))]
     public static DataTemplate? GetAlternateItemTemplate(ListViewBase obj) => (DataTemplate?)obj.GetValue(AlternateItemTemplateProperty);
 
     /// <summary>
@@ -54,6 +57,7 @@ public static partial class ListViewExtensions
     /// <param name="value">The <see cref="DataTemplate"/> for binding to the <see cref="ListViewBase"/></param>
     public static void SetAlternateItemTemplate(ListViewBase obj, DataTemplate? value) => obj.SetValue(AlternateItemTemplateProperty, value);
 
+    [DynamicWindowsRuntimeCast(typeof(ListViewBase))]
     private static void OnAlternateColorPropertyChanged(DependencyObject sender, DependencyPropertyChangedEventArgs args)
     {
         if (sender is not ListViewBase listViewBase)
@@ -79,6 +83,7 @@ public static partial class ListViewExtensions
         }
     }
 
+    [DynamicWindowsRuntimeCast(typeof(Control))]
     private static void ColorContainerContentChanging(ListViewBase sender, ContainerContentChangingEventArgs args)
     {
         // Get the row's item container, or contents as a fallback
@@ -91,6 +96,7 @@ public static partial class ListViewExtensions
         }
     }
 
+    [DynamicWindowsRuntimeCast(typeof(ListViewBase))]
     private static void OnAlternateItemTemplatePropertyChanged(DependencyObject sender, DependencyPropertyChangedEventArgs args)
     {
         if (sender is not ListViewBase listViewBase)
@@ -114,6 +120,7 @@ public static partial class ListViewExtensions
         args.ItemContainer.ContentTemplate = template;
     }
 
+    [DynamicWindowsRuntimeCast(typeof(Control))]
     private static void ColorItemsVectorChanged(IObservableVector<object> sender, IVectorChangedEventArgs args)
     {
         // If the index is at the end, no other items were affected
@@ -158,6 +165,7 @@ public static partial class ListViewExtensions
         }
     }
 
+    [DynamicWindowsRuntimeCast(typeof(ListViewBase))]
     private static void OnListViewBaseUnloaded_AltRow(object sender, RoutedEventArgs e)
     {
         if (sender is not ListViewBase listViewBase)

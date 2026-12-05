@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using CommunityToolkit.WinUI.Predicates;
+using WinRT;
 
 #nullable enable
 
@@ -95,6 +96,14 @@ public static partial class FrameworkElementExtensions
     /// <param name="element">The root element.</param>
     /// <param name="predicate">The predicatee to use to match the child nodes.</param>
     /// <returns>The child that was found, or <see langword="null"/>.</returns>
+    [DynamicWindowsRuntimeCast(typeof(Panel))]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+    [DynamicWindowsRuntimeCast(typeof(ItemsControl))]
+    [DynamicWindowsRuntimeCast(typeof(ContentControl))]
+    [DynamicWindowsRuntimeCast(typeof(Border))]
+    [DynamicWindowsRuntimeCast(typeof(ContentPresenter))]
+    [DynamicWindowsRuntimeCast(typeof(Viewbox))]
+    [DynamicWindowsRuntimeCast(typeof(UserControl))]
     private static T? FindChild<T, TPredicate>(this FrameworkElement element, ref TPredicate predicate)
         where T : notnull, FrameworkElement
         where TPredicate : struct, IPredicate<T>
@@ -338,6 +347,14 @@ public static partial class FrameworkElementExtensions
     /// </summary>
     /// <param name="element">The root element.</param>
     /// <returns>All the child <see cref="FrameworkElement"/> instance from <paramref name="element"/>.</returns>
+    [DynamicWindowsRuntimeCast(typeof(Panel))]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+    [DynamicWindowsRuntimeCast(typeof(ItemsControl))]
+    [DynamicWindowsRuntimeCast(typeof(ContentControl))]
+    [DynamicWindowsRuntimeCast(typeof(Border))]
+    [DynamicWindowsRuntimeCast(typeof(ContentPresenter))]
+    [DynamicWindowsRuntimeCast(typeof(Viewbox))]
+    [DynamicWindowsRuntimeCast(typeof(UserControl))]
     public static IEnumerable<FrameworkElement> FindChildren(this FrameworkElement element)
     {
         Start:
@@ -522,6 +539,7 @@ public static partial class FrameworkElementExtensions
     /// <param name="element">The starting element.</param>
     /// <param name="predicate">The predicatee to use to match the parent nodes.</param>
     /// <returns>The parent that was found, or <see langword="null"/>.</returns>
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     private static T? FindParent<T, TPredicate>(this FrameworkElement element, ref TPredicate predicate)
         where T : notnull, FrameworkElement
         where TPredicate : struct, IPredicate<T>
@@ -642,6 +660,7 @@ public static partial class FrameworkElementExtensions
     /// </summary>
     /// <param name="element">The root element.</param>
     /// <returns>All the parent <see cref="FrameworkElement"/> instance from <paramref name="element"/>.</returns>
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public static IEnumerable<FrameworkElement> FindParents(this FrameworkElement element)
     {
         while (true)
@@ -663,6 +682,7 @@ public static partial class FrameworkElementExtensions
     /// <param name="element">The parent element.</param>
     /// <returns>The retrieved content control, or <see langword="null"/> if not available.</returns>
     [System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage("Trimming", "IL2075", Justification = "This method is currently not safe for trimming, and annotations here wouldn't help.")]
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     public static UIElement? GetContentControl(this FrameworkElement element)
     {
         Type type = element.GetType();
@@ -726,6 +746,7 @@ public static partial class FrameworkElementExtensions
     /// <param name="element">The <see cref="FrameworkElement"/> to start searching for the target resource.</param>
     /// <param name="resourceKey">The resource key to search for.</param>
     /// <returns>The requested resource, or <see langword="null"/> if it wasn't found.</returns>
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public static object? TryFindResource(this FrameworkElement element, object resourceKey)
     {
         object? value = null;

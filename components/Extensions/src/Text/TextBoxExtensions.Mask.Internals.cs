@@ -4,6 +4,7 @@
 
 using System.Runtime.Versioning;
 using Windows.ApplicationModel.DataTransfer;
+using WinRT;
 
 namespace CommunityToolkit.WinUI;
 
@@ -16,6 +17,7 @@ public static partial class TextBoxExtensions
     private static readonly KeyValuePair<char, string> NumericCharacterRepresentation = new KeyValuePair<char, string>('9', "[0-9]");
     private static readonly KeyValuePair<char, string> AlphaNumericRepresentation = new KeyValuePair<char, string>('*', "[A-Za-z0-9]");
 
+    [DynamicWindowsRuntimeCast(typeof(TextBox))]
     private static void InitTextBoxMask(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         // TODO: We should think about if we want to adopt this pattern, but have a DiagnosticSupressor to prevent warning for non-braced if that we should set in .editorconfig.
@@ -29,6 +31,7 @@ public static partial class TextBoxExtensions
         textbox.Loaded += Textbox_Loaded;
     }
 
+    [DynamicWindowsRuntimeCast(typeof(TextBox))]
     private static void Textbox_Loaded(object sender, RoutedEventArgs e)
     {
         if (sender is not TextBox textbox) return;
@@ -141,6 +144,7 @@ public static partial class TextBoxExtensions
         }
     }
 
+    [DynamicWindowsRuntimeCast(typeof(TextBox))]
     private static void Textbox_GotFocus_Mask(object sender, RoutedEventArgs e)
     {
         if (sender is TextBox textbox)
@@ -171,6 +175,7 @@ public static partial class TextBoxExtensions
         }
     }
 
+    [DynamicWindowsRuntimeCast(typeof(TextBox))]
     private static async void Textbox_Paste(object sender, TextControlPasteEventArgs e)
     {
         e.Handled = true;
@@ -251,6 +256,7 @@ public static partial class TextBoxExtensions
         textbox.SelectionStart = maxLength;
     }
 
+    [DynamicWindowsRuntimeCast(typeof(TextBox))]
     private static void Textbox_SelectionChanged(object sender, RoutedEventArgs e)
     {
         var textbox = (TextBox)sender;

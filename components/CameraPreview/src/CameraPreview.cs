@@ -6,6 +6,7 @@ using Windows.Media.Capture.Frames;
 using Windows.Media.Core;
 using Windows.Media.Playback;
 using CommunityToolkit.WinUI.Helpers;
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Controls;
 
@@ -72,6 +73,8 @@ public partial class CameraPreview : Control
     }
 
     /// <inheritdoc/>
+    [DynamicWindowsRuntimeCast(typeof(MediaPlayerElement))]
+    [DynamicWindowsRuntimeCast(typeof(Button))]
     protected async override void OnApplyTemplate()
     {
         base.OnApplyTemplate();

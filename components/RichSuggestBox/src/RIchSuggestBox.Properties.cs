@@ -7,6 +7,7 @@ using Microsoft.UI.Text;
 #else
 using Windows.UI.Text;
 #endif
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Controls;
 
@@ -199,6 +200,7 @@ public partial class RichSuggestBox
     /// </summary>
     public Style RichEditBoxStyle
     {
+        [DynamicWindowsRuntimeCast(typeof(Style))]
         get => (Style)GetValue(RichEditBoxStyleProperty);
         set => SetValue(RichEditBoxStyleProperty, value);
     }
@@ -221,6 +223,7 @@ public partial class RichSuggestBox
     /// </summary>
     public DataTemplate HeaderTemplate
     {
+        [DynamicWindowsRuntimeCast(typeof(DataTemplate))]
         get => (DataTemplate)GetValue(HeaderTemplateProperty);
         set => SetValue(HeaderTemplateProperty, value);
     }
@@ -270,6 +273,7 @@ public partial class RichSuggestBox
     /// </summary>
     public DataTemplate PopupHeaderTemplate
     {
+        [DynamicWindowsRuntimeCast(typeof(DataTemplate))]
         get => (DataTemplate)GetValue(PopupHeaderTemplateProperty);
         set => SetValue(PopupHeaderTemplateProperty, value);
     }
@@ -288,6 +292,7 @@ public partial class RichSuggestBox
     /// </summary>
     public DataTemplate PopupFooterTemplate
     {
+        [DynamicWindowsRuntimeCast(typeof(DataTemplate))]
         get => (DataTemplate)GetValue(PopupFooterTemplateProperty);
         set => SetValue(PopupFooterTemplateProperty, value);
     }
@@ -297,6 +302,7 @@ public partial class RichSuggestBox
     /// </summary>
     public SolidColorBrush TokenBackground
     {
+        [DynamicWindowsRuntimeCast(typeof(SolidColorBrush))]
         get => (SolidColorBrush)GetValue(TokenBackgroundProperty);
         set => SetValue(TokenBackgroundProperty, value);
     }
@@ -306,6 +312,7 @@ public partial class RichSuggestBox
     /// </summary>
     public SolidColorBrush TokenForeground
     {
+        [DynamicWindowsRuntimeCast(typeof(SolidColorBrush))]
         get => (SolidColorBrush)GetValue(TokenForegroundProperty);
         set => SetValue(TokenForegroundProperty, value);
     }
@@ -327,6 +334,7 @@ public partial class RichSuggestBox
     /// </summary>
     public RichEditClipboardFormat ClipboardPasteFormat
     {
+        [DynamicWindowsRuntimeCast(typeof(RichEditClipboardFormat))]
         get => (RichEditClipboardFormat)GetValue(ClipboardPasteFormatProperty);
         set => SetValue(ClipboardPasteFormatProperty, value);
     }
@@ -336,6 +344,7 @@ public partial class RichSuggestBox
     /// </summary>
     public RichEditClipboardFormat ClipboardCopyFormat
     {
+        [DynamicWindowsRuntimeCast(typeof(RichEditClipboardFormat))]
         get => (RichEditClipboardFormat)GetValue(ClipboardCopyFormatProperty);
         set => SetValue(ClipboardCopyFormatProperty, value);
     }
@@ -345,6 +354,7 @@ public partial class RichSuggestBox
     /// </summary>
     public DisabledFormattingAccelerators DisabledFormattingAccelerators
     {
+        [DynamicWindowsRuntimeCast(typeof(DisabledFormattingAccelerators))]
         get => (DisabledFormattingAccelerators)GetValue(DisabledFormattingAcceleratorsProperty);
         set => SetValue(DisabledFormattingAcceleratorsProperty, value);
     }

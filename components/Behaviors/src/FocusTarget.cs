@@ -2,6 +2,8 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using WinRT;
+
 namespace CommunityToolkit.WinUI.Behaviors;
 
 /// <summary>
@@ -29,6 +31,7 @@ public sealed partial class FocusTarget : DependencyObject
     /// </summary>
     public Control Control
     {
+        [DynamicWindowsRuntimeCast(typeof(Control))]
         get => (Control)GetValue(ControlProperty);
         set => SetValue(ControlProperty, value);
     }

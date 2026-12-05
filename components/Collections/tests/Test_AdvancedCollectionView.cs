@@ -9,9 +9,9 @@ using System.Runtime.CompilerServices;
 namespace CollectionsTests;
 
 [TestClass]
-public class Test_AdvancedCollectionView
+public partial class Test_AdvancedCollectionView
 {
-    private class SampleClass : INotifyPropertyChanged
+    private partial class SampleClass : INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -47,7 +47,7 @@ public class Test_AdvancedCollectionView
         }
     }
 
-    private class DerivedClass : SampleClass
+    private partial class DerivedClass : SampleClass
     {
         public DerivedClass(int val) : base(val)
         {

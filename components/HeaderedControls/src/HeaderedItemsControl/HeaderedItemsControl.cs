@@ -2,6 +2,8 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using WinRT;
+
 namespace CommunityToolkit.WinUI.Controls;
 
 /// <summary>
@@ -49,6 +51,7 @@ public partial class HeaderedItemsControl : ItemsControl
     /// </summary>
     public DataTemplate FooterTemplate
     {
+        [DynamicWindowsRuntimeCast(typeof(DataTemplate))]
         get { return (DataTemplate)GetValue(FooterTemplateProperty); }
         set { SetValue(FooterTemplateProperty, value); }
     }
@@ -85,6 +88,7 @@ public partial class HeaderedItemsControl : ItemsControl
     /// </summary>
     public DataTemplate HeaderTemplate
     {
+        [DynamicWindowsRuntimeCast(typeof(DataTemplate))]
         get { return (DataTemplate)GetValue(HeaderTemplateProperty); }
         set { SetValue(HeaderTemplateProperty, value); }
     }

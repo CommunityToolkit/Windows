@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for more information.
 
 using System.Globalization;
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Controls.Primitives;
 
@@ -97,6 +98,7 @@ public partial class ColorPreviewer : Control
      ***************************************************************************************/
 
     /// <inheritdoc/>
+    [DynamicWindowsRuntimeCast(typeof(Border))]
     protected override void OnApplyTemplate()
     {
         // Remove any existing events present if the control was previously loaded then unloaded
@@ -146,6 +148,7 @@ public partial class ColorPreviewer : Control
     /// <summary>
     /// Event handler to draw checkered backgrounds on-demand as controls are loaded.
     /// </summary>
+    [DynamicWindowsRuntimeCast(typeof(Border))]
     private async void CheckeredBackgroundBorder_Loaded(object sender, RoutedEventArgs e)
     {
         if (sender is Border border)
@@ -171,6 +174,7 @@ public partial class ColorPreviewer : Control
     /// Event handler for when a preview color panel is pressed.
     /// This will update the color to the background of the pressed panel.
     /// </summary>
+    [DynamicWindowsRuntimeCast(typeof(Border))]
     private void PreviewBorder_PointerPressed(object sender, PointerRoutedEventArgs e)
     {
         if (sender is Border border)

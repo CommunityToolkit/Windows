@@ -9,6 +9,7 @@ using Microsoft.UI.Dispatching;
 #else
 using Windows.System;
 #endif
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Controls;
 
@@ -219,6 +220,7 @@ FocusManager.TryMoveFocus(FocusNavigationDirection.Previous, new FindNextElement
         return SelectNewItem(item, 1, i => i < Items.Count - 1);
     }
 
+    [DynamicWindowsRuntimeCast(typeof(ListViewItem))]
     private bool SelectNewItem(TokenizingTextBoxItem item, int increment, Func<int, bool> testFunc)
     {
         bool returnVal = false;
