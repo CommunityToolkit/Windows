@@ -4,7 +4,7 @@
 
 using System.Collections.Concurrent;
 using System.Runtime.CompilerServices;
-
+using WinRT;
 
 #if WINAPPSDK
 using DispatcherQueueTimer = Microsoft.UI.Dispatching.DispatcherQueueTimer;
@@ -88,6 +88,7 @@ public static class DispatcherQueueTimerExtensions
         timer.Start();
     }
 
+    [DynamicWindowsRuntimeCast(typeof(DispatcherQueueTimer))]
     private static void Timer_Tick(object sender, object e)
     {
         // This event is only registered/run if we weren't in immediate mode above

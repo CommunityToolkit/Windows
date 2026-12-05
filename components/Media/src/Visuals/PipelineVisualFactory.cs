@@ -9,6 +9,7 @@ using Microsoft.UI.Composition;
 #elif WINUI2
 using Windows.UI.Composition;
 #endif
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Media;
 
@@ -52,6 +53,7 @@ public sealed class PipelineVisualFactory : PipelineVisualFactoryBase
         new PropertyMetadata(null));
 
     /// <inheritdoc/>
+    [DynamicWindowsRuntimeCast(typeof(SpriteVisual))]
     public override async ValueTask<Visual> GetAttachedVisualAsync(UIElement element)
     {
         var visual = (SpriteVisual)await base.GetAttachedVisualAsync(element);

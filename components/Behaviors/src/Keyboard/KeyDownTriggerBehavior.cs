@@ -8,6 +8,7 @@ using Microsoft.UI.Input;
 using Microsoft.Xaml.Interactivity;
 using Windows.System;
 using Windows.UI.Core;
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Behaviors;
 
@@ -36,6 +37,7 @@ public class KeyDownTriggerBehavior : Trigger<FrameworkElement>
     /// </summary>
     public VirtualKey Key
     {
+        [DynamicWindowsRuntimeCast(typeof(VirtualKey))]
         get => (VirtualKey)GetValue(KeyProperty);
         set => SetValue(KeyProperty, value);
     }
@@ -55,6 +57,7 @@ public class KeyDownTriggerBehavior : Trigger<FrameworkElement>
     /// </summary>
     public VirtualKeyModifiers Modifiers
     {
+        [DynamicWindowsRuntimeCast(typeof(VirtualKeyModifiers))]
         get => (VirtualKeyModifiers)GetValue(ModifiersProperty);
         set => SetValue(ModifiersProperty, value);
     }

@@ -2,6 +2,8 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using WinRT;
+
 namespace CommunityToolkit.WinUI.Controls;
 
 // Properties for ContentSizer.
@@ -27,6 +29,7 @@ public partial class ContentSizer
     /// </summary>
     public FrameworkElement? TargetControl
     {
+        [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
         get { return (FrameworkElement?)GetValue(TargetControlProperty); }
         set { SetValue(TargetControlProperty, value); }
     }

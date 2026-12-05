@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for more information.
 
 using Windows.System;
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Controls;
 
@@ -40,6 +41,7 @@ public partial class TokenizingTextBoxItem : ListViewItem
     /// </summary>
     public Style ClearButtonStyle
     {
+        [DynamicWindowsRuntimeCast(typeof(Style))]
         get => (Style)GetValue(ClearButtonStyleProperty);
         set => SetValue(ClearButtonStyleProperty, value);
     }
@@ -69,6 +71,8 @@ public partial class TokenizingTextBoxItem : ListViewItem
     }
 
     /// <inheritdoc/>
+    [DynamicWindowsRuntimeCast(typeof(AutoSuggestBox))]
+    [DynamicWindowsRuntimeCast(typeof(Button))]
     protected override void OnApplyTemplate()
     {
         base.OnApplyTemplate();

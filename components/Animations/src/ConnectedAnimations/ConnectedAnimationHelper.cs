@@ -13,6 +13,8 @@ using DispatcherQueuePriority = Microsoft.UI.Dispatching.DispatcherQueuePriority
 #else
 using Windows.UI.Xaml.Navigation;
 #endif
+using WinRT;
+
 /// <summary>
 /// Connected Animation Helper used with the <see cref="Connected"/> class
 /// Attaches to a <see cref="Frame"/> navigation events to handle connected animations
@@ -44,6 +46,8 @@ internal class ConnectedAnimationHelper
         _nextParameter = parameter;
     }
 
+    [DynamicWindowsRuntimeCast(typeof(Page))]
+    [DynamicWindowsRuntimeCast(typeof(Frame))]
     private void Frame_Navigating(object sender, NavigatingCancelEventArgs e)
     {
         object? parameter;
@@ -102,6 +106,8 @@ internal class ConnectedAnimationHelper
         }
     }
 
+    [DynamicWindowsRuntimeCast(typeof(Page))]
+    [DynamicWindowsRuntimeCast(typeof(Frame))]
     private void Frame_Navigated(object sender, NavigationEventArgs e)
     {
         var navigatedPage = (sender as Frame)!.Content as Page;

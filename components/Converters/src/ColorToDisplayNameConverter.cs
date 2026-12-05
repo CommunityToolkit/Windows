@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for more information.
 
 using Windows.UI;
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Converters;
 
@@ -12,6 +13,7 @@ namespace CommunityToolkit.WinUI.Converters;
 public partial class ColorToDisplayNameConverter : IValueConverter
 {
     /// <inheritdoc/>
+    [DynamicWindowsRuntimeCast(typeof(SolidColorBrush))]
     public object Convert(
         object value,
         Type targetType,

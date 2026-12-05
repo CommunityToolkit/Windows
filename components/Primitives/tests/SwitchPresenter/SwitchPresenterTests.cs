@@ -6,6 +6,7 @@ using CommunityToolkit.Tests;
 using CommunityToolkit.Tooling.TestGen;
 using CommunityToolkit.WinUI.Controls;
 using CommunityToolkit.WinUI.Converters;
+using WinRT;
 
 namespace PrimitivesTests;
 
@@ -55,6 +56,8 @@ public partial class SwitchPresenterTests : VisualUITestBase
     }
 
     [UIThreadTestMethod]
+    [DynamicWindowsRuntimeCast(typeof(TextBlock))]
+    [DynamicWindowsRuntimeCast(typeof(SolidColorBrush))]
     public async Task SwitchConverterBrushTest(SwitchConverterBrushSample page)
     {
         var combobox = page.FindDescendant<ComboBox>();

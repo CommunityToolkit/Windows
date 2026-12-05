@@ -7,6 +7,7 @@ using Microsoft.UI.Xaml.Shapes;
 #else
 using Windows.UI.Xaml.Shapes;
 #endif
+using WinRT;
 
 namespace CommunityToolkit.WinUI.DeveloperTools;
 /// <summary>
@@ -42,6 +43,7 @@ public partial class AlignmentGrid : ContentControl
     /// </summary>
     public Brush LineBrush
     {
+        [DynamicWindowsRuntimeCast(typeof(Brush))]
         get { return (Brush)GetValue(LineBrushProperty); }
         set { SetValue(LineBrushProperty, value); }
     }
@@ -80,6 +82,7 @@ public partial class AlignmentGrid : ContentControl
         Content = containerCanvas;
     }
 
+    [DynamicWindowsRuntimeCast(typeof(Brush))]
     private void Rebuild()
     {
         containerCanvas.Children.Clear();

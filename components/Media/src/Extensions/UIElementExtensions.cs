@@ -11,6 +11,7 @@ using Microsoft.UI.Xaml.Hosting;
 using Windows.UI.Composition;
 using Windows.UI.Xaml.Hosting;
 #endif
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Media;
 
@@ -53,6 +54,7 @@ public static class UIElementExtensions
     /// </summary>
     /// <param name="d">The target object the property was changed for.</param>
     /// <param name="e">The <see cref="DependencyPropertyChangedEventArgs"/> instance for the current event.</param>
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     private static async void OnVisualFactoryPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         UIElement element = (UIElement)d;

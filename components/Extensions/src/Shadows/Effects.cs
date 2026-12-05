@@ -2,6 +2,8 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using WinRT;
+
 namespace CommunityToolkit.WinUI;
 
 /// <summary>
@@ -35,6 +37,7 @@ public static class Effects
     public static readonly DependencyProperty ShadowProperty =
         DependencyProperty.RegisterAttached("Shadow", typeof(AttachedShadowBase), typeof(Effects), new PropertyMetadata(null, OnShadowChanged));
 
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     private static void OnShadowChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         if (!(d is FrameworkElement element))

@@ -2,6 +2,8 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using WinRT;
+
 namespace CommunityToolkit.WinUI.Animations;
 
 /// <summary>
@@ -14,6 +16,7 @@ public static class StoryboardAnimations
     /// </summary>
     /// <param name="storyboard">The target storyboard to start.</param>
     /// <returns>A <see cref="Task"/> that completes when <paramref name="storyboard"/> completes.</returns>
+    [DynamicWindowsRuntimeCast(typeof(Storyboard))]
     public static Task BeginAsync(this Storyboard storyboard)
     {
         TaskCompletionSource<object?> taskCompletionSource = new TaskCompletionSource<object?>();

@@ -10,6 +10,7 @@ using CursorShape = Microsoft.UI.Input.InputSystemCursorShape;
 using Cursor = Windows.UI.Core.CoreCursor;
 using CursorShape = Windows.UI.Core.CoreCursorType;
 #endif
+using WinRT;
 
 namespace CommunityToolkit.WinUI;
 
@@ -53,11 +54,14 @@ public static partial class FrameworkElementExtensions
     /// </summary>
     /// <param name="element">Object where the selector cursor type should be shown.</param>
     /// <returns>Cursor type set on target element.</returns>
+    [DynamicWindowsRuntimeCast(typeof(CursorShape))]
     public static CursorShape GetCursor(FrameworkElement element)
     {
         return (CursorShape)element.GetValue(CursorProperty);
     }
 
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+    [DynamicWindowsRuntimeCast(typeof(CursorShape))]
     private static void CursorChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         var element = d as FrameworkElement;
@@ -91,6 +95,7 @@ public static partial class FrameworkElementExtensions
         }
     }
 
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     private static void Element_PointerEntered(object sender, PointerRoutedEventArgs e)
     {
         if (Window.Current == null)
@@ -106,6 +111,7 @@ public static partial class FrameworkElementExtensions
 #endif
     }
 
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     private static void Element_PointerExited(object sender, PointerRoutedEventArgs e)
     {
         if (Window.Current == null)

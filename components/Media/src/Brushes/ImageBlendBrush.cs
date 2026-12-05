@@ -14,6 +14,7 @@ using Microsoft.UI.Xaml.Media.Imaging;
 using Windows.UI.Composition;
 using Windows.UI.Xaml.Media.Imaging;
 #endif
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Media;
 
@@ -30,6 +31,7 @@ public partial class ImageBlendBrush : XamlCompositionBrushBase
     /// </summary>
     public ImageSource Source
     {
+        [DynamicWindowsRuntimeCast(typeof(ImageSource))]
         get => (ImageSource)GetValue(SourceProperty);
         set => SetValue(SourceProperty, value);
     }
@@ -48,6 +50,7 @@ public partial class ImageBlendBrush : XamlCompositionBrushBase
     /// </summary>
     public Stretch Stretch
     {
+        [DynamicWindowsRuntimeCast(typeof(Stretch))]
         get => (Stretch)GetValue(StretchProperty);
         set => SetValue(StretchProperty, value);
     }
@@ -80,6 +83,7 @@ public partial class ImageBlendBrush : XamlCompositionBrushBase
         typeof(ImageBlendBrush),
         new PropertyMetadata(ImageBlendMode.Multiply, OnModeChanged));
 
+    [DynamicWindowsRuntimeCast(typeof(BitmapImage))]
     private static void OnImageSourceChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         var brush = (ImageBlendBrush)d;
@@ -102,6 +106,7 @@ public partial class ImageBlendBrush : XamlCompositionBrushBase
         }
     }
 
+    [DynamicWindowsRuntimeCast(typeof(Stretch))]
     private static void OnStretchChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         var brush = (ImageBlendBrush)d;
@@ -124,6 +129,7 @@ public partial class ImageBlendBrush : XamlCompositionBrushBase
     }
 
     /// <inheritdoc/>
+    [DynamicWindowsRuntimeCast(typeof(BitmapImage))]
     protected override void OnConnected()
     {
 #if WINUI2

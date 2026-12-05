@@ -4,6 +4,7 @@
 
 using CommunityToolkit.Tests;
 using CommunityToolkit.WinUI.Controls;
+using WinRT;
 
 namespace PrimitivesTests;
 
@@ -12,6 +13,7 @@ public class Test_WrapPanel_Visibility : VisualUITestBase
 {
     [TestCategory("WrapPanel")]
     [TestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public async Task Test_WrapPanel_Visibility_Horizontal_First()
     {
         await App.DispatcherQueue.EnqueueAsync(async () =>
@@ -74,6 +76,7 @@ public class Test_WrapPanel_Visibility : VisualUITestBase
 
     [TestCategory("WrapPanel")]
     [TestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public async Task Test_WrapPanel_Visibility_Horizontal_Middle()
     {
         await App.DispatcherQueue.EnqueueAsync(async () =>
@@ -134,6 +137,7 @@ public class Test_WrapPanel_Visibility : VisualUITestBase
 
     [TestCategory("WrapPanel")]
     [TestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public async Task Test_WrapPanel_Visibility_Horizontal_Last()
     {
         await App.DispatcherQueue.EnqueueAsync(async () =>

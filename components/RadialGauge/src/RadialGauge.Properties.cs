@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for more information.
 
 using CommunityToolkit.WinUI.Helpers;
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Controls;
 public partial class RadialGauge : RangeBase
@@ -205,6 +206,7 @@ public partial class RadialGauge : RangeBase
     /// </summary>
     public SolidColorBrush NeedleBrush
     {
+        [DynamicWindowsRuntimeCast(typeof(SolidColorBrush))]
         get { return (SolidColorBrush)GetValue(NeedleBrushProperty); }
         set { SetValue(NeedleBrushProperty, value); }
     }
@@ -214,6 +216,7 @@ public partial class RadialGauge : RangeBase
     /// </summary>
     public SolidColorBrush NeedleBorderBrush
     {
+        [DynamicWindowsRuntimeCast(typeof(SolidColorBrush))]
         get { return (SolidColorBrush)GetValue(NeedleBorderBrushProperty); }
         set { SetValue(NeedleBorderBrushProperty, value); }
     }
@@ -223,6 +226,7 @@ public partial class RadialGauge : RangeBase
     /// </summary>
     public Brush TrailBrush
     {
+        [DynamicWindowsRuntimeCast(typeof(Brush))]
         get { return (Brush)GetValue(TrailBrushProperty); }
         set { SetValue(TrailBrushProperty, value); }
     }
@@ -232,6 +236,7 @@ public partial class RadialGauge : RangeBase
     /// </summary>
     public Brush ScaleBrush
     {
+        [DynamicWindowsRuntimeCast(typeof(Brush))]
         get { return (Brush)GetValue(ScaleBrushProperty); }
         set { SetValue(ScaleBrushProperty, value); }
     }
@@ -241,6 +246,7 @@ public partial class RadialGauge : RangeBase
     /// </summary>
     public SolidColorBrush ScaleTickBrush
     {
+        [DynamicWindowsRuntimeCast(typeof(SolidColorBrush))]
         get { return (SolidColorBrush)GetValue(ScaleTickBrushProperty); }
         set { SetValue(ScaleTickBrushProperty, value); }
     }
@@ -260,6 +266,7 @@ public partial class RadialGauge : RangeBase
     /// </summary>
     public SolidColorBrush TickBrush
     {
+        [DynamicWindowsRuntimeCast(typeof(SolidColorBrush))]
         get { return (SolidColorBrush)GetValue(TickBrushProperty); }
         set { SetValue(TickBrushProperty, value); }
     }

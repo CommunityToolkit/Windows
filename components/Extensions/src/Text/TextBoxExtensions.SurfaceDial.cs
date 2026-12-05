@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for more information.
 
 using Windows.UI.Input;
+using WinRT;
 
 namespace CommunityToolkit.WinUI;
 
@@ -122,6 +123,7 @@ public static partial class TextBoxExtensions
     /// </summary>
     /// <param name="d">The <see cref="DependencyObject"/> we are dealing with, like a <see cref="TextBox"/>.</param>
     /// <param name="e">The arguments of the changed event.</param>
+    [DynamicWindowsRuntimeCast(typeof(TextBox))]
     private static void OnSurfaceDialOptionsPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         if (!IsSurfaceDialOptionsSupported)
@@ -182,6 +184,7 @@ public static partial class TextBoxExtensions
     /// </summary>
     /// <param name="sender">The TextBox in being affected.</param>
     /// <param name="e">The event arguments.</param>
+    [DynamicWindowsRuntimeCast(typeof(TextBox))]
     private static void TextBox_GotFocus_SurfaceDial(object sender, RoutedEventArgs e)
     {
         _textBox = sender as TextBox;

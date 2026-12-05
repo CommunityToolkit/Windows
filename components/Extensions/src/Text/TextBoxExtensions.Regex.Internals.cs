@@ -3,12 +3,14 @@
 // See the LICENSE file in the project root for more information.
 
 using CommunityToolkit.Common;
+using WinRT;
 
 namespace CommunityToolkit.WinUI;
 
 /// <inheritdoc cref="TextBoxExtensions"/>
 public static partial class TextBoxExtensions
 {
+    [DynamicWindowsRuntimeCast(typeof(TextBox))]
     private static void TextBoxRegexPropertyOnChange(DependencyObject sender, DependencyPropertyChangedEventArgs e)
     {
         var textBox = sender as TextBox;
@@ -28,6 +30,7 @@ public static partial class TextBoxExtensions
         textBox.TextChanged += TextBox_TextChanged;
     }
 
+    [DynamicWindowsRuntimeCast(typeof(TextBox))]
     private static void TextBox_TextChanged(object sender, TextChangedEventArgs e)
     {
         var textBox = (TextBox)sender;
@@ -35,12 +38,14 @@ public static partial class TextBoxExtensions
         ValidateTextBox(textBox, validationMode == ValidationMode.Dynamic);
     }
 
+    [DynamicWindowsRuntimeCast(typeof(TextBox))]
     private static void TextBox_Loaded(object sender, RoutedEventArgs e)
     {
         var textBox = (TextBox)sender;
         ValidateTextBox(textBox);
     }
 
+    [DynamicWindowsRuntimeCast(typeof(TextBox))]
     private static void TextBox_LostFocus(object sender, RoutedEventArgs e)
     {
         var textBox = (TextBox)sender;

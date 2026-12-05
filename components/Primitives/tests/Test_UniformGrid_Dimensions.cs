@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for more information.
 
 using CommunityToolkit.WinUI.Controls;
+using WinRT;
 
 namespace PrimitivesTests;
 
@@ -11,6 +12,7 @@ public class Test_UniformGrid_Dimensions
 {
     [TestCategory("UniformGrid")]
     [UITestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public void Test_UniformGrid_GetDimensions_NoElements()
     {
         var treeRoot = XamlReader.Load(@"<Page
@@ -39,6 +41,7 @@ public class Test_UniformGrid_Dimensions
 
     [TestCategory("UniformGrid")]
     [UITestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public void Test_UniformGrid_GetDimensions_AllVisible()
     {
         var treeRoot = XamlReader.Load(@"<Page
@@ -75,6 +78,7 @@ public class Test_UniformGrid_Dimensions
 
     [TestCategory("UniformGrid")]
     [UITestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public void Test_UniformGrid_GetDimensions_SomeVisible()
     {
         var treeRoot = XamlReader.Load(@"<Page
@@ -116,6 +120,7 @@ public class Test_UniformGrid_Dimensions
 
     [TestCategory("UniformGrid")]
     [UITestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public void Test_UniformGrid_GetDimensions_FirstColumn()
     {
         var treeRoot = XamlReader.Load(@"<Page
@@ -152,6 +157,7 @@ public class Test_UniformGrid_Dimensions
 
     [TestCategory("UniformGrid")]
     [UITestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public void Test_UniformGrid_GetDimensions_ElementLarger()
     {
         var treeRoot = XamlReader.Load(@"<Page
@@ -188,6 +194,7 @@ public class Test_UniformGrid_Dimensions
 
     [TestCategory("UniformGrid")]
     [UITestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public void Test_UniformGrid_GetDimensions_FirstColumnEqualsColumns()
     {
         var treeRoot = XamlReader.Load(@"<Page

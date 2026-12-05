@@ -2,6 +2,7 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using WinRT;
 using static CommunityToolkit.WinUI.Animations.AnimationExtensions;
 
 namespace CommunityToolkit.WinUI.Animations;
@@ -108,6 +109,7 @@ public abstract partial class KeyFrame<TValue, TKeyFrame> : KeyFrame, IKeyFrame<
     /// </summary>
     public EasingMode? EasingMode
     {
+        [DynamicWindowsRuntimeCast(typeof(EasingMode))]
         get => (EasingMode?)GetValue(EasingModeProperty);
         set => SetValue(EasingModeProperty, value);
     }

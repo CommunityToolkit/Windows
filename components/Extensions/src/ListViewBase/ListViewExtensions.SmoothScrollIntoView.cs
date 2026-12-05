@@ -2,6 +2,8 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using WinRT;
+
 namespace CommunityToolkit.WinUI;
 
 /// <summary>
@@ -20,6 +22,8 @@ public static partial class ListViewExtensions
     /// <param name="additionalHorizontalOffset">Adds additional horizontal offset</param>
     /// <param name="additionalVerticalOffset">Adds additional vertical offset</param>
     /// <returns>Returns <see cref="Task"/> that completes after scrolling</returns>
+    [DynamicWindowsRuntimeCast(typeof(SelectorItem))]
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     public static async Task SmoothScrollIntoViewWithIndexAsync(this ListViewBase listViewBase, int index, ScrollItemPlacement itemPlacement = ScrollItemPlacement.Default, bool disableAnimation = false, bool scrollIfVisible = true, int additionalHorizontalOffset = 0, int additionalVerticalOffset = 0)
     {
         if (index > (listViewBase.Items.Count - 1))

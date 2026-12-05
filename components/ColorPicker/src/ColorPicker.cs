@@ -18,6 +18,8 @@ using Windows.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Controls;
 using Colors = Windows.UI.Colors;
 #endif
+using WinRT;
+
 namespace CommunityToolkit.WinUI.Controls;
 
 /// <summary>
@@ -176,6 +178,12 @@ public partial class ColorPicker : Microsoft.UI.Xaml.Controls.ColorPicker
     /// <summary>
     /// Overrides when a template is applied in order to get the required controls.
     /// </summary>
+    [DynamicWindowsRuntimeCast(typeof(ColorSpectrum))]
+    [DynamicWindowsRuntimeCast(typeof(GridView))]
+    [DynamicWindowsRuntimeCast(typeof(TextBox))]
+    [DynamicWindowsRuntimeCast(typeof(ComboBox))]
+    [DynamicWindowsRuntimeCast(typeof(NumberBox))]
+    [DynamicWindowsRuntimeCast(typeof(Border))]
     protected override void OnApplyTemplate()
     {
         // We need to disconnect old events first
@@ -992,6 +1000,7 @@ public partial class ColorPicker : Microsoft.UI.Xaml.Controls.ColorPicker
     /// Validates and updates the current 'tab' or 'panel' selection.
     /// If the currently selected tab is collapsed, the next visible tab will be selected.
     /// </summary>
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     private void ValidateSelectedPanel()
     {
         object? selectedItem = null;
@@ -1184,6 +1193,7 @@ public partial class ColorPicker : Microsoft.UI.Xaml.Controls.ColorPicker
     /// <summary>
     /// Event handler to draw checkered backgrounds on-demand as controls are loaded.
     /// </summary>
+    [DynamicWindowsRuntimeCast(typeof(Border))]
     private async void CheckeredBackgroundBorder_Loaded(object sender, RoutedEventArgs e)
     {
         if (sender is Border border)
@@ -1209,6 +1219,7 @@ public partial class ColorPicker : Microsoft.UI.Xaml.Controls.ColorPicker
     /// We are setting the value here instead of ElementName binding as a workaround for AoT issues.
     /// (See https://github.com/microsoft/microsoft-ui-xaml/issues/10214)
     /// </summary>
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     private void ColorPanelSelector_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (this.ContentContainer is null ||
@@ -1339,6 +1350,7 @@ public partial class ColorPicker : Microsoft.UI.Xaml.Controls.ColorPicker
     /// Event handler for when a color is selected from the palette.
     /// This will update the current color.
     /// </summary>
+    [DynamicWindowsRuntimeCast(typeof(GridView))]
     private void PaletteItemGridView_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if ((sender as GridView)?.SelectedValue is not Color selectedColor)
@@ -1393,6 +1405,7 @@ public partial class ColorPicker : Microsoft.UI.Xaml.Controls.ColorPicker
     /// Event handler for when a key is pressed within the Hex RGB value TextBox.
     /// This is used to trigger a re-evaluation of the color based on the TextBox value.
     /// </summary>
+    [DynamicWindowsRuntimeCast(typeof(TextBox))]
     private void HexInputTextBox_KeyDown(object sender, KeyRoutedEventArgs e)
     {
         if (e.Key == Windows.System.VirtualKey.Enter)
@@ -1417,6 +1430,7 @@ public partial class ColorPicker : Microsoft.UI.Xaml.Controls.ColorPicker
     /// Event handler for when the Hex RGB value TextBox looses focus.
     /// This is used to trigger a re-evaluation of the color based on the TextBox value.
     /// </summary>
+    [DynamicWindowsRuntimeCast(typeof(TextBox))]
     private void HexInputTextBox_LostFocus(object sender, RoutedEventArgs e)
     {
         try
@@ -1464,6 +1478,7 @@ public partial class ColorPicker : Microsoft.UI.Xaml.Controls.ColorPicker
     /// <summary>
     /// Event handler for when the value within one of the channel Sliders is changed.
     /// </summary>
+    [DynamicWindowsRuntimeCast(typeof(Slider))]
     private void ChannelSlider_ValueChanged(object sender, RangeBaseValueChangedEventArgs e)
     {
         double senderValue = (sender as Slider)?.Value ?? double.NaN;

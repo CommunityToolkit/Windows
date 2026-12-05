@@ -4,6 +4,7 @@
 
 using CommunityToolkit.Tests;
 using CommunityToolkit.WinUI.Controls;
+using WinRT;
 
 namespace PrimitivesTests;
 
@@ -11,6 +12,9 @@ public partial class Test_ConstrainedBox : VisualUITestBase
 {
     [TestCategory("ConstrainedBox")]
     [TestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+    [DynamicWindowsRuntimeCast(typeof(Grid))]
+    [DynamicWindowsRuntimeCast(typeof(Border))]
     public async Task Test_ConstrainedBox_Normal_ScaleX()
     {
         await App.DispatcherQueue.EnqueueAsync(async () =>
@@ -60,6 +64,9 @@ public partial class Test_ConstrainedBox : VisualUITestBase
 
     [TestCategory("ConstrainedBox")]
     [TestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+    [DynamicWindowsRuntimeCast(typeof(Grid))]
+    [DynamicWindowsRuntimeCast(typeof(Border))]
     public async Task Test_ConstrainedBox_Normal_ScaleY()
     {
         await App.DispatcherQueue.EnqueueAsync(async () =>

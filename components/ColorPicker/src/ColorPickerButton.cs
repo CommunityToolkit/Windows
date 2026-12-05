@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for more information.
 
 using Windows.UI;
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Controls;
 
@@ -22,6 +23,7 @@ public partial class ColorPickerButton : DropDownButton
     /// </summary>
     public Style ColorPickerStyle
     {
+        [DynamicWindowsRuntimeCast(typeof(Style))]
         get
         {
             return (Style)GetValue(ColorPickerStyleProperty);
@@ -43,6 +45,7 @@ public partial class ColorPickerButton : DropDownButton
     /// </summary>
     public Style FlyoutPresenterStyle
     {
+        [DynamicWindowsRuntimeCast(typeof(Style))]
         get
         {
             return (Style)GetValue(FlyoutPresenterStyleProperty);
@@ -95,6 +98,7 @@ public partial class ColorPickerButton : DropDownButton
     }
 
     /// <inheritdoc/>
+    [DynamicWindowsRuntimeCast(typeof(Border))]
     protected override void OnApplyTemplate()
     {
         if (ColorPicker != null)
@@ -153,6 +157,7 @@ public partial class ColorPickerButton : DropDownButton
         SelectedColor = args.NewColor;
     }
 
+    [DynamicWindowsRuntimeCast(typeof(Border))]
     private async void CheckeredBackgroundBorder_Loaded(object sender, RoutedEventArgs e)
     {
         if (sender is Border border)

@@ -7,6 +7,7 @@ using Microsoft.UI.Composition;
 #else
 using Windows.UI.Composition;
 #endif
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Animations;
 
@@ -74,6 +75,7 @@ public abstract partial class Animation : DependencyObject, ITimeline
     /// </summary>
     public EasingMode? EasingMode
     {
+        [DynamicWindowsRuntimeCast(typeof(EasingMode))]
         get => (EasingMode?)GetValue(EasingModeProperty);
         set => SetValue(EasingModeProperty, value);
     }
@@ -112,6 +114,7 @@ public abstract partial class Animation : DependencyObject, ITimeline
     /// </summary>
     public AnimationDelayBehavior DelayBehavior
     {
+        [DynamicWindowsRuntimeCast(typeof(AnimationDelayBehavior))]
         get => (AnimationDelayBehavior)GetValue(DelayBehaviorProperty);
         set => SetValue(DelayBehaviorProperty, value);
     }

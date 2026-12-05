@@ -2,6 +2,8 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using WinRT;
+
 namespace CommunityToolkit.WinUI.Controls;
 
 public partial class Segmented
@@ -20,6 +22,7 @@ public partial class Segmented
     /// </summary>
     public Orientation Orientation
     {
+        [DynamicWindowsRuntimeCast(typeof(Orientation))]
         get => (Orientation)GetValue(OrientationProperty);
         set => SetValue(OrientationProperty, value);
     }

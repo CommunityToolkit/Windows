@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for more information.
 
 using CommunityToolkit.WinUI.Controls;
+using WinRT;
 
 namespace PrimitivesTests;
 
@@ -11,6 +12,7 @@ public class Test_UniformGrid_RowColDefinitions
 {
     [TestCategory("UniformGrid")]
     [UITestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public void Test_UniformGrid_SetupRowDefinitions_AllAutomatic()
     {
         var treeroot = XamlReader.Load(@"<Page
@@ -82,6 +84,7 @@ public class Test_UniformGrid_RowColDefinitions
 
     [TestCategory("UniformGrid")]
     [UITestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public void Test_UniformGrid_SetupRowDefinitions_FirstFixed()
     {
         var treeroot = XamlReader.Load(@"<Page
@@ -177,6 +180,7 @@ public class Test_UniformGrid_RowColDefinitions
 
     [TestCategory("UniformGrid")]
     [UITestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public void Test_UniformGrid_SetupRowDefinitions_MiddleFixed()
     {
         var treeroot = XamlReader.Load(@"<Page
@@ -277,6 +281,7 @@ public class Test_UniformGrid_RowColDefinitions
 
     [TestCategory("UniformGrid")]
     [UITestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public void Test_UniformGrid_SetupRowDefinitions_MiddleAndEndFixed()
     {
         var treeroot = XamlReader.Load(@"<Page
@@ -412,6 +417,7 @@ public class Test_UniformGrid_RowColDefinitions
 
     [TestCategory("UniformGrid")]
     [UITestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public void Test_UniformGrid_SetupColumnDefinitions_AllAutomatic()
     {
         var treeroot = XamlReader.Load(@"<Page
@@ -483,6 +489,7 @@ public class Test_UniformGrid_RowColDefinitions
 
     [TestCategory("UniformGrid")]
     [UITestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public void Test_UniformGrid_SetupColumnDefinitions_FirstFixed()
     {
         var treeroot = XamlReader.Load(@"<Page
@@ -578,6 +585,7 @@ public class Test_UniformGrid_RowColDefinitions
 
     [TestCategory("UniformGrid")]
     [UITestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public void Test_UniformGrid_SetupColumnDefinitions_MiddleFixed()
     {
         var treeroot = XamlReader.Load(@"<Page
@@ -680,6 +688,7 @@ public class Test_UniformGrid_RowColDefinitions
 
     [TestCategory("UniformGrid")]
     [UITestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public void Test_UniformGrid_SetupColumnDefinitions_FirstAndEndFixed()
     {
         var treeroot = XamlReader.Load(@"<Page

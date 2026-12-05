@@ -2,6 +2,7 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 using System.Diagnostics.CodeAnalysis;
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Controls;
 
@@ -70,6 +71,8 @@ public partial class LayoutTransformControl : Control
     /// <summary>
     /// Called whenever the control's template changes.
     /// </summary>
+    [DynamicWindowsRuntimeCast(typeof(Panel))]
+    [DynamicWindowsRuntimeCast(typeof(MatrixTransform))]
     protected override void OnApplyTemplate()
     {
         // Save existing content and remove it from the visual tree
@@ -147,6 +150,12 @@ public partial class LayoutTransformControl : Control
     /// <param name="transform">The transform to create a matrix for.
     /// </param>
     /// <returns>The matrix calculated from the transform.</returns>
+    [DynamicWindowsRuntimeCast(typeof(TransformGroup))]
+    [DynamicWindowsRuntimeCast(typeof(RotateTransform))]
+    [DynamicWindowsRuntimeCast(typeof(ScaleTransform))]
+    [DynamicWindowsRuntimeCast(typeof(SkewTransform))]
+    [DynamicWindowsRuntimeCast(typeof(MatrixTransform))]
+    [DynamicWindowsRuntimeCast(typeof(CompositeTransform))]
     private Matrix GetTransformMatrix(Transform transform)
     {
         if (transform != null)

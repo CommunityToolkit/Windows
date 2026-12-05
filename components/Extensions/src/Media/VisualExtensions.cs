@@ -12,6 +12,7 @@ using Microsoft.UI.Xaml.Hosting;
 using Windows.UI.Composition;
 using Windows.UI.Xaml.Hosting;
 #endif
+using WinRT;
 
 namespace CommunityToolkit.WinUI;
 
@@ -37,6 +38,7 @@ public static class VisualExtensions
     /// </summary>
     /// <param name="obj">The <see cref="UIElement"/></param>
     /// <returns>A <see cref="Vector2"/> string representation of the <see cref="Visual.AnchorPoint"/></returns>
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     public static string GetAnchorPoint(DependencyObject obj)
     {
         if (obj is UIElement element)
@@ -52,6 +54,7 @@ public static class VisualExtensions
     /// </summary>
     /// <param name="obj">The <see cref="UIElement"/></param>
     /// <param name="value">The string representation of the <see cref="Vector2"/> to be set</param>
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     public static void SetAnchorPoint(DependencyObject obj, string value)
     {
         if (obj is UIElement element)
@@ -67,6 +70,7 @@ public static class VisualExtensions
     /// </summary>
     /// <param name="obj">The <see cref="UIElement"/></param>
     /// <returns>A <see cref="Vector3"/> string representation of the <see cref="Visual.CenterPoint"/></returns>
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     public static string GetCenterPoint(DependencyObject obj)
     {
         if (obj is UIElement element)
@@ -82,6 +86,7 @@ public static class VisualExtensions
     /// </summary>
     /// <param name="obj">The <see cref="UIElement"/></param>
     /// <param name="value">The string representation of the <see cref="Vector3"/> to be set</param>
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     public static void SetCenterPoint(DependencyObject obj, string value)
     {
         if (obj is UIElement element)
@@ -97,6 +102,7 @@ public static class VisualExtensions
     /// </summary>
     /// <param name="obj">The <see cref="UIElement"/></param>
     /// <returns>A <see cref="Vector3"/> string representation of the <see cref="Visual.Offset"/></returns>
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     public static string GetOffset(DependencyObject obj)
     {
         if (obj is UIElement element)
@@ -112,6 +118,7 @@ public static class VisualExtensions
     /// </summary>
     /// <param name="obj">The <see cref="UIElement"/></param>
     /// <param name="value">The string representation of the <see cref="Vector3"/> to be set</param>
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     public static void SetOffset(DependencyObject obj, string value)
     {
         if (obj is UIElement element)
@@ -127,6 +134,7 @@ public static class VisualExtensions
     /// </summary>
     /// <param name="obj">The <see cref="DependencyObject"/> instance.</param>
     /// <returns>The <see cref="string"/> representation of the <c>"Translation"</c> property property.</returns>
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     public static string GetTranslation(DependencyObject obj)
     {
         if (obj is UIElement element)
@@ -142,6 +150,7 @@ public static class VisualExtensions
     /// </summary>
     /// <param name="obj">The <see cref="DependencyObject"/> instance.</param>
     /// <param name="value">The <see cref="string"/> representation of the <c>"Translation"</c> property property to be set.</param>
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     public static void SetTranslation(DependencyObject obj, string value)
     {
         if (obj is UIElement element)
@@ -157,6 +166,7 @@ public static class VisualExtensions
     /// </summary>
     /// <param name="obj">The <see cref="UIElement"/></param>
     /// <returns>The <see cref="Visual.Opacity"/> of the <see cref="UIElement"/></returns>
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     public static double GetOpacity(DependencyObject obj)
     {
         if (obj is UIElement element)
@@ -172,6 +182,7 @@ public static class VisualExtensions
     /// </summary>
     /// <param name="obj">The <see cref="UIElement"/></param>
     /// <param name="value">The opacity to be set between 0.0 and 1.0</param>
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     public static void SetOpacity(DependencyObject obj, double value)
     {
         if (obj is UIElement element)
@@ -187,6 +198,7 @@ public static class VisualExtensions
     /// </summary>
     /// <param name="obj">The <see cref="UIElement"/></param>
     /// <returns>The <see cref="Visual.RotationAngle"/> of the <see cref="UIElement"/></returns>
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     public static double GetRotationAngle(DependencyObject obj)
     {
         if (obj is UIElement element)
@@ -202,6 +214,7 @@ public static class VisualExtensions
     /// </summary>
     /// <param name="obj">The <see cref="UIElement"/></param>
     /// <param name="value">The rotation in radians</param>
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     public static void SetRotationAngle(DependencyObject obj, double value)
     {
         if (obj is UIElement element)
@@ -217,6 +230,7 @@ public static class VisualExtensions
     /// </summary>
     /// <param name="obj">The <see cref="UIElement"/></param>
     /// <returns>The <see cref="Visual.RotationAngleInDegrees"/> of the <see cref="UIElement"/></returns>
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     public static double GetRotationAngleInDegrees(DependencyObject obj)
     {
         if (obj is UIElement element)
@@ -232,6 +246,7 @@ public static class VisualExtensions
     /// </summary>
     /// <param name="obj">The <see cref="UIElement"/></param>
     /// <param name="value">The rotation in degrees</param>
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     public static void SetRotationAngleInDegrees(DependencyObject obj, double value)
     {
         if (obj is UIElement element)
@@ -247,6 +262,7 @@ public static class VisualExtensions
     /// </summary>
     /// <param name="obj">The <see cref="UIElement"/></param>
     /// <returns>A <see cref="Vector3"/> string representation of the <see cref="Visual.RotationAxis"/></returns>
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     public static string GetRotationAxis(DependencyObject obj)
     {
         if (obj is UIElement element)
@@ -262,6 +278,7 @@ public static class VisualExtensions
     /// </summary>
     /// <param name="obj">The <see cref="UIElement"/></param>
     /// <param name="value">The string representation of the <see cref="Vector3"/> to be set</param>
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     public static void SetRotationAxis(DependencyObject obj, string value)
     {
         if (obj is UIElement element)
@@ -277,6 +294,7 @@ public static class VisualExtensions
     /// </summary>
     /// <param name="obj">The <see cref="UIElement"/></param>
     /// <returns>A <see cref="Vector3"/> string representation of the <see cref="Visual.Scale"/></returns>
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     public static string GetScale(DependencyObject obj)
     {
         if (obj is UIElement element)
@@ -292,6 +310,7 @@ public static class VisualExtensions
     /// </summary>
     /// <param name="obj">The <see cref="UIElement"/></param>
     /// <param name="value">The string representation of the <see cref="Vector3"/> to be set</param>
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     public static void SetScale(DependencyObject obj, string value)
     {
         if (obj is UIElement element)
@@ -307,6 +326,7 @@ public static class VisualExtensions
     /// </summary>
     /// <param name="obj">The <see cref="UIElement"/></param>
     /// <returns>A <see cref="Vector2"/> string representation of the <see cref="Visual.Size"/></returns>
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     public static string GetSize(DependencyObject obj)
     {
         if (obj is UIElement element)
@@ -322,6 +342,7 @@ public static class VisualExtensions
     /// </summary>
     /// <param name="obj">The <see cref="UIElement"/></param>
     /// <param name="value">The string representation of the <see cref="Vector2"/> to be set</param>
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     public static void SetSize(DependencyObject obj, string value)
     {
         if (obj is UIElement element)
@@ -500,6 +521,7 @@ public static class VisualExtensions
         }
     }
 
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     private static void OnNormalizedCenterPointChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         if (d is FrameworkElement element &&

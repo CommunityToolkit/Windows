@@ -2,12 +2,13 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
-using static CommunityToolkit.WinUI.Animations.AnimationExtensions;
 #if WINAPPSDK
 using Microsoft.UI.Composition;
 #else
 using Windows.UI.Composition;
 #endif
+using WinRT;
+using static CommunityToolkit.WinUI.Animations.AnimationExtensions;
 
 namespace CommunityToolkit.WinUI.Animations;
 
@@ -170,6 +171,8 @@ public sealed partial class AnimationBuilder
         private sealed record Factory(ICompositionAnimationFactory Builder) : ICompositionAnimationFactory
         {
             /// <inheritdoc/>
+            [DynamicWindowsRuntimeCast(typeof(Visual))]
+            [DynamicWindowsRuntimeCast(typeof(InsetClip))]
             public CompositionAnimation GetAnimation(CompositionObject targetHint, out CompositionObject? target)
             {
                 Visual visual = (Visual)targetHint;
@@ -273,6 +276,8 @@ public sealed partial class AnimationBuilder
         private sealed record Factory(IXamlAnimationFactory Builder) : IXamlAnimationFactory
         {
             /// <inheritdoc/>
+            [DynamicWindowsRuntimeCast(typeof(UIElement))]
+            [DynamicWindowsRuntimeCast(typeof(CompositeTransform))]
             public Timeline GetAnimation(DependencyObject targetHint)
             {
                 UIElement element = (UIElement)targetHint;

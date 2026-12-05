@@ -2,6 +2,8 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using WinRT;
+
 namespace CommunityToolkit.WinUI.Animations;
 
 /// <summary>
@@ -52,6 +54,7 @@ public static class Explicit
     /// </summary>
     /// <param name="d">The target object the property was changed for.</param>
     /// <param name="e">The <see cref="DependencyPropertyChangedEventArgs"/> instance for the current event.</param>
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     private static void OnAnimationsPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         if (d is not UIElement element)

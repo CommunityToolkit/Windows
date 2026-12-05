@@ -13,6 +13,7 @@ using Windows.UI;
 using Windows.System;
 using Windows.UI.Text;
 #endif
+using WinRT;
 
 namespace RichSuggestBoxExperiment.Samples;
 
@@ -72,6 +73,8 @@ public sealed partial class RichSuggestBoxPlainTextSample : Page
             sender.ItemsSource = this._emailSamples.Where(x => x.DisplayName.Contains(args.QueryText!, StringComparison.OrdinalIgnoreCase));
     }
 
+    [DynamicWindowsRuntimeCast(typeof(Flyout))]
+    [DynamicWindowsRuntimeCast(typeof(ContentPresenter))]
     private void SuggestingBox_TokenPointerOver(RichSuggestBox sender, RichSuggestTokenPointerOverEventArgs args)
     {
         var flyout = (Flyout)FlyoutBase.GetAttachedFlyout(sender);

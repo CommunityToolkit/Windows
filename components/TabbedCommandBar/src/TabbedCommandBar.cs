@@ -2,6 +2,7 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using WinRT;
 using NavigationView = Microsoft.UI.Xaml.Controls.NavigationView;
 using NavigationViewSelectionChangedEventArgs = Microsoft.UI.Xaml.Controls.NavigationViewSelectionChangedEventArgs;
 
@@ -39,6 +40,9 @@ public partial class TabbedCommandBar : NavigationView
     }
 
     /// <inheritdoc/>
+    [DynamicWindowsRuntimeCast(typeof(ContentControl))]
+    [DynamicWindowsRuntimeCast(typeof(Border))]
+    [DynamicWindowsRuntimeCast(typeof(Storyboard))]
     protected override void OnApplyTemplate()
     {
         base.OnApplyTemplate();
@@ -94,6 +98,7 @@ public partial class TabbedCommandBar : NavigationView
         _tabChangedStoryboard?.Begin();
     }
 
+    [DynamicWindowsRuntimeCast(typeof(Visibility))]
     private void SelectedItemVisibilityChanged(DependencyObject sender, DependencyProperty dp)
     {
         // If the item is not visible, default to the first tab

@@ -2,6 +2,8 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using WinRT;
+
 namespace CommunityToolkit.WinUI.Controls;
 
 /// <summary>
@@ -198,6 +200,7 @@ public partial class TokenizingTextBox : ListViewBase
     /// </summary>
     public Style AutoSuggestBoxStyle
     {
+        [DynamicWindowsRuntimeCast(typeof(Style))]
         get => (Style)GetValue(AutoSuggestBoxStyleProperty);
         set => SetValue(AutoSuggestBoxStyleProperty, value);
     }
@@ -207,6 +210,7 @@ public partial class TokenizingTextBox : ListViewBase
     /// </summary>
     public Style AutoSuggestBoxTextBoxStyle
     {
+        [DynamicWindowsRuntimeCast(typeof(Style))]
         get => (Style)GetValue(AutoSuggestBoxStyleProperty);
         set => SetValue(AutoSuggestBoxStyleProperty, value);
     }
@@ -225,6 +229,7 @@ public partial class TokenizingTextBox : ListViewBase
     /// </summary>
     public DataTemplate TokenItemTemplate
     {
+        [DynamicWindowsRuntimeCast(typeof(DataTemplate))]
         get => (DataTemplate)GetValue(TokenItemTemplateProperty);
         set => SetValue(TokenItemTemplateProperty, value);
     }
@@ -234,6 +239,7 @@ public partial class TokenizingTextBox : ListViewBase
     /// </summary>
     public DataTemplateSelector TokenItemTemplateSelector
     {
+        [DynamicWindowsRuntimeCast(typeof(DataTemplateSelector))]
         get => (DataTemplateSelector)GetValue(TokenItemTemplateSelectorProperty);
         set => SetValue(TokenItemTemplateSelectorProperty, value);
     }
@@ -270,6 +276,7 @@ public partial class TokenizingTextBox : ListViewBase
     /// </summary>
     public IconSource QueryIcon
     {
+        [DynamicWindowsRuntimeCast(typeof(IconSource))]
         get => (IconSource)GetValue(QueryIconProperty);
         set => SetValue(QueryIconProperty, value);
     }
@@ -297,6 +304,7 @@ public partial class TokenizingTextBox : ListViewBase
     /// </summary>
     public DataTemplate SuggestedItemTemplate
     {
+        [DynamicWindowsRuntimeCast(typeof(DataTemplate))]
         get => (DataTemplate)GetValue(SuggestedItemTemplateProperty);
         set => SetValue(SuggestedItemTemplateProperty, value);
     }
@@ -306,6 +314,7 @@ public partial class TokenizingTextBox : ListViewBase
     /// </summary>
     public DataTemplateSelector SuggestedItemTemplateSelector
     {
+        [DynamicWindowsRuntimeCast(typeof(DataTemplateSelector))]
         get => (DataTemplateSelector)GetValue(SuggestedItemTemplateSelectorProperty);
         set => SetValue(SuggestedItemTemplateSelectorProperty, value);
     }
@@ -315,6 +324,7 @@ public partial class TokenizingTextBox : ListViewBase
     /// </summary>
     public Style SuggestedItemContainerStyle
     {
+        [DynamicWindowsRuntimeCast(typeof(Style))]
         get => (Style)GetValue(SuggestedItemContainerStyleProperty);
         set => SetValue(SuggestedItemContainerStyleProperty, value);
     }

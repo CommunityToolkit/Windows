@@ -2,6 +2,8 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using WinRT;
+
 namespace CommunityToolkit.WinUI;
 
 /// <summary>
@@ -84,6 +86,7 @@ public static partial class FrameworkElementExtensions
         obj.SetValue(ActualWidthProperty, value);
     }
 
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     private static void OnEnableActualSizeBindingPropertyChanged(DependencyObject sender, DependencyPropertyChangedEventArgs args)
     {
         var baseElement = sender as FrameworkElement;
@@ -107,6 +110,7 @@ public static partial class FrameworkElementExtensions
         }
     }
 
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     private static void UpdateActualSizeProperties(object sender, RoutedEventArgs? routedEventArgs)
     {
         var baseElement = sender as FrameworkElement;

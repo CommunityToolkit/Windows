@@ -11,6 +11,7 @@ using Microsoft.UI.Text;
 #else
 using Windows.UI.Text;
 #endif
+using WinRT;
 
 namespace RichSuggestBoxTests;
 
@@ -317,6 +318,7 @@ public class Test_RichSuggestBox : VisualUITestBase
     [TestMethod]
     [DataRow(true, DisplayName = "Popup open, request pending")]
     [DataRow(false, DisplayName = "Popup closed, request pending")]
+    [DynamicWindowsRuntimeCast(typeof(Popup))]
     public async Task Test_RichSuggestBox_UnloadClosesSuggestionPopup(bool openPopupBeforeUnload)
     {
         await App.DispatcherQueue.EnqueueAsync(async () =>

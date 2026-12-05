@@ -4,6 +4,7 @@
 
 using CommunityToolkit.Tests;
 using CommunityToolkit.WinUI.Controls;
+using WinRT;
 
 namespace PrimitivesTests;
 
@@ -16,6 +17,8 @@ public partial class Test_ConstrainedBox : VisualUITestBase
 {
     [TestCategory("ConstrainedBox")]
     [TestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+    [DynamicWindowsRuntimeCast(typeof(Border))]
     public async Task Test_ConstrainedBox_Constrain_AspectMaxHeight()
     {
         await App.DispatcherQueue.EnqueueAsync(async () =>
@@ -55,6 +58,8 @@ public partial class Test_ConstrainedBox : VisualUITestBase
 
     [TestCategory("ConstrainedBox")]
     [TestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+    [DynamicWindowsRuntimeCast(typeof(Border))]
     public async Task Test_ConstrainedBox_Constrain_AspectMaxWidth()
     {
         await App.DispatcherQueue.EnqueueAsync(async () =>
@@ -94,6 +99,8 @@ public partial class Test_ConstrainedBox : VisualUITestBase
 
     [TestCategory("ConstrainedBox")]
     [TestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+    [DynamicWindowsRuntimeCast(typeof(Border))]
     public async Task Test_ConstrainedBox_Constrain_AspectBothMaxWidthHeight()
     {
         await App.DispatcherQueue.EnqueueAsync(async () =>

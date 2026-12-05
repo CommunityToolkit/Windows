@@ -13,6 +13,7 @@ using Microsoft.UI.Xaml.Media.Imaging;
 #else
 using Windows.UI.Xaml.Media.Imaging;
 #endif
+using WinRT;
 
 namespace HelpersExperiment.Samples;
 
@@ -104,6 +105,7 @@ public sealed partial class CameraHelperSample : UserControl
         SetUIControls(result);
     }
 
+    [DynamicWindowsRuntimeCast(typeof(MediaFrameSourceGroup))]
     private async void FrameSourceGroupCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (FrameSourceGroupCombo.SelectedItem is MediaFrameSourceGroup selectedGroup && _cameraHelper != null)

@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for more information.
 
 using Microsoft.UI.Xaml.Controls;
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Controls;
 
@@ -59,6 +60,7 @@ public partial class SettingsExpander
     /// </summary>
     public StyleSelector ItemContainerStyleSelector
     {
+        [DynamicWindowsRuntimeCast(typeof(StyleSelector))]
         get { return (StyleSelector)GetValue(ItemContainerStyleSelectorProperty); }
         set { SetValue(ItemContainerStyleSelectorProperty, value); }
     }
@@ -84,6 +86,7 @@ public partial class SettingsExpander
         }
     }
 
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     private void ItemsRepeater_ElementPrepared(MUXC.ItemsRepeater sender, MUXC.ItemsRepeaterElementPreparedEventArgs args)
     {
         if (ItemContainerStyleSelector != null &&

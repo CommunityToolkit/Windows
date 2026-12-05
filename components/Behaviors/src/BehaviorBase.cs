@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for more information.
 
 using Microsoft.Xaml.Interactivity;
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Behaviors;
 
@@ -39,6 +40,7 @@ public abstract class BehaviorBase<T> : Behavior<T>
     /// <remarks>
     /// Override this to hook up functionality to the <see cref="P:Microsoft.Xaml.Interactivity.Behavior.AssociatedObject" />
     /// </remarks>
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     protected override void OnAttached()
     {
         base.OnAttached();
@@ -60,6 +62,7 @@ public abstract class BehaviorBase<T> : Behavior<T>
     /// <remarks>
     /// Override this to unhook functionality from the <see cref="P:Microsoft.Xaml.Interactivity.Behavior.AssociatedObject" />
     /// </remarks>
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     protected override void OnDetaching()
     {
         base.OnDetaching();

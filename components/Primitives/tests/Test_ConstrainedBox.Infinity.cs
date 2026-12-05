@@ -4,6 +4,7 @@
 
 using CommunityToolkit.Tests;
 using CommunityToolkit.WinUI.Controls;
+using WinRT;
 
 namespace PrimitivesTests;
 
@@ -14,6 +15,8 @@ public partial class Test_ConstrainedBox : VisualUITestBase
 {
     [TestCategory("ConstrainedBox")]
     [TestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+    [DynamicWindowsRuntimeCast(typeof(Border))]
     public async Task Test_ConstrainedBox_AllInfinite_AspectWidthFallback()
     {
         await App.DispatcherQueue.EnqueueAsync(async () =>
@@ -59,6 +62,8 @@ public partial class Test_ConstrainedBox : VisualUITestBase
 
     [TestCategory("ConstrainedBox")]
     [TestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+    [DynamicWindowsRuntimeCast(typeof(Border))]
     public async Task Test_ConstrainedBox_AllInfinite_AspectHeightFallback()
     {
         await App.DispatcherQueue.EnqueueAsync(async () =>
@@ -100,6 +105,9 @@ public partial class Test_ConstrainedBox : VisualUITestBase
 
     [TestCategory("ConstrainedBox")]
     [TestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+    [DynamicWindowsRuntimeCast(typeof(ScrollViewer))]
+    [DynamicWindowsRuntimeCast(typeof(Border))]
     public async Task Test_ConstrainedBox_AllInfinite_AspectBothFallback()
     {
         await App.DispatcherQueue.EnqueueAsync(async () =>

@@ -11,6 +11,7 @@ using Microsoft.UI.Xaml.Media.Imaging;
 using Windows.UI.Xaml.Media.Imaging;
 using Path = Windows.UI.Xaml.Shapes.Path;
 #endif
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Controls;
 
@@ -161,6 +162,10 @@ public partial class ImageCropper : Control
     }
 
     /// <inheritdoc/>
+    [DynamicWindowsRuntimeCast(typeof(Grid))]
+    [DynamicWindowsRuntimeCast(typeof(Canvas))]
+    [DynamicWindowsRuntimeCast(typeof(Image))]
+    [DynamicWindowsRuntimeCast(typeof(Path))]
     protected override void OnApplyTemplate()
     {
         UnhookEvents();

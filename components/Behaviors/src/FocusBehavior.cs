@@ -7,6 +7,7 @@ using Windows.System;
 #elif WINAPPSDK
 using Microsoft.UI.Dispatching;
 #endif
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Behaviors;
 
@@ -106,6 +107,7 @@ public sealed class FocusBehavior : BehaviorBase<UIElement>
         behavior.ApplyFocus();
     }
 
+    [DynamicWindowsRuntimeCast(typeof(ListViewBase))]
     private void ApplyFocus()
     {
         if (Targets.Count == 0)
@@ -175,6 +177,7 @@ public sealed class FocusBehavior : BehaviorBase<UIElement>
         ApplyFocus();
     }
 
+    [DynamicWindowsRuntimeCast(typeof(ListViewBase))]
     private void Stop(FocusTargetList? targets = null)
     {
         if (_timer.IsRunning)

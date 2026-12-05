@@ -4,6 +4,7 @@
 
 using CommunityToolkit.WinUI.Animations;
 using Microsoft.Xaml.Interactivity;
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Behaviors;
 
@@ -35,6 +36,7 @@ public sealed partial class StopAnimationAction : DependencyObject, IAction
     /// </summary>
     public UIElement TargetObject
     {
+        [DynamicWindowsRuntimeCast(typeof(UIElement))]
         get => (UIElement)GetValue(TargetObjectProperty);
         set => SetValue(TargetObjectProperty, value);
     }
@@ -49,6 +51,7 @@ public sealed partial class StopAnimationAction : DependencyObject, IAction
         new PropertyMetadata(null));
 
     /// <inheritdoc/>
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     public object Execute(object sender, object parameter)
     {
         if (Animation is null)

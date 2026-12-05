@@ -4,6 +4,7 @@
 
 using CommunityToolkit.Tests;
 using CommunityToolkit.Tooling.TestGen;
+using WinRT;
 
 namespace ExtensionsTests;
 
@@ -12,6 +13,10 @@ public partial class BitmapIconExtensionTests : VisualUITestBase
 {
     [TestCategory("BitmapIconExtension")]
     [UIThreadTestMethod]
+    [DynamicWindowsRuntimeCast(typeof(Button))]
+    [DynamicWindowsRuntimeCast(typeof(MenuFlyoutItem))]
+    [DynamicWindowsRuntimeCast(typeof(MenuFlyout))]
+    [DynamicWindowsRuntimeCast(typeof(BitmapIcon))]
     public void BitmapIconExtension_MarkupExtension_ProvideImage(BitmapIconExtensionTestPage page)
     {
         var button = page.FindDescendant("ColorButton") as Button;
@@ -32,6 +37,10 @@ public partial class BitmapIconExtensionTests : VisualUITestBase
 
     [TestCategory("BitmapIconExtension")]
     [UIThreadTestMethod]
+    [DynamicWindowsRuntimeCast(typeof(Button))]
+    [DynamicWindowsRuntimeCast(typeof(MenuFlyoutItem))]
+    [DynamicWindowsRuntimeCast(typeof(MenuFlyout))]
+    [DynamicWindowsRuntimeCast(typeof(BitmapIcon))]
     public void BitmapIconExtension_MarkupExtension_ProvideImageAsMonochrome(BitmapIconExtensionTestPage page)
     {
         var button = page.FindDescendant("MonochromeButton") as Button;

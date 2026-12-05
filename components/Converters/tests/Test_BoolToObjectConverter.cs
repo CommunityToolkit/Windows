@@ -9,6 +9,7 @@ using Windows.UI.Xaml.Media.Imaging;
 #endif
 
 using CommunityToolkit.WinUI.Converters;
+using WinRT;
 
 namespace ConvertersTests;
 
@@ -151,6 +152,7 @@ public class Test_BoolToObjectConverter
 
     [TestCategory("Converters")]
     [UITestMethod]
+    [DynamicWindowsRuntimeCast(typeof(BitmapImage))]
     public void Test_ConvertTrueToBitmapImageWithTypeConversion()
     {
         var converter = new BoolToObjectConverter
@@ -166,6 +168,7 @@ public class Test_BoolToObjectConverter
 
     [TestCategory("Converters")]
     [UITestMethod]
+    [DynamicWindowsRuntimeCast(typeof(SolidColorBrush))]
     public void Test_ConvertTrueToBrushWithTypeConversion()
     {
         var converter = new BoolToObjectConverter

@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for more information.
 
 using CommunityToolkit.WinUI;
+using WinRT;
 
 #if WINAPPSDK
 using ListView = Microsoft.UI.Xaml.Controls.ListView;
@@ -24,6 +25,7 @@ public sealed partial class SmoothScrollIntoViewSample : Page
         this.InitializeComponent();
     }
 
+    [DynamicWindowsRuntimeCast(typeof(ListView))]
     private async void ListView_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (sender is ListView listView)

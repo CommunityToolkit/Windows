@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for more information.
 
 using System.Data;
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Controls;
 
@@ -48,6 +49,7 @@ public partial class EqualPanel : Panel
     /// </summary>
     public Orientation Orientation
     {
+        [DynamicWindowsRuntimeCast(typeof(Orientation))]
         get => (Orientation)GetValue(OrientationProperty);
         set => SetValue(OrientationProperty, value);
     }

@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for more information.
 
 using System.Windows.Input;
+using WinRT;
 
 namespace CommunityToolkit.WinUI;
 
@@ -32,6 +33,7 @@ public static partial class ListViewExtensions
     /// <param name="value">The <see cref="ICommand"/> for binding to the <see cref="ListViewBase"/></param>
     public static void SetCommand(ListViewBase obj, ICommand value) => obj.SetValue(CommandProperty, value);
 
+    [DynamicWindowsRuntimeCast(typeof(ListViewBase))]
     private static void OnCommandPropertyChanged(DependencyObject sender, DependencyPropertyChangedEventArgs args)
     {
         if (sender is not ListViewBase listViewBase)
@@ -50,6 +52,7 @@ public static partial class ListViewExtensions
         }
     }
 
+    [DynamicWindowsRuntimeCast(typeof(ListViewBase))]
     private static void OnListViewBaseItemClick(object sender, ItemClickEventArgs e)
     {
         if (sender is not ListViewBase listViewBase)

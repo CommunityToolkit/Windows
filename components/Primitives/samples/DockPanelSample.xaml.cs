@@ -4,6 +4,7 @@
 
 using CommunityToolkit.WinUI.Controls;
 using Windows.UI;
+using WinRT;
 
 namespace PrimitivesExperiment.Samples;
 
@@ -81,6 +82,7 @@ public sealed partial class DockPanelSample : Page
         SampleDockPanel.Children.Add(childStackPanel);
     }
 
+    [DynamicWindowsRuntimeCast(typeof(StackPanel))]
     private void ChildStackPanel_PointerPressed(object sender, PointerRoutedEventArgs e)
     {
         SampleDockPanel.Children.Remove((StackPanel)sender);

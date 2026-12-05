@@ -9,6 +9,7 @@ using Microsoft.UI.Xaml.Hosting;
 #else
 using Windows.UI.Xaml.Hosting;
 #endif
+using WinRT;
 
 namespace CommunityToolkit.WinUI;
 
@@ -40,6 +41,7 @@ public static class UIElementExtensions
     /// <param name="value">The new value of the attached property</param>
     public static void SetClipToBounds(UIElement element, bool value) => element.SetValue(ClipToBoundsProperty, value);
 
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     private static void OnClipToBoundsPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         if (d is UIElement element)

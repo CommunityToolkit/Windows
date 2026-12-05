@@ -1,11 +1,13 @@
 // Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
+
 #if WINAPPSDK
 using Microsoft.UI.Xaml.Hosting;
 #else
 using Windows.UI.Xaml.Hosting;
 #endif
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Animations;
 
@@ -127,6 +129,7 @@ public static class Implicit
     /// </summary>
     /// <param name="d">The target object the property was changed for.</param>
     /// <param name="e">The <see cref="DependencyPropertyChangedEventArgs"/> instance for the current event.</param>
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     private static void OnShowAnimationsPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         // See https://github.com/CommunityToolkit/Windows/issues/319
@@ -177,6 +180,7 @@ public static class Implicit
     /// </summary>
     /// <param name="d">The target object the property was changed for.</param>
     /// <param name="e">The <see cref="DependencyPropertyChangedEventArgs"/> instance for the current event.</param>
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     private static void OnHideAnimationsPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         // See https://github.com/CommunityToolkit/Windows/issues/319
@@ -227,6 +231,7 @@ public static class Implicit
     /// </summary>
     /// <param name="d">The target object the property was changed for.</param>
     /// <param name="e">The <see cref="DependencyPropertyChangedEventArgs"/> instance for the current event.</param>
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     private static void OnAnimationsPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         // See https://github.com/CommunityToolkit/Windows/issues/319

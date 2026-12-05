@@ -5,6 +5,7 @@
 using CommunityToolkit.Tests;
 using CommunityToolkit.Tests.Internal;
 using CommunityToolkit.WinUI.Controls;
+using WinRT;
 
 namespace PrimitivesTests;
 
@@ -15,6 +16,9 @@ namespace PrimitivesTests;
     {
         [TestCategory("ConstrainedBox")]
         [TestMethod]
+        [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+        [DynamicWindowsRuntimeCast(typeof(Grid))]
+        [DynamicWindowsRuntimeCast(typeof(Border))]
         public async Task Test_ConstrainedBox_Combined_All()
         {
             await App.DispatcherQueue.EnqueueAsync(async () =>

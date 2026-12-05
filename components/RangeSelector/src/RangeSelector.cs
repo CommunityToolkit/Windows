@@ -1,11 +1,14 @@
 // Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
+
 #if !WINAPPSDK
 using Windows.UI.Xaml.Shapes;
 #else
 using Microsoft.UI.Xaml.Shapes;
 #endif
+using WinRT;
+
 namespace CommunityToolkit.WinUI.Controls;
 
 /// <summary>
@@ -71,6 +74,11 @@ public partial class RangeSelector : Control
     /// <summary>
     /// Update the visual state of the control when its template is changed.
     /// </summary>
+    [DynamicWindowsRuntimeCast(typeof(Rectangle))]
+    [DynamicWindowsRuntimeCast(typeof(Thumb))]
+    [DynamicWindowsRuntimeCast(typeof(Canvas))]
+    [DynamicWindowsRuntimeCast(typeof(Grid))]
+    [DynamicWindowsRuntimeCast(typeof(TextBlock))]
     protected override void OnApplyTemplate()
     {
         if (_minThumb != null)

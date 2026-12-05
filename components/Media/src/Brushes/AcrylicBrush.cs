@@ -10,6 +10,7 @@ using Windows.UI;
 #if WINUI2
 using Windows.UI.Composition;
 #endif
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Media;
 
@@ -40,6 +41,7 @@ public sealed partial class AcrylicBrush : XamlCompositionEffectBrushBase
     /// </summary>
     public AcrylicBackgroundSource BackgroundSource
     {
+        [DynamicWindowsRuntimeCast(typeof(AcrylicBackgroundSource))]
         get => (AcrylicBackgroundSource)GetValue(BackgroundSourceProperty);
         set => SetValue(BackgroundSourceProperty, value);
     }

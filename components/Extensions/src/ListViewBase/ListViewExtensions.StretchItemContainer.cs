@@ -2,6 +2,8 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using WinRT;
+
 namespace CommunityToolkit.WinUI;
 
 /// <summary>
@@ -30,6 +32,7 @@ public static partial class ListViewExtensions
     public static void SetItemContainerStretchDirection(ListViewBase obj, ItemContainerStretchDirection value)
         => obj.SetValue(ItemContainerStretchDirectionProperty, value);
 
+    [DynamicWindowsRuntimeCast(typeof(ListViewBase))]
     private static void OnItemContainerStretchDirectionPropertyChanged(DependencyObject sender, DependencyPropertyChangedEventArgs args)
     {
         if (sender is not ListViewBase listViewBase)
@@ -60,6 +63,7 @@ public static partial class ListViewExtensions
             args.ItemContainer.VerticalContentAlignment = VerticalAlignment.Stretch;
     }
 
+    [DynamicWindowsRuntimeCast(typeof(ListViewBase))]
     private static void OnListViewBaseUnloaded_StretchDirection(object sender, RoutedEventArgs e)
     {
         if (sender is not ListViewBase listViewBase)

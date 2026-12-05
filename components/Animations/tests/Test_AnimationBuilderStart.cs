@@ -5,6 +5,7 @@
 using CommunityToolkit.Tests;
 using CommunityToolkit.WinUI.Animations;
 using System.Numerics;
+using WinRT;
 
 namespace AnimationsTests;
 
@@ -47,6 +48,7 @@ public class Test_AnimationBuilderStart : VisualUITestBase
     }
 
     [TestMethod]
+    [DynamicWindowsRuntimeCast(typeof(CompositeTransform))]
     public async Task Start_WithCallback_XamlOnly()
     {
         await App.DispatcherQueue.EnqueueAsync(async () =>
@@ -86,6 +88,7 @@ public class Test_AnimationBuilderStart : VisualUITestBase
     }
 
     [TestMethod]
+    [DynamicWindowsRuntimeCast(typeof(CompositeTransform))]
     public async Task Start_WithCallback_CompositionAndXaml()
     {
         await App.DispatcherQueue.EnqueueAsync(async () =>

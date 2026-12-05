@@ -9,6 +9,7 @@ using Windows.UI.Composition;
 using Windows.UI.Xaml.Hosting;
 #endif
 using System.Diagnostics.Contracts;
+using WinRT;
 
 namespace CommunityToolkit.WinUI.Animations;
 
@@ -112,6 +113,7 @@ public sealed partial class ImplicitAnimationSet : DependencyObjectCollection
     /// <param name="parent">The target <see cref="UIElement"/> to which the animations are being applied to.</param>
     /// <returns>The <see cref="ImplicitAnimationCollection"/> instance to use.</returns>
     [Pure]
+    [DynamicWindowsRuntimeCast(typeof(CompositionAnimationGroup))]
     internal ImplicitAnimationCollection GetImplicitAnimationCollection(UIElement parent)
     {
         Compositor compositor = ElementCompositionPreview.GetElementVisual(parent).Compositor;

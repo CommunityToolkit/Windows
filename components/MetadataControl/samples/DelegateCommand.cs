@@ -7,7 +7,7 @@ using System.Windows.Input;
 
 namespace MetadataControlExperiment.Samples;
 
-public class DelegateCommand : ICommand
+public partial class DelegateCommand : ICommand
 {
     private readonly Action commandExecuteAction;
 
@@ -92,7 +92,7 @@ public class DelegateCommand : ICommand
 }
 
 
-public class DelegateCommand<T> : ICommand
+public partial class DelegateCommand<T> : ICommand
 {
     private readonly Action<T> commandExecuteAction;
 

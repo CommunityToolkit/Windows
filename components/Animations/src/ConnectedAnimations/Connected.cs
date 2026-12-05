@@ -2,6 +2,8 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using WinRT;
+
 namespace CommunityToolkit.WinUI.Animations;
 
 /// <summary>
@@ -35,6 +37,7 @@ public static class Connected
     /// </summary>
     /// <param name="obj">The <see cref="UIElement"/></param>
     /// <returns>The anchor <see cref="UIElement"/></returns>
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
     public static UIElement GetAnchorElement(DependencyObject obj)
     {
         return (UIElement)obj.GetValue(AnchorElementProperty);
@@ -368,6 +371,8 @@ public static class Connected
         GetConnectedAnimationHelper(frame)?.SetParameterForNextFrameNavigation(item);
     }
 
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+    [DynamicWindowsRuntimeCast(typeof(Page))]
     private static void OnKeyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         var element = d as FrameworkElement;
@@ -391,6 +396,9 @@ public static class Connected
         });
     }
 
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
+    [DynamicWindowsRuntimeCast(typeof(Page))]
     private static void OnAnchorElementChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         var element = d as FrameworkElement;
@@ -414,6 +422,8 @@ public static class Connected
         });
     }
 
+    [DynamicWindowsRuntimeCast(typeof(ListViewBase))]
+    [DynamicWindowsRuntimeCast(typeof(Page))]
     private static void OnListItemKeyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         var element = d as ListViewBase;
@@ -437,6 +447,8 @@ public static class Connected
         });
     }
 
+    [DynamicWindowsRuntimeCast(typeof(ListViewBase))]
+    [DynamicWindowsRuntimeCast(typeof(Page))]
     private static void OnListItemElementNameChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         var element = d as ListViewBase;
