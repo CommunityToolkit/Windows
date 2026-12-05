@@ -48,7 +48,7 @@ This package contains the following in the `CommunityToolkit.WinUI.Media` namesp
 
 If you're developing with _UWP/WinUI 2_ you should be using the `CommunityToolkit.Uwp.Media` package.
 
-If you're developing with _WindowsAppSDK/WinUI 3 or Uno.WinUI_ you should be using the `CommunityToolkit.WinUI.Media` package.
+If you're developing with _WindowsAppSDK/WinUI 3_ you should be using the `CommunityToolkit.WinUI.Media` package.
 
 ## Documentation
 

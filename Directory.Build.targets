@@ -1,7 +1,9 @@
 <Project>
   <PropertyGroup>
-    <CommonTags>$(CommonTags);UWP;WinUI;Platform;WindowsAppSDK;WASDK;WinAppSDK;Universal</CommonTags>
-    <CommonTags Condition="'$(PackageIdVariant)' == 'WinUI'">$(CommonTags);Uno</CommonTags>
+    <CommonTags>$(CommonTags);WinUI;Platform</CommonTags>
+    <!-- The Uno packages have no Windows assets, so they aren't tagged as Windows App SDK or UWP packages -->
+    <CommonTags Condition="'$(PackageIdVariant)' != 'Uno'">$(CommonTags);UWP;WindowsAppSDK;WASDK;WinAppSDK;Universal</CommonTags>
+    <CommonTags Condition="'$(PackageIdVariant)' == 'Uno'">$(CommonTags);Uno</CommonTags>
     <PackageTags Condition="'$(PackageTags)' != ''">$(CommonTags);$(PackageTags)</PackageTags>
     <PackageTags Condition="'$(PackageTags)' == ''">$(CommonTags)</PackageTags>
   </PropertyGroup>

@@ -26,7 +26,9 @@ This package contains the following in the `CommunityToolkit.WinUI.Behaviors` na
 
 If you're developing with _UWP/WinUI 2_ you should be using the `CommunityToolkit.Uwp.Behaviors` package.
 
-If you're developing with _WindowsAppSDK/WinUI 3 or Uno.WinUI_ you should be using the `CommunityToolkit.WinUI.Behaviors` package.
+If you're developing with _WindowsAppSDK/WinUI 3_ you should be using the `CommunityToolkit.WinUI.Behaviors` package.
+
+If you're developing with _Uno Platform (Uno.WinUI)_ you should be using the `CommunityToolkit.Uno.Behaviors` package.
 
 ## Documentation
 

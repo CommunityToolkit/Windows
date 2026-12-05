@@ -82,10 +82,13 @@ Check out our [Windows Community Toolkit Wiki](https://aka.ms/wct/wiki) page to 
 
 NuGet is a standard package manager for .NET applications which is built into Visual Studio. When you open solution in Visual Studio, choose the *Tools* menu > *NuGet Package Manager* > *Manage NuGet packages for solution…* 
 
-There are now two sets of packages for each component:
+There are now three sets of packages for each component, one per UI framework:
 
 - `CommunityToolkit.Uwp.*` for UWP + WinUI 2
-- `CommunityToolkit.WinUI.*` for Windows App SDK + WinUI 3 or Uno.WinUI (Uno Platform apps should use these packages)
+- `CommunityToolkit.WinUI.*` for Windows App SDK + WinUI 3
+- `CommunityToolkit.Uno.*` for Uno Platform (Uno.WinUI) apps
+
+A package only contains the assets of its own UI framework: Uno Platform apps must use the `CommunityToolkit.Uno.*` packages, which have no Windows assets (an app that targets both Uno and Windows must reference the `Uno` packages only for its Uno target frameworks and the `WinUI` packages for its Windows one). Components that only support UWP and Windows App SDK have no `Uno` package.
 
 
 ## 💠 Principles
