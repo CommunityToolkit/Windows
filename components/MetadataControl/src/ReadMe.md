@@ -11,9 +11,11 @@ This package contains the following controls in the `CommunityToolkit.WinUI.Cont
 
 ## Which Package is for me?
 
-If you're developing with _UWP/WinUI 2 or Uno.UI_ you should be using the `CommunityToolkit.Uwp.Controls.MetadataControl` package.
+If you're developing with _UWP/WinUI 2_ you should be using the `CommunityToolkit.Uwp.Controls.MetadataControl` package.
 
-If you're developing with _WindowsAppSDK/WinUI 3 or Uno.WinUI_ you should be using the `CommunityToolkit.WinUI.Controls.MetadataControl` package.
+If you're developing with _WindowsAppSDK/WinUI 3_ you should be using the `CommunityToolkit.WinUI.Controls.MetadataControl` package.
+
+If you're developing with _Uno Platform (Uno.WinUI)_ you should be using the `CommunityToolkit.Uno.Controls.MetadataControl` package.
 
 ## WinUI Resources (UWP)
 

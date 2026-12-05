@@ -8,11 +8,11 @@ using System.Collections.Specialized;
 using Windows.UI;
 using ColorSpectrum = Microsoft.UI.Xaml.Controls.Primitives.ColorSpectrum;
 using ColorPickerSlider = CommunityToolkit.WinUI.Controls.Primitives.ColorPickerSlider;
-#if  WINAPPSDK || HAS_UNO && WINUI
+#if WINAPPSDK
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Dispatching;
 using Colors = Microsoft.UI.Colors;
-#elif WINDOWS_UWP || HAS_UNO && WINUI2
+#elif WINDOWS_UWP
 using Windows.System;
 using Windows.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Controls;

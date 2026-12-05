@@ -6,7 +6,7 @@ using Windows.UI.Input;
 
 namespace CommunityToolkit.WinUI;
 
-// Doesn't look like Uno supports SurfaceDial (and there's a polyfill needed for Math.Clamp, so for now just disabling this whole class)
+// Doesn't look like Uno supports SurfaceDial, so for now just disabling this whole class
 // TODO: We should figure out how to annotate this better so we can fill-in our documentation with what's supported and what's not...
 #if !HAS_UNO
 

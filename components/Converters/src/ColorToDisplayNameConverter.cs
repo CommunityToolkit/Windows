@@ -34,12 +34,10 @@ public partial class ColorToDisplayNameConverter : IValueConverter
             return DependencyProperty.UnsetValue;
         }
 
-#if WINDOWS_UWP && NET8_0_OR_GREATER
-        // Windows.UI.ColorHelper not yet supported on modern uwp.
+#if WINDOWS_UWP
+        // Windows.UI.ColorHelper not yet supported on UWP.
         // Following advice from Sergio0694
         return color.ToString();
-#elif WINUI2
-        return Windows.UI.ColorHelper.ToDisplayName(color);
 #elif WINUI3
         return Microsoft.UI.ColorHelper.ToDisplayName(color);
 #endif

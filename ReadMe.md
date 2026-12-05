@@ -48,12 +48,12 @@ Building something cool? Want to engage with other developers? Want to contribut
 ### 1. Set up the environment
 
 > [!NOTE]
-> The Windows Community Toolkit requires [Visual Studio 2022](https://visualstudio.microsoft.com/vs/) or later to build and Windows 10 or later to execute. If you're building an app with WinUI and Windows App SDK for the first time, follow these [installation instructions](https://learn.microsoft.com/windows/apps/get-started/start-here).
+> The Windows Community Toolkit requires [Visual Studio 2026](https://visualstudio.microsoft.com/vs/) or later and the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) (version specified in `global.json`) to build and Windows 10 or later to execute. If you're building an app with WinUI and Windows App SDK for the first time, follow these [installation instructions](https://learn.microsoft.com/windows/apps/get-started/start-here).
 
 **Required [Visual Studio components](https://learn.microsoft.com/windows/apps/get-started/start-here?tabs=vs-2022-17-10#required-workloads-and-components):**
 - Windows application development
 - .NET desktop development
-- Windows 10 SDK, version 2004 (10.0.19041.0)
+- Windows SDK 26100 (10.0.26100.0)
 - Windows 10 21H1 (Build 19043) or greater
 
 ### 2. Clone the repository
@@ -65,7 +65,8 @@ git clone --recurse-submodules https://github.com/CommunityToolkit/Windows.git
 ```
 
 ### 3. Run build scripts & open solution
-- Run `dotnet tool restore` from the project root to install SlnGen
+- Run `dotnet tool restore` from the project root to install the .NET tools used by the build scripts
+- Run `tooling\GenerateAllSolution.ps1` from the project root to generate `CommunityToolkit.AllComponents.slnx` (opening `.slnx` files requires Visual Studio 2026 or the .NET 10 SDK)
 - Run build scripts from the [Developer Command Prompt for Visual Studio](https://learn.microsoft.com/visualstudio/ide/reference/command-prompt-powershell) or from elsewhere after adding `MSBuild.exe` to your PATH
 
 
@@ -81,10 +82,13 @@ Check out our [Windows Community Toolkit Wiki](https://aka.ms/wct/wiki) page to 
 
 NuGet is a standard package manager for .NET applications which is built into Visual Studio. When you open solution in Visual Studio, choose the *Tools* menu > *NuGet Package Manager* > *Manage NuGet packages for solution…* 
 
-There are now two sets of packages for each component:
+There are now three sets of packages for each component, one per UI framework:
 
-- `CommunityToolkit.Uwp.*` for UWP + WinUI 2 or Uno.UI
-- `CommunityToolkit.WinUI.*` for Windows App SDK + WinUI 3 or Uno.WinUI
+- `CommunityToolkit.Uwp.*` for UWP + WinUI 2
+- `CommunityToolkit.WinUI.*` for Windows App SDK + WinUI 3
+- `CommunityToolkit.Uno.*` for Uno Platform (Uno.WinUI) apps
+
+A package only contains the assets of its own UI framework: Uno Platform apps must use the `CommunityToolkit.Uno.*` packages, which have no Windows assets (an app that targets both Uno and Windows must reference the `Uno` packages only for its Uno target frameworks and the `WinUI` packages for its Windows one). Components that only support UWP and Windows App SDK have no `Uno` package.
 
 
 ## 💠 Principles

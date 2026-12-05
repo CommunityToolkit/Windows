@@ -9,11 +9,17 @@ This package contains the following controls in the `CommunityToolkit.WinUI.Cont
 
 - Segmented
 
+On Windows, `Segmented` exposes the UI Automation Selection pattern and its items
+expose the SelectionItem pattern through native list automation peers. Set
+`AutomationProperties.Name` on the control to provide an accessible name.
+
 ## Which Package is for me?
 
-If you're developing with _UWP/WinUI 2 or Uno.UI_ you should be using the `CommunityToolkit.Uwp.Controls.Segmented` package.
+If you're developing with _UWP/WinUI 2_ you should be using the `CommunityToolkit.Uwp.Controls.Segmented` package.
 
-If you're developing with _WindowsAppSDK/WinUI 3 or Uno.WinUI_ you should be using the `CommunityToolkit.WinUI.Controls.Segmented` package.
+If you're developing with _WindowsAppSDK/WinUI 3_ you should be using the `CommunityToolkit.WinUI.Controls.Segmented` package.
+
+If you're developing with _Uno Platform (Uno.WinUI)_ you should be using the `CommunityToolkit.Uno.Controls.Segmented` package.
 
 ## WinUI Resources (UWP)
 
