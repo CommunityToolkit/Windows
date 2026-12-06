@@ -9,7 +9,7 @@ Mirrors `.github/workflows/build.yml`; run from the repo root on Windows. Read `
 
 ## Prerequisites
 - `msbuild.exe` from Visual Studio on `PATH` (Developer shell, or prepend `<VS>\MSBuild\Current\Bin\amd64`); otherwise `GenerateSingleSolution.ps1` waits for a keypress. `vstest.console.exe` lives in `<VS>\Common7\IDE\CommonExtensions\Microsoft\TestWindow`.
-- `dotnet tool restore` once. Build requirements are in `ReadMe.md` and `tooling/ReadMe.md`; CI runs `uno-check` only for the `macos`, `ios` and `android` build legs and the `uno` package leg (the other Uno legs, `wasm`, `wpf` and `linuxgtk`, compile to a plain `net10.0` library and need no workload).
+- `dotnet tool restore` once. Build requirements are in `ReadMe.md` and `tooling/ReadMe.md`; CI runs `uno-check` only for the `macos`, `ios` and `android` build legs and the `uno` package leg (the other Uno legs, `wasm`, `wpf` and `linuxgtk`, compile to a plain `net10.0` library and need no workload, except that the `wasm` leg also builds the Uno WebAssembly sample head, which needs the `wasm-tools` workload and a short path: CI installs it with `dotnet workload install wasm-tools` and builds from a `subst` drive, see `build.yml`).
 - If nuget.org is unreachable, restore fails; revert any local feed override in `nuget.config` before committing.
 
 ## 1. Fast loop: one component

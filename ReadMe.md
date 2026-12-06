@@ -56,6 +56,8 @@ Building something cool? Want to engage with other developers? Want to contribut
 - Windows SDK 26100 (10.0.26100.0)
 - Windows 10 21H1 (Build 19043) or greater
 
+To build the Uno Platform WebAssembly sample app (the `wasm` MultiTarget), also install the `wasm-tools` .NET workload: run `dotnet workload install wasm-tools` from the project root.
+
 ### 2. Clone the repository
 
 The [tooling](https://github.com/CommunityToolkit/Tooling-Windows-Submodule) is in a submodule, so you'll need to use `--recurse-submodules` when cloning or pulling for the first time:
