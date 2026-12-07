@@ -15,7 +15,7 @@ Mirrors `.github/workflows/build.yml`; run from the repo root on Windows. Read `
 ## 1. Fast loop: one component
 ```powershell
 ./tooling/ProjectHeads/GenerateSingleSampleHeads.ps1 -MultiTargets wasdk -winui 3 -componentPath $PWD\components\<Name> -Launch $false -IncludeReferencedProjects
-msbuild.exe components\<Name>\<Name>.slnx /restore /nowarn:MSB4011 -p:Configuration=Release /m
+msbuild.exe components\<Name>\<Name>.slnx /restore -p:Configuration=Release /m
 ```
 Use `-MultiTargets uwp -winui 2` for WinUI 2. Before building, check the output for `Generated solution` and that the `.slnx` lists the expected projects (the message is printed even if a reference failed to resolve). Without `-IncludeReferencedProjects`, sibling components (Extensions, Triggers, ...) are not in the `.slnx` and get built as **Debug**, so the Release warning gate does not apply to them.
 
@@ -36,7 +36,7 @@ Builds each `src` project (and its dependencies) directly in Release; packs only
 One leg per `build.yml` matrix entry (`uwp` with WinUI 2; the rest with WinUI 3):
 ```powershell
 ./tooling/GenerateAllSolution.ps1 -MultiTargets wasdk -WinUIMajorVersion 3 -Launch $false
-msbuild.exe /restore /nowarn:MSB4011 /p:Configuration=Release /m CommunityToolkit.AllComponents.slnx
+msbuild.exe /restore /p:Configuration=Release /m CommunityToolkit.AllComponents.slnx
 ```
 A cold `wasdk` leg takes a few minutes. `wasdk` then runs the component tests like CI: `vstest.console.exe ./tooling/**/CommunityToolkit.Tests.wasdk.build.appxrecipe /Framework:FrameworkUap10`. `uwp` and `wasdk` share TFMs and output folders, so clean (step 5) when switching legs or after single-component builds: stale `samples/bin` output made the all-components test head fail with `APPX1101` (duplicate `*.xaml` payload). The all-components `uwp` leg finds no component tests (see tooling's multitarget instructions); UWP component tests only run from a single-component solution (step 1).
 
