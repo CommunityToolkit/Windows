@@ -201,7 +201,7 @@ jobs:
       - name: MSBuild
         working-directory: ${{ env.BUILD_ROOT || github.workspace }}
         run: >
-          msbuild.exe /restore /nowarn:MSB4011
+          msbuild.exe /restore
           /p:Configuration=Release
           /m
           ${{ env.ENABLE_DIAGNOSTICS == 'true' && '/bl' || '' }}
