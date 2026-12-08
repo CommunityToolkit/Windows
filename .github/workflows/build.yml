@@ -100,7 +100,7 @@ jobs:
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
       - name: Configure Pagefile
-        uses: al-cheb/configure-pagefile-action@v1.4
+        uses: al-cheb/configure-pagefile-action@v1.5
         with:
           minimum-size: 32GB
           maximum-size: 32GB
@@ -158,6 +158,12 @@ jobs:
           --skip vswin
           --verbose
 
+      # The WinAppSDK packages target net*-windows10.0.19041.0, and the windows-2025 images only ship the 26100 SDK
+      - name: Install Windows SDK 19041
+        if: ${{ matrix.multitarget == 'wasdk' }}
+        shell: pwsh
+        run: ./.github/scripts/Install-WindowsSdk19041.ps1
+
       - name: Add msbuild to PATH
         uses: microsoft/setup-msbuild@v2
         with:
@@ -180,7 +186,8 @@ jobs:
 
       # Run tests
       - name: Setup VSTest Path
-        uses: darenm/setup-vstest@3a16d909a1f3bbc65b52f8270d475d905e7d3e44
+        shell: pwsh
+        run: ./.github/scripts/Add-VSTestToPath.ps1
 
       - name: Run SourceGenerators tests
         id: test-generator
@@ -305,6 +312,12 @@ jobs:
           --skip vswinworkloads
           --skip vswin
           --verbose
+
+      # The WASDK packages (WinUI 3 leg only) target net*-windows10.0.19041.0
+      - name: Install Windows SDK 19041
+        if: ${{ matrix.winui == '3' }}
+        shell: pwsh
+        run: ./.github/scripts/Install-WindowsSdk19041.ps1
 
       - name: Add msbuild to PATH
         uses: microsoft/setup-msbuild@v2
