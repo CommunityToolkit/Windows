@@ -31,7 +31,6 @@ This package contains the following in the `CommunityToolkit.WinUI` namespace:
 - SizeExtensions
 - SkewTransformExtensions
 - StringExtensions
-- SurfaceDialOptions
 - TextBoxExtensions
 - TranslateTransformExtensions
 - TypedEventHandlerExtensions
