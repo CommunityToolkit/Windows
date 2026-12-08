@@ -14,7 +14,9 @@ using Windows.UI;
 using Windows.UI.Composition;
 using Windows.Graphics.DirectX;
 #elif WINUI3
+using Microsoft.UI;
 using Microsoft.UI.Composition;
+using Microsoft.UI.Windowing;
 using Microsoft.Graphics.DirectX;
 #endif
 
@@ -100,8 +102,8 @@ public sealed partial class SurfaceLoader
         Uri uri,
         DpiMode dpiMode)
     {
-        var displayInformation = DisplayInformation.GetForCurrentView();
-        float dpi = displayInformation.LogicalDpi;
+        // Get the DPI and scaling of the display to load the image for
+        var (dpi, pixels) = GetDisplayScaling();
 
         // Load the bitmap with the appropriate settings
         using CanvasBitmap bitmap = dpiMode switch
@@ -140,8 +142,6 @@ public sealed partial class SurfaceLoader
         var surfaceBrush = compositor.CreateSurfaceBrush(drawingSurface);
         surfaceBrush.Stretch = CompositionStretch.None;
 
-        double pixels = displayInformation.RawPixelsPerViewPixel;
-
         // Adjust the scale if the DPI scaling is greater than 100%
         if (pixels > 1)
         {
@@ -150,5 +150,30 @@ public sealed partial class SurfaceLoader
         }
 
         return surfaceBrush;
+    }
+
+    /// <summary>
+    /// Gets the DPI and the scaling factor of the display that images are loaded for
+    /// </summary>
+    /// <returns>The logical DPI of the display, and the number of raw pixels per view pixel</returns>
+    private static (float Dpi, double RawPixelsPerViewPixel) GetDisplayScaling()
+    {
+#if WINUI3
+        // DisplayInformation.GetForCurrentView() requires a CoreWindow, which doesn't exist on Windows App SDK.
+        // The compositor isn't tied to a specific window either, so the primary display is used as the target.
+        // DisplayInformationInterop is only available starting from Windows 11, so 100% scaling is assumed on older versions.
+        if (OperatingSystem.IsWindowsVersionAtLeast(10, 0, 22621))
+        {
+            var displayInformation = DisplayInformationInterop.GetForMonitor(Win32Interop.GetMonitorFromDisplayId(DisplayArea.Primary.DisplayId));
+
+            return (displayInformation.LogicalDpi, displayInformation.RawPixelsPerViewPixel);
+        }
+
+        return (96, 1);
+#else
+        var displayInformation = DisplayInformation.GetForCurrentView();
+
+        return (displayInformation.LogicalDpi, displayInformation.RawPixelsPerViewPixel);
+#endif
     }
 }
