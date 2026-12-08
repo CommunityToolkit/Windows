@@ -9,6 +9,7 @@ namespace CommunityToolkit.WinUI;
 /// <summary>
 /// A model containing options for configuring the Surface Dial support through <see cref="TextBoxExtensions"/>.
 /// </summary>
+[Obsolete("Surface Dial support is deprecated and will be removed in a future version.")]
 public sealed partial class SurfaceDialOptions : DependencyObject
 {
     /// <summary>

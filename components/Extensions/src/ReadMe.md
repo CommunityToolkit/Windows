@@ -31,12 +31,14 @@ This package contains the following in the `CommunityToolkit.WinUI` namespace:
 - SizeExtensions
 - SkewTransformExtensions
 - StringExtensions
-- SurfaceDialOptions
+- SurfaceDialOptions (obsolete)
 - TextBoxExtensions
 - TranslateTransformExtensions
 - TypedEventHandlerExtensions
 - UIElementExtensions
 - VisualExtensions
+
+Surface Dial support in `TextBoxExtensions` and `SurfaceDialOptions` is deprecated and will be removed in a future version.
 
 ## Which Package is for me?
 

@@ -4,6 +4,8 @@
 
 using Windows.UI.Input;
 
+#pragma warning disable CS0618 // The Surface Dial implementation still uses its obsolete APIs.
+
 namespace CommunityToolkit.WinUI;
 
 // Doesn't look like Uno supports SurfaceDial (and there's a polyfill needed for Math.Clamp, so for now just disabling this whole class)
@@ -16,6 +18,7 @@ public static partial class TextBoxExtensions
     /// <summary>
     /// The <see cref="SurfaceDialOptions"/> instance containing properties to configure the Surface Dial support for a <see cref="TextBox"/>.
     /// </summary>
+    [Obsolete("Surface Dial support is deprecated and will be removed in a future version.")]
     public static readonly DependencyProperty SurfaceDialOptionsProperty = DependencyProperty.RegisterAttached(
         nameof(SurfaceDialOptions),
         typeof(SurfaceDialOptions),
@@ -27,6 +30,7 @@ public static partial class TextBoxExtensions
     /// </summary>
     /// <param name="textBox">The target <see cref="TextBox"/> control.</param>
     /// <returns>The value of <see cref="SurfaceDialOptionsProperty"/> for <paramref name="textBox"/>.</returns>
+    [Obsolete("Surface Dial support is deprecated and will be removed in a future version.")]
     public static SurfaceDialOptions? GetSurfaceDialOptions(TextBox textBox)
     {
         return (SurfaceDialOptions?)textBox.GetValue(SurfaceDialOptionsProperty);
@@ -37,6 +41,7 @@ public static partial class TextBoxExtensions
     /// </summary>
     /// <param name="textBox">The target <see cref="TextBox"/> control.</param>
     /// <param name="value">The value to set the property to.</param>
+    [Obsolete("Surface Dial support is deprecated and will be removed in a future version.")]
     public static void SetSurfaceDialOptions(TextBox textBox, SurfaceDialOptions? value)
     {
         textBox.SetValue(SurfaceDialOptionsProperty, value);
@@ -45,6 +50,7 @@ public static partial class TextBoxExtensions
     /// <summary>
     /// Gets a value indicating whether this attached proeprty is supported.
     /// </summary>
+    [Obsolete("Surface Dial support is deprecated and will be removed in a future version.")]
     public static bool IsSurfaceDialOptionsSupported
     {
         get => RadialController.IsSupported();
@@ -72,6 +78,7 @@ public static partial class TextBoxExtensions
     /// This helper class will do everything for you, but if you want to control the Menu Items and/or wish to use the same Surface Dial instance
     /// This is the property for the static controller so you can access it if needed.
     /// </summary>
+    [Obsolete("Surface Dial support is deprecated and will be removed in a future version.")]
     public static RadialController Controller
     {
         get
