@@ -7,6 +7,11 @@ namespace CommunityToolkit.WinUI.Controls;
 /// <summary>
 /// <see cref="TokenizingTextBox"/> support class
 /// </summary>
+#if WINDOWS_UWP || WINDOWS_WINAPPSDK
+// Bound with '{Binding}' in the TokenizingTextBoxItem template, which needs a trimming
+// and AOT safe 'ICustomPropertyProvider' implementation.
+[WinRT.GeneratedBindableCustomProperty]
+#endif
 internal partial class PretokenStringContainer : DependencyObject, ITokenStringContainer
 {
     public string Text

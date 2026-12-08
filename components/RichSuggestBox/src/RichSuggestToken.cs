@@ -13,6 +13,8 @@ namespace CommunityToolkit.WinUI.Controls;
 /// <summary>
 /// RichSuggestToken describes a suggestion token in the document.
 /// </summary>
+// Allows binding to tokens with '{Binding}' (eg. in item templates) in trimmed and AOT apps
+[WinRT.GeneratedBindableCustomProperty]
 public partial class RichSuggestToken : INotifyPropertyChanged
 {
     /// <inheritdoc/>
