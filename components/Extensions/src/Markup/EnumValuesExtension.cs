@@ -8,7 +8,6 @@ namespace CommunityToolkit.WinUI;
 /// A markup extension that returns a collection of values of a specific <see langword="enum"/>
 /// </summary>
 [MarkupExtensionReturnType(ReturnType = typeof(Array))]
-[System.Diagnostics.CodeAnalysis.RequiresDynamicCode("It might not be possible to create an array of a user-defined enum type at runtime.")]
 public sealed partial class EnumValuesExtension : MarkupExtension
 {
     /// <summary>
@@ -19,7 +18,18 @@ public sealed partial class EnumValuesExtension : MarkupExtension
     /// <inheritdoc/>
     protected override object ProvideValue()
     {
-        // TODO: We should probably make a throw helper and throw here if type is null?
-        return Enum.GetValues(Type!);
+        ArgumentNullException.ThrowIfNull(Type);
+
+        // Box each value as the enum type into an 'object[]' array. Creating an array of the enum type itself (as 'Enum.GetValues' does)
+        // is not AOT safe, and such an array also can't be marshalled to the 'ItemsSource' of a control when dynamic code is not supported.
+        Array values = Enum.GetValuesAsUnderlyingType(Type);
+        object[] items = new object[values.Length];
+
+        for (int i = 0; i < values.Length; i++)
+        {
+            items[i] = Enum.ToObject(Type, values.GetValue(i)!);
+        }
+
+        return items;
     }
 }

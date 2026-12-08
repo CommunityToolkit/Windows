@@ -23,7 +23,7 @@ public class Test_EnumValuesExtension
 
         Assert.IsNotNull(list, "Could not find ListView control in tree.");
 
-        Animal[] items = list.ItemsSource as Animal[];
+        object[] items = list.ItemsSource as object[];
 
         Assert.IsNotNull(items, "The items were not created correctly");
 
