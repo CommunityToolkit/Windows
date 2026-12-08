@@ -1,6 +1,6 @@
 ---
 name: validate-component-changes
-description: Build and test changes to components, sample docs/XAML, root props or the sample index in this repo the way CI does (generate solution, Release msbuild, tests, pack, XAML style, sample index). Use before declaring any change under components/, Directory.Build.props/targets, Windows.Toolkit.Common.props, catalog/ or tools/ done. This repo is already the consumer layout, so tooling scripts run in place.
+description: Build and test changes to components, sample docs/XAML, root props, the sample index or the component NuGet list in this repo the way CI does (generate solution, Release msbuild, tests, pack, XAML style, sample index). Use before declaring any change under components/, Directory.Build.props/targets, Windows.Toolkit.Common.props, catalog/, docs/component-list.md or tools/ done. This repo is already the consumer layout, so tooling scripts run in place.
 ---
 
 # Validate changes in this repo
@@ -9,7 +9,7 @@ Mirrors `.github/workflows/build.yml`; run from the repo root on Windows. Read `
 
 ## Prerequisites
 - `msbuild.exe` from Visual Studio on `PATH` (Developer shell, or prepend `<VS>\MSBuild\Current\Bin\amd64`); otherwise `GenerateSingleSolution.ps1` waits for a keypress. `vstest.console.exe` lives in `<VS>\Common7\IDE\CommonExtensions\Microsoft\TestWindow`.
-- `dotnet tool restore` once. Build requirements are in `ReadMe.md` and `tooling/ReadMe.md`; CI runs `uno-check` only for the `macos`, `ios` and `android` build legs and the `uno` package leg (the other Uno legs, `wasm`, `wpf` and `linuxgtk`, compile to a plain `net10.0` library and need no workload, except that the `wasm` leg also builds the Uno WebAssembly sample head, which needs the `wasm-tools` workload and a short path: CI installs it with `dotnet workload install wasm-tools` and builds from a `subst` drive, see `build.yml`).
+- `dotnet tool restore` once. Build requirements and workspace setup are in `docs/CONTRIBUTING.md`; tooling-specific requirements are in `tooling/ReadMe.md`; CI runs `uno-check` only for the `macos`, `ios` and `android` build legs and the `uno` package leg (the other Uno legs, `wasm`, `wpf` and `linuxgtk`, compile to a plain `net10.0` library and need no workload, except that the `wasm` leg also builds the Uno WebAssembly sample head, which needs the `wasm-tools` workload and a short path: CI installs it with `dotnet workload install wasm-tools` and builds from a `subst` drive, see `build.yml`).
 - If nuget.org is unreachable, restore fails; revert any local feed override in `nuget.config` before committing.
 
 ## 1. Fast loop: one component
@@ -43,6 +43,8 @@ A cold `wasdk` leg takes a few minutes. `wasdk` then runs the component tests li
 ## 4. Other CI jobs
 - XAML style: `./ApplyXamlStyling.ps1 -Passive` checks every file; to fix your changes, `git add` them and run `./ApplyXamlStyling.ps1 -Staged`.
 - Sample index: `dotnet run --project tools/SampleIndexExporter -- check` and `dotnet test tools/SampleIndexExporter.Tests`, **before building samples or after step 5** (sample build output breaks them; details and the runtime note are in `.github/instructions/components.instructions.md`).
+- Component and NuGet package list (`docs/component-list.md`): When a component or documented item is added, removed, renamed, or changes package IDs, supported UI frameworks, or publication status, update this list in the same change. Reconcile it against `components/*/src` and the package IDs produced for the supported `uwp`, `winui`, and `uno` legs; confirm public availability on NuGet.org before showing a package badge, and use an em dash for an unpublished package variant.
+  Keep the list in separate category tables (individual controls, primitives, collections, extensions, helpers, converters, animations, behaviors, triggers, media, and developer tools). Link each item to Microsoft Learn, keep NuGet version shields as links to their package pages, and use HTML `rowspan` cells when multiple items share the same package. Check that every user-facing component package and documented item is represented and that removed or renamed items are no longer listed.
 
 ## 5. Clean up
 Run `dotnet build-server shutdown` first: lingering MSBuild nodes lock `bin`/`obj` and make `git clean` fail partway. Preview with `git clean -ndX components` (ignored files include more than build output, e.g. `.vs/`, `*.user`), then `git clean -fdX components` (build output, `heads/`, `*.slnx`); delete the root `CommunityToolkit.AllComponents.slnx`; do the same in `tooling/` with `git -C tooling clean -fdX`; `git -C tooling checkout -- MultiTarget/EnabledMultiTargets.props`. `git status` and `git -C tooling status` must show only your intended changes.
