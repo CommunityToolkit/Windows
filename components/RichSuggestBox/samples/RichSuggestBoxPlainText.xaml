@@ -8,7 +8,8 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       mc:Ignorable="d">
     <Page.Resources>
-        <DataTemplate x:Key="EmailTemplate">
+        <DataTemplate x:Key="EmailTemplate"
+                      x:DataType="local:SampleEmailDataType">
             <StackPanel Orientation="Horizontal">
                 <Border Width="20"
                         Height="20"
@@ -19,31 +20,32 @@
                                FontSize="10"
                                FontWeight="Semibold"
                                Foreground="White"
-                               Text="{Binding Initials}" />
+                               Text="{x:Bind Initials}" />
                 </Border>
                 <TextBlock Padding="8,0,0,0"
-                           Text="{Binding DisplayName}" />
+                           Text="{x:Bind DisplayName}" />
             </StackPanel>
         </DataTemplate>
 
-        <DataTemplate x:Key="TokenTemplate">
+        <DataTemplate x:Key="TokenTemplate"
+                      x:DataType="controls:RichSuggestToken">
             <StackPanel Margin="0,4,0,12"
                         Orientation="Vertical">
                 <TextBlock>
                     <Run Text="Text:" />
                     <Run FontWeight="SemiBold"
-                         Text="{Binding DisplayText}" />
+                         Text="{x:Bind DisplayText}" />
                 </TextBlock>
                 <TextBlock>
                     <Run Text="Position:" />
                     <Run FontWeight="SemiBold"
-                         Text="{Binding Position}" />
+                         Text="{x:Bind Position, Mode=OneWay}" />
                 </TextBlock>
 
                 <TextBlock>
                     <Run Text="Id:" />
                     <Run FontWeight="SemiBold"
-                         Text="{Binding Id}" />
+                         Text="{x:Bind Id}" />
                 </TextBlock>
             </StackPanel>
         </DataTemplate>

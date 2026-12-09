@@ -40,7 +40,7 @@
                 <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}">
                     <Run Text="Is valid: " />
                     <Run FontWeight="SemiBold"
-                         Text="{Binding (ui:TextBoxExtensions.IsValid), ElementName=PhoneNumberValidator}" />
+                         Text="{x:Bind PhoneNumberValidator.(ui:TextBoxExtensions.IsValid), Mode=OneWay}" />
                 </TextBlock>
             </StackPanel>
 
@@ -55,7 +55,7 @@
                 <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}">
                     <Run Text="Is valid: " />
                     <Run FontWeight="SemiBold"
-                         Text="{Binding (ui:TextBoxExtensions.IsValid), ElementName=CharactValidator}" />
+                         Text="{x:Bind CharactValidator.(ui:TextBoxExtensions.IsValid), Mode=OneWay}" />
                 </TextBlock>
             </StackPanel>
 
@@ -68,7 +68,7 @@
                 <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}">
                     <Run Text="Is valid: " />
                     <Run FontWeight="SemiBold"
-                         Text="{Binding (ui:TextBoxExtensions.IsValid), ElementName=EmailValidator}" />
+                         Text="{x:Bind EmailValidator.(ui:TextBoxExtensions.IsValid), Mode=OneWay}" />
                 </TextBlock>
             </StackPanel>
 
@@ -82,7 +82,7 @@
                 <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}">
                     <Run Text="Is valid: " />
                     <Run FontWeight="SemiBold"
-                         Text="{Binding (ui:TextBoxExtensions.IsValid), ElementName=DecimalValidatorForce}" />
+                         Text="{x:Bind DecimalValidatorForce.(ui:TextBoxExtensions.IsValid), Mode=OneWay}" />
                 </TextBlock>
             </StackPanel>
 
@@ -96,7 +96,7 @@
                 <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}">
                     <Run Text="Is valid: " />
                     <Run FontWeight="SemiBold"
-                         Text="{Binding (ui:TextBoxExtensions.IsValid), ElementName=NumberValidatorDynamic}" />
+                         Text="{x:Bind NumberValidatorDynamic.(ui:TextBoxExtensions.IsValid), Mode=OneWay}" />
                 </TextBlock>
             </StackPanel>
         </Grid>

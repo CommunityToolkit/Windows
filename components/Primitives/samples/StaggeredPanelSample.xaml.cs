@@ -26,5 +26,23 @@ public sealed partial class StaggeredPanelSample : Page
             var item = new ColorItem { Index = i, Width = random.Next(50, 250), Height = random.Next(50, 250), Color = Color.FromArgb(255, (byte)random.Next(0, 255), (byte)random.Next(0, 255), (byte)random.Next(0, 255)) };
             ColorsCollection.Add(item);
         }
+
+        // x:Bind can't be used in the ItemsPanelTemplate, so the sample options are applied to the panel when they change
+        PropertyChanged += (_, _) => UpdateStaggeredPanel();
+    }
+
+    private void StaggeredPanel_Loaded(object sender, RoutedEventArgs e)
+    {
+        UpdateStaggeredPanel();
+    }
+
+    private void UpdateStaggeredPanel()
+    {
+        if (GridView.ItemsPanelRoot is StaggeredPanel panel)
+        {
+            panel.DesiredColumnWidth = DesiredColumnWidth;
+            panel.ColumnSpacing = ColumnSpacing;
+            panel.RowSpacing = RowSpacing;
+        }
     }
 }

@@ -21,6 +21,23 @@ public sealed partial class WrapPanelSample : Page
     public WrapPanelSample()
     {
         this.InitializeComponent();
+
+        // x:Bind can't be used in the ItemsPanelTemplate, so the sample options are applied to the panel when they change
+        PropertyChanged += (_, _) => UpdateWrapPanel();
+    }
+
+    private void WrapPanel_Loaded(object sender, RoutedEventArgs e)
+    {
+        UpdateWrapPanel();
+    }
+
+    private void UpdateWrapPanel()
+    {
+        if (WrapPanelContainer.ItemsPanelRoot is WrapPanel panel)
+        {
+            panel.HorizontalSpacing = HorizontalSpacing;
+            panel.VerticalSpacing = VerticalSpacing;
+        }
     }
 
     private void ItemControl_ItemClick(object sender, ItemClickEventArgs e)
@@ -78,24 +95,24 @@ public sealed partial class WrapPanelSample : Page
             }
         }
     }
+}
 
-    public class PhotoDataItemWithDimension : PhotoDataItem
+public class PhotoDataItemWithDimension : PhotoDataItem
+{
+    public double Width { get; set; }
+    public double Height { get; set; }
+}
+
+public class PhotoDataItem
+{
+    public string? Title { get; set; }
+
+    public string? Category { get; set; }
+
+    public string? Thumbnail { get; set; }
+
+    public override string ToString()
     {
-        public double Width { get; set; }
-        public double Height { get; set; }
-    }
-
-    public class PhotoDataItem
-    {
-        public string? Title { get; set; }
-
-        public string? Category { get; set; }
-
-        public string? Thumbnail { get; set; }
-
-        public override string ToString()
-        {
-            return Title!;
-        }
+        return Title!;
     }
 }

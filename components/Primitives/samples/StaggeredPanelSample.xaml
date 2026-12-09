@@ -39,9 +39,10 @@
 
             <GridView.ItemsPanel>
                 <ItemsPanelTemplate>
-                    <controls:StaggeredPanel ColumnSpacing="{Binding ColumnSpacing, ElementName=ThisSamplePage, Mode=OneWay}"
-                                             DesiredColumnWidth="{Binding DesiredColumnWidth, ElementName=ThisSamplePage, Mode=OneWay}"
-                                             RowSpacing="{Binding RowSpacing, ElementName=ThisSamplePage, Mode=OneWay}" />
+                    <controls:StaggeredPanel ColumnSpacing="5"
+                                             DesiredColumnWidth="250"
+                                             Loaded="StaggeredPanel_Loaded"
+                                             RowSpacing="5" />
                 </ItemsPanelTemplate>
             </GridView.ItemsPanel>
         </GridView>

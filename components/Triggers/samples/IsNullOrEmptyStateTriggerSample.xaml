@@ -15,7 +15,7 @@
                 <VisualState x:Name="TextBoxNotEmptyState" />
                 <VisualState x:Name="TextBoxEmptyState">
                     <VisualState.StateTriggers>
-                        <triggers:IsNullOrEmptyStateTrigger Value="{Binding Text, ElementName=OurTextBox, Mode=OneWay}" />
+                        <triggers:IsNullOrEmptyStateTrigger Value="{x:Bind OurTextBox.Text, Mode=OneWay}" />
                     </VisualState.StateTriggers>
                     <VisualState.Setters>
                         <Setter Target="OurTextBox.BorderBrush" Value="Red" />
@@ -27,7 +27,7 @@
                 <VisualState x:Name="ListNotEmptyState" />
                 <VisualState x:Name="ListEmptyState">
                     <VisualState.StateTriggers>
-                        <triggers:IsNullOrEmptyStateTrigger Value="{Binding Items, ElementName=OurList, Mode=OneWay}" />
+                        <triggers:IsNullOrEmptyStateTrigger Value="{x:Bind OurList.Items}" />
                     </VisualState.StateTriggers>
                     <VisualState.Setters>
                         <Setter Target="RemoveButton.IsEnabled" Value="False" />
