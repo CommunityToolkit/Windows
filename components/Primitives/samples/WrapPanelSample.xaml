@@ -10,15 +10,16 @@
       x:Name="ThisSamplePage">
 
     <Page.Resources>
-        <DataTemplate x:Key="PhotoTemplate">
-            <Grid Width="{Binding Width}"
-                  Height="{Binding Height}"
+        <DataTemplate x:Key="PhotoTemplate"
+                      x:DataType="local:PhotoDataItemWithDimension">
+            <Grid Width="{x:Bind Width}"
+                  Height="{x:Bind Height}"
                   Margin="0">
                 <Image HorizontalAlignment="Center"
                        Stretch="UniformToFill">
                     <Image.Source>
                         <BitmapImage DecodePixelHeight="200"
-                                     UriSource="{Binding Thumbnail}" />
+                                     UriSource="{x:Bind Thumbnail}" />
                     </Image.Source>
                 </Image>
                 <Border VerticalAlignment="Bottom">
@@ -31,7 +32,7 @@
                     <TextBlock Margin="5,20,5,5"
                                VerticalAlignment="Bottom"
                                Foreground="White"
-                               Text="{Binding Category}" />
+                               Text="{x:Bind Category}" />
                 </Border>
             </Grid>
         </DataTemplate>
@@ -70,8 +71,9 @@
                 <ItemsPanelTemplate>
                     <controls:WrapPanel x:Name="sampleWrapPanel"
                                         Padding="12"
-                                        HorizontalSpacing="{Binding HorizontalSpacing, ElementName=ThisSamplePage, Mode=OneWay}"
-                                        VerticalSpacing="{Binding VerticalSpacing, ElementName=ThisSamplePage, Mode=OneWay}" />
+                                        HorizontalSpacing="5"
+                                        Loaded="WrapPanel_Loaded"
+                                        VerticalSpacing="5" />
                 </ItemsPanelTemplate>
             </ItemsControl.ItemsPanel>
         </ListView>

@@ -18,7 +18,7 @@
             <x:String>Mileage Plan number</x:String>
         </ComboBox>
         <!--  SwitchPresenter binds to a value  -->
-        <controls:SwitchPresenter Value="{Binding SelectedItem, ElementName=Lookup}">
+        <controls:SwitchPresenter Value="{x:Bind Lookup.SelectedItem, Mode=OneWay}">
             <!--  And then only dynamically displays the Case with the matching Value  -->
             <controls:Case Value="Confirmation Code">
                 <StackPanel>
@@ -27,7 +27,7 @@
                              Header="Confirmation code"
                              PlaceholderText="6 letters" />
                     <TextBlock Text="Thanks for entering a valid code!"
-                               Visibility="{Binding (ui:TextBoxExtensions.IsValid), ElementName=ConfirmationCodeValidator}" />
+                               Visibility="{x:Bind ConfirmationCodeValidator.(ui:TextBoxExtensions.IsValid), Mode=OneWay}" />
                 </StackPanel>
             </controls:Case>
             <controls:Case Value="E-ticket number">
@@ -37,7 +37,7 @@
                              Header="E-ticket number"
                              PlaceholderText="10 or 13 numbers" />
                     <TextBlock Text="Thanks for entering a valid code!"
-                               Visibility="{Binding (ui:TextBoxExtensions.IsValid), ElementName=TicketValidator}" />
+                               Visibility="{x:Bind TicketValidator.(ui:TextBoxExtensions.IsValid), Mode=OneWay}" />
                 </StackPanel>
             </controls:Case>
             <controls:Case Value="Mileage Plan number">

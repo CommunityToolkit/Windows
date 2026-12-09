@@ -16,7 +16,7 @@
                         <!--  Note: Simple example RegEx, see our IsEmail string extension using emailregex.com for official RFC 5322 support  -->
                         <triggers:RegexStateTrigger Expression="^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$"
                                                     Options="IgnoreCase"
-                                                    Value="{Binding Text, ElementName=emailTextBox, Mode=OneWay}" />
+                                                    Value="{x:Bind emailTextBox.Text, Mode=OneWay}" />
                     </VisualState.StateTriggers>
                     <VisualState.Setters>
                         <Setter Target="emailStatus.Text" Value="This is a valid email" />

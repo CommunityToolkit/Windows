@@ -30,7 +30,7 @@
                 <TextBlock>
                     <Run Text="Start typing and select up to" />
                     <Run FontWeight="SemiBold"
-                         Text="{Binding MaximumTokens, ElementName=TokenBox, Mode=OneWay}" />
+                         Text="{x:Bind TokenBox.MaximumTokens, Mode=OneWay}" />
                     <Run Text="actions" />
                 </TextBlock>
             </controls:TokenizingTextBox.Header>

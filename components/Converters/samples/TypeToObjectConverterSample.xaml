@@ -17,7 +17,8 @@
 
     <StackPanel Spacing="8">
         <ComboBox x:Name="Selection"
-                  SelectedIndex="0">
+                  SelectedIndex="0"
+                  SelectedValuePath="Content">
             <ComboBoxItem>
                 <x:Int32>64</x:Int32>
             </ComboBoxItem>
@@ -27,7 +28,7 @@
             <ComboBoxItem>I'm a String!</ComboBoxItem>
         </ComboBox>
 
-        <TextBlock Foreground="{x:Bind ((ComboBoxItem)Selection.SelectedItem).Content, Mode=OneWay, Converter={StaticResource TypeToObjectConverter}}"
+        <TextBlock Foreground="{x:Bind Selection.SelectedValue, Mode=OneWay, Converter={StaticResource TypeToObjectConverter}}"
                    Text="This text is Green when a string is selected" />
     </StackPanel>
 </Page>

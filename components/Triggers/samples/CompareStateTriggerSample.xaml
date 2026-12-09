@@ -14,7 +14,7 @@
                 <VisualState x:Name="Less">
                     <VisualState.StateTriggers>
                         <triggers:CompareStateTrigger Comparison="LessThan"
-                                                      Value="{Binding Value, ElementName=Slider, Mode=OneWay}"
+                                                      Value="{x:Bind Slider.Value, Mode=OneWay}"
                                                       To="3" />
                     </VisualState.StateTriggers>
                     <VisualState.Setters>
@@ -24,7 +24,7 @@
                 <VisualState x:Name="Equal">
                     <VisualState.StateTriggers>
                         <triggers:CompareStateTrigger Comparison="Equal"
-                                                      Value="{Binding Value, ElementName=Slider, Mode=OneWay}"
+                                                      Value="{x:Bind Slider.Value, Mode=OneWay}"
                                                       To="3" />
                     </VisualState.StateTriggers>
                     <VisualState.Setters>
@@ -34,7 +34,7 @@
                 <VisualState x:Name="Greater">
                     <VisualState.StateTriggers>
                         <triggers:CompareStateTrigger Comparison="GreaterThan"
-                                                      Value="{Binding Value, ElementName=Slider, Mode=OneWay}"
+                                                      Value="{x:Bind Slider.Value, Mode=OneWay}"
                                                       To="3" />
                     </VisualState.StateTriggers>
                     <VisualState.Setters>
@@ -46,7 +46,7 @@
                 <VisualState x:Name="GreaterThanOrEqual">
                     <VisualState.StateTriggers>
                         <triggers:CompareStateTrigger Comparison="GreaterThanOrEqual"
-                                                      Value="{Binding Value, ElementName=Slider2, Mode=OneWay}"
+                                                      Value="{x:Bind Slider2.Value, Mode=OneWay}"
                                                       To="4" />
                     </VisualState.StateTriggers>
                     <VisualState.Setters>
@@ -56,7 +56,7 @@
                 <VisualState x:Name="LessThanOrEqual">
                     <VisualState.StateTriggers>
                         <triggers:CompareStateTrigger Comparison="LessThanOrEqual"
-                                                      Value="{Binding Value, ElementName=Slider2, Mode=OneWay}"
+                                                      Value="{x:Bind Slider2.Value, Mode=OneWay}"
                                                       To="2" />
                     </VisualState.StateTriggers>
                     <VisualState.Setters>

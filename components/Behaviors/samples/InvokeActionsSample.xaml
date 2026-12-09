@@ -17,14 +17,14 @@
         <ani:Explicit.Animations>
             <ani:AnimationSet x:Name="MoveAnimation"
                               IsSequential="True">
-                <ani:StartAnimationActivity Animation="{Binding ElementName=FadeOutAnimation}" />
+                <ani:StartAnimationActivity Animation="{x:Bind FadeOutAnimation}" />
                 <ani:InvokeActionsActivity>
                     <interactivity:ChangePropertyAction PropertyName="Foreground"
                                                         TargetObject="{Binding ElementName=MyText}"
                                                         Value="Purple" />
                     <!--<mediaactions:PlaySoundAction Source="Assets/Llama.mp3"/>-->
                 </ani:InvokeActionsActivity>
-                <ani:StartAnimationActivity Animation="{Binding ElementName=FadeInAnimation}"
+                <ani:StartAnimationActivity Animation="{x:Bind FadeInAnimation}"
                                             Delay="0:0:2" />
             </ani:AnimationSet>
         </ani:Explicit.Animations>

@@ -20,9 +20,9 @@
                 <ani:TranslationAnimation From="0,0,0"
                                           To="0,32,0"
                                           Duration="0:0:3" />
-                <ani:StartAnimationActivity Animation="{Binding ElementName=FadeOutAnimation}"
+                <ani:StartAnimationActivity Animation="{x:Bind FadeOutAnimation}"
                                             Delay="0:0:3" />
-                <ani:StartAnimationActivity Animation="{Binding ElementName=FadeInAnimation}"
+                <ani:StartAnimationActivity Animation="{x:Bind FadeInAnimation}"
                                             Delay="0:0:3" />
                 <ani:TranslationAnimation From="0,32,0"
                                           To="0,0,0"

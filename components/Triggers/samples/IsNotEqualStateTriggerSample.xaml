@@ -14,7 +14,7 @@
                 <VisualState x:Name="checkstate">
                     <VisualState.StateTriggers>
                         <!--  Checkbox is null when indeterminate  -->
-                        <triggers:IsNotEqualStateTrigger Value="{Binding IsChecked, ElementName=checkbox, Mode=OneWay}"
+                        <triggers:IsNotEqualStateTrigger Value="{x:Bind checkbox.IsChecked, Mode=OneWay}"
                                                          To="{x:Null}" />
                     </VisualState.StateTriggers>
                     <VisualState.Setters>
@@ -25,7 +25,7 @@
             <VisualStateGroup>
                 <VisualState x:Name="sliderstate">
                     <VisualState.StateTriggers>
-                        <triggers:IsNotEqualStateTrigger Value="{Binding Value, ElementName=slider, Mode=OneWay}"
+                        <triggers:IsNotEqualStateTrigger Value="{x:Bind slider.Value, Mode=OneWay}"
                                                          To="0" />
                     </VisualState.StateTriggers>
                     <VisualState.Setters>
