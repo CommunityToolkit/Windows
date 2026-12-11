@@ -17,4 +17,21 @@ public partial class SettingsExpanderTestClass : VisualUITestBase
         var component = page.FindDescendant<SettingsExpander>();
         Assert.IsNotNull(component);
     }
+
+    // See https://github.com/CommunityToolkit/Windows/issues/911
+    [UIThreadTestMethod]
+    public void HeaderCardDoesNotExposeInvokePatternTest(SettingsExpanderTestPage page)
+    {
+        var expander = page.FindDescendant<SettingsExpander>();
+        Assert.IsNotNull(expander);
+
+        // The header card of the expander is not clickable, the expander itself is what gets toggled
+        var headerCard = expander.FindDescendant<SettingsCard>();
+        Assert.IsNotNull(headerCard);
+        Assert.IsFalse(headerCard.IsClickEnabled);
+
+        AutomationPeer peer = FrameworkElementAutomationPeer.CreatePeerForElement(headerCard);
+
+        Assert.IsNull(peer.GetPattern(PatternInterface.Invoke));
+    }
 }
