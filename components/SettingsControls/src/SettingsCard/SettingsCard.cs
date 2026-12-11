@@ -33,7 +33,7 @@ namespace CommunityToolkit.WinUI.Controls;
 [TemplateVisualState(Name = NoContentSpacingState, GroupName = ContentSpacingStates)]
 [TemplateVisualState(Name = ContentSpacingState, GroupName = ContentSpacingStates)]
 
-public partial class SettingsCard : ButtonBase
+public partial class SettingsCard : Button
 {
     internal const string CommonStates = "CommonStates";
     internal const string NormalState = "Normal";
@@ -190,6 +190,16 @@ public partial class SettingsCard : ButtonBase
     {
         base.OnPointerCanceled(e);
         VisualStateManager.GoToState(this, NormalState, true);
+    }
+
+    /// <inheritdoc/>
+    protected override void OnPointerEntered(PointerRoutedEventArgs e)
+    {
+        // Button updates the visual state when the pointer is over it, which must only happen for clickable cards
+        if (IsClickEnabled)
+        {
+            base.OnPointerEntered(e);
+        }
     }
 
     /// <summary>

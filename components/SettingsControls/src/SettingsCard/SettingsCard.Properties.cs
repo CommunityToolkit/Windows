@@ -6,7 +6,7 @@ using WinRT;
 
 namespace CommunityToolkit.WinUI.Controls;
 
-public partial class SettingsCard : ButtonBase
+public partial class SettingsCard : Button
 {
     /// <summary>
     /// The backing <see cref="DependencyProperty"/> for the <see cref="Header"/> property.
