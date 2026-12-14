@@ -2,13 +2,23 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using System.Runtime.InteropServices;
+#if WINUI3
+using Microsoft.UI.Xaml.Automation.Provider;
+#else
+using Windows.UI.Xaml.Automation.Provider;
+#endif
+
 namespace CommunityToolkit.WinUI.Controls;
 
 /// <summary>
 /// AutomationPeer for SettingsCard
 /// </summary>
-public partial class SettingsCardAutomationPeer : ButtonBaseAutomationPeer
+public partial class SettingsCardAutomationPeer : ButtonBaseAutomationPeer, IInvokeProvider
 {
+    // UIA_E_ELEMENTNOTENABLED, which UI Automation clients surface as ElementNotEnabledException.
+    private const int UiaElementNotEnabled = unchecked((int)0x80040200);
+
     /// <summary>
     /// Initializes a new instance of the <see cref="SettingsCard"/> class.
     /// </summary>
@@ -85,5 +95,37 @@ public partial class SettingsCardAutomationPeer : ButtonBaseAutomationPeer
         }
 
         return base.GetPatternCore(patternInterface);
+    }
+
+    /// <summary>
+    /// Sends a request to activate the clickable <see cref="SettingsCard"/> associated with the automation peer.
+    /// Raises the <see cref="AutomationEvents.InvokePatternOnInvoked"/> event and executes the card's <see cref="ButtonBase.Command"/>.
+    /// </summary>
+    /// <remarks>
+    /// The <see cref="ButtonBase.Click"/> event is not raised: the platform does not expose a way for a <see cref="ButtonBase"/> subclass to raise it.
+    /// </remarks>
+    /// <exception cref="COMException">The card is not enabled (UIA_E_ELEMENTNOTENABLED).</exception>
+    public void Invoke()
+    {
+        if (!IsEnabled())
+        {
+            throw new COMException("The SettingsCard is not enabled.", UiaElementNotEnabled);
+        }
+
+        // Invoke is only advertised for a clickable card, but a client can hold on to the provider after IsClickEnabled changes.
+        if (Owner is not SettingsCard { IsClickEnabled: true } settingsCard)
+        {
+            return;
+        }
+
+        if (ListenerExists(AutomationEvents.InvokePatternOnInvoked))
+        {
+            RaiseAutomationEvent(AutomationEvents.InvokePatternOnInvoked);
+        }
+
+        if (settingsCard.Command is { } command && command.CanExecute(settingsCard.CommandParameter))
+        {
+            command.Execute(settingsCard.CommandParameter);
+        }
     }
 }
