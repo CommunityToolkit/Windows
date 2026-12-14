@@ -202,6 +202,39 @@ public partial class SettingsCard : Button
         }
     }
 
+    /// <inheritdoc/>
+    protected override void OnKeyDown(KeyRoutedEventArgs e)
+    {
+        if (IsClickEnabled)
+        {
+            base.OnKeyDown(e);
+        }
+        else if (IsPressKey(e.Key))
+        {
+            // Keys bubbling up from the content (e.g. Space on a Slider) must not press or click a non-clickable card,
+            // but are still handled like ButtonBase does, so they don't reach a parent that reacts to them (e.g. an Expander header).
+            e.Handled = true;
+        }
+    }
+
+    /// <inheritdoc/>
+    protected override void OnKeyUp(KeyRoutedEventArgs e)
+    {
+        if (IsClickEnabled)
+        {
+            base.OnKeyUp(e);
+        }
+        else if (IsPressKey(e.Key))
+        {
+            e.Handled = true;
+        }
+    }
+
+    private static bool IsPressKey(Windows.System.VirtualKey key)
+    {
+        return key == Windows.System.VirtualKey.Enter || key == Windows.System.VirtualKey.Space || key == Windows.System.VirtualKey.GamepadA;
+    }
+
     /// <summary>
     /// Handles the PointerPressed event.
     /// </summary>
