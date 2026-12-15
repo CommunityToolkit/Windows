@@ -27,6 +27,8 @@ public partial class TokenizingTextBoxItem
 
     private AutoSuggestBox _autoSuggestBox;
 
+    private bool _isAutoSuggestBoxHooked;
+
     [System.Diagnostics.CodeAnalysis.SuppressMessage("StyleCop.CSharp.MaintainabilityRules", "SA1401:Fields should be private", Justification = "Tight Coupling with Parent for Selection control.")]
     internal TextBox _autoSuggestTextBox;
 
@@ -70,16 +72,10 @@ public partial class TokenizingTextBoxItem
         if (_autoSuggestBox != null)
         {
             _autoSuggestBox.Loaded -= OnASBLoaded;
+            _autoSuggestBox.Unloaded -= OnASBUnloaded;
 
-            _autoSuggestBox.QuerySubmitted -= AutoSuggestBox_QuerySubmitted;
-            _autoSuggestBox.SuggestionChosen -= AutoSuggestBox_SuggestionChosen;
-            _autoSuggestBox.TextChanged -= AutoSuggestBox_TextChanged;
-            _autoSuggestBox.PointerEntered -= AutoSuggestBox_PointerEntered;
-            _autoSuggestBox.PointerExited -= AutoSuggestBox_PointerExited;
-            _autoSuggestBox.PointerCanceled -= AutoSuggestBox_PointerExited;
-            _autoSuggestBox.PointerCaptureLost -= AutoSuggestBox_PointerExited;
-            _autoSuggestBox.GotFocus -= AutoSuggestBox_GotFocus;
-            _autoSuggestBox.LostFocus -= AutoSuggestBox_LostFocus;
+            UnhookAutoSuggestBox();
+            UnhookAutoSuggestTextBox();
 
             // Remove any previous QueryIcon
             _autoSuggestBox.QueryIcon = null;
@@ -90,16 +86,9 @@ public partial class TokenizingTextBoxItem
         if (_autoSuggestBox != null)
         {
             _autoSuggestBox.Loaded += OnASBLoaded;
+            _autoSuggestBox.Unloaded += OnASBUnloaded;
 
-            _autoSuggestBox.QuerySubmitted += AutoSuggestBox_QuerySubmitted;
-            _autoSuggestBox.SuggestionChosen += AutoSuggestBox_SuggestionChosen;
-            _autoSuggestBox.TextChanged += AutoSuggestBox_TextChanged;
-            _autoSuggestBox.PointerEntered += AutoSuggestBox_PointerEntered;
-            _autoSuggestBox.PointerExited += AutoSuggestBox_PointerExited;
-            _autoSuggestBox.PointerCanceled += AutoSuggestBox_PointerExited;
-            _autoSuggestBox.PointerCaptureLost += AutoSuggestBox_PointerExited;
-            _autoSuggestBox.GotFocus += AutoSuggestBox_GotFocus;
-            _autoSuggestBox.LostFocus += AutoSuggestBox_LostFocus;
+            HookAutoSuggestBox();
 
             // Setup a binding to the QueryIcon of the Parent if we're the last box.
             if (Content is ITokenStringContainer str)
@@ -137,6 +126,46 @@ public partial class TokenizingTextBoxItem
     }
 
     #region AutoSuggestBox
+    private void HookAutoSuggestBox()
+    {
+        if (_autoSuggestBox == null || _isAutoSuggestBoxHooked)
+        {
+            return;
+        }
+
+        _isAutoSuggestBoxHooked = true;
+
+        _autoSuggestBox.QuerySubmitted += AutoSuggestBox_QuerySubmitted;
+        _autoSuggestBox.SuggestionChosen += AutoSuggestBox_SuggestionChosen;
+        _autoSuggestBox.TextChanged += AutoSuggestBox_TextChanged;
+        _autoSuggestBox.PointerEntered += AutoSuggestBox_PointerEntered;
+        _autoSuggestBox.PointerExited += AutoSuggestBox_PointerExited;
+        _autoSuggestBox.PointerCanceled += AutoSuggestBox_PointerExited;
+        _autoSuggestBox.PointerCaptureLost += AutoSuggestBox_PointerExited;
+        _autoSuggestBox.GotFocus += AutoSuggestBox_GotFocus;
+        _autoSuggestBox.LostFocus += AutoSuggestBox_LostFocus;
+    }
+
+    private void UnhookAutoSuggestBox()
+    {
+        if (_autoSuggestBox == null || !_isAutoSuggestBoxHooked)
+        {
+            return;
+        }
+
+        _isAutoSuggestBoxHooked = false;
+
+        _autoSuggestBox.QuerySubmitted -= AutoSuggestBox_QuerySubmitted;
+        _autoSuggestBox.SuggestionChosen -= AutoSuggestBox_SuggestionChosen;
+        _autoSuggestBox.TextChanged -= AutoSuggestBox_TextChanged;
+        _autoSuggestBox.PointerEntered -= AutoSuggestBox_PointerEntered;
+        _autoSuggestBox.PointerExited -= AutoSuggestBox_PointerExited;
+        _autoSuggestBox.PointerCanceled -= AutoSuggestBox_PointerExited;
+        _autoSuggestBox.PointerCaptureLost -= AutoSuggestBox_PointerExited;
+        _autoSuggestBox.GotFocus -= AutoSuggestBox_GotFocus;
+        _autoSuggestBox.LostFocus -= AutoSuggestBox_LostFocus;
+    }
+
     private async void AutoSuggestBox_QuerySubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs args)
     {
         Owner.RaiseQuerySubmitted(sender, args);
@@ -279,38 +308,13 @@ public partial class TokenizingTextBoxItem
     #region Inner TextBox
     private void OnASBLoaded(object sender, RoutedEventArgs e)
     {
+        // The handlers are removed when the box is unloaded, so put them back when it enters the tree again
+        HookAutoSuggestBox();
+
         UpdateQueryIconVisibility();
         UpdateTokensCounter(this);
 
-        // Local function for Selection changed
-        void AutoSuggestTextBox_SelectionChanged(object box, RoutedEventArgs args)
-        {
-            if (!(IsAllSelected || TokenizingTextBox.IsShiftPressed || Owner.IsClearingForClick))
-            {
-                Owner.DeselectAllTokensAndText(this);
-            }
-
-            // Ensure flag is always reset
-            Owner.IsClearingForClick = false;
-        }
-
-        // local function for clearing selection on interaction with text box
-        async void AutoSuggestTextBox_TextChangingAsync(TextBox o, TextBoxTextChangingEventArgs args)
-        {
-            // remove any selected tokens.
-            if (Owner.SelectedItems.Count > 1)
-            {
-                await Owner.RemoveAllSelectedTokens();
-            }
-        }
-
-        if (_autoSuggestTextBox != null)
-        {
-            _autoSuggestTextBox.PreviewKeyDown -= this.AutoSuggestTextBox_PreviewKeyDown;
-            _autoSuggestTextBox.TextChanging -= AutoSuggestTextBox_TextChangingAsync;
-            _autoSuggestTextBox.SelectionChanged -= AutoSuggestTextBox_SelectionChanged;
-            _autoSuggestTextBox.SelectionChanging -= AutoSuggestTextBox_SelectionChanging;
-        }
+        UnhookAutoSuggestTextBox();
 
         _autoSuggestTextBox = _autoSuggestBox.FindDescendant<TextBox>()!;
 
@@ -322,6 +326,46 @@ public partial class TokenizingTextBoxItem
             _autoSuggestTextBox.SelectionChanging += AutoSuggestTextBox_SelectionChanging;
 
             AutoSuggestTextBoxLoaded?.Invoke(this, e);
+        }
+    }
+
+    private void OnASBUnloaded(object sender, RoutedEventArgs e)
+    {
+        // Events of the inner controls can still be raised by WinUI after the box has left the tree (for instance
+        // a pending 'TextChanged'). By then the managed item might be unreachable, so stop listening to them.
+        UnhookAutoSuggestBox();
+        UnhookAutoSuggestTextBox();
+    }
+
+    private void UnhookAutoSuggestTextBox()
+    {
+        if (_autoSuggestTextBox != null)
+        {
+            _autoSuggestTextBox.PreviewKeyDown -= this.AutoSuggestTextBox_PreviewKeyDown;
+            _autoSuggestTextBox.TextChanging -= AutoSuggestTextBox_TextChangingAsync;
+            _autoSuggestTextBox.SelectionChanged -= AutoSuggestTextBox_SelectionChanged;
+            _autoSuggestTextBox.SelectionChanging -= AutoSuggestTextBox_SelectionChanging;
+        }
+    }
+
+    private void AutoSuggestTextBox_SelectionChanged(object box, RoutedEventArgs args)
+    {
+        if (!(IsAllSelected || TokenizingTextBox.IsShiftPressed || Owner.IsClearingForClick))
+        {
+            Owner.DeselectAllTokensAndText(this);
+        }
+
+        // Ensure flag is always reset
+        Owner.IsClearingForClick = false;
+    }
+
+    // Clears the selection on interaction with the text box
+    private async void AutoSuggestTextBox_TextChangingAsync(TextBox o, TextBoxTextChangingEventArgs args)
+    {
+        // remove any selected tokens.
+        if (Owner.SelectedItems.Count > 1)
+        {
+            await Owner.RemoveAllSelectedTokens();
         }
     }
 
