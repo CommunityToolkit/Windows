@@ -285,8 +285,9 @@ public partial class SettingsCard : Button
 
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
-        // IsEnabledChanged is not raised while the card is out of the visual tree, so the state may be outdated.
-        CheckInitialVisualState();
+        // IsEnabledChanged is not raised while the card is out of the visual tree. Button restores CommonStates when loaded,
+        // but the custom BitmapHeaderIconStates group may be outdated.
+        CheckHeaderIconState();
     }
 
     private void OnIsEnabledChanged(object sender, DependencyPropertyChangedEventArgs e)
