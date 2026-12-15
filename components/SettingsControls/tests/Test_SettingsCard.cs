@@ -208,8 +208,8 @@ public partial class SettingsCardTestClass : VisualUITestBase
     [DynamicWindowsRuntimeCast(typeof(SolidColorBrush))]
     private static (Color HeaderColor, double IconOpacity) GetLook(SettingsCard card)
     {
-        var header = (ContentPresenter)card.FindDescendant("PART_HeaderPresenter")!;
-        var icon = card.FindDescendant("PART_HeaderIconPresenterHolder")!;
+        var header = (ContentPresenter)card.FindDescendant(SettingsCard.HeaderPresenter)!;
+        var icon = card.FindDescendant(SettingsCard.HeaderIconPresenterHolder)!;
 
         return (((SolidColorBrush)header.Foreground).Color, icon.Opacity);
     }
