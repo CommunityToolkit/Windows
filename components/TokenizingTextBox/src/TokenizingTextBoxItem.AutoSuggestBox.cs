@@ -335,6 +335,21 @@ public partial class TokenizingTextBoxItem
         // a pending 'TextChanged'). By then the managed item might be unreachable, so stop listening to them.
         UnhookAutoSuggestBox();
         UnhookAutoSuggestTextBox();
+
+        // 'Unloaded' is raised asynchronously, so it can arrive after the box was already added to the tree again
+        // (and 'Loaded' already ran). If that's the case, there will be no other 'Loaded' to hook the handlers back.
+#if WINAPPSDK
+        var dispatcherQueue = DispatcherQueue;
+#else
+        var dispatcherQueue = DispatcherQueue.GetForCurrentThread();
+#endif
+        _ = dispatcherQueue.TryEnqueue(() =>
+        {
+            if (_autoSuggestBox != null && _autoSuggestBox.IsLoaded)
+            {
+                OnASBLoaded(_autoSuggestBox, new RoutedEventArgs());
+            }
+        });
     }
 
     private void UnhookAutoSuggestTextBox()
