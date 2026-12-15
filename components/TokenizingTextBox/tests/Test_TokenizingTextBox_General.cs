@@ -296,6 +296,121 @@ $@"<Page
     [TestCategory("Test_TokenizingTextBox_General")]
     [TestMethod]
     [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+    public async Task Test_UnloadedAutoSuggestBoxIsIgnored()
+    {
+        await App.DispatcherQueue.EnqueueAsync(async () =>
+        {
+            var treeRoot = XamlReader.Load(
+@"<Page
+    xmlns=""http://schemas.microsoft.com/winfx/2006/xaml/presentation""
+    xmlns:x=""http://schemas.microsoft.com/winfx/2006/xaml""
+    xmlns:controls=""using:CommunityToolkit.WinUI.Controls"">
+
+    <controls:TokenizingTextBox x:Name=""tokenboxname"" Text=""Some Text""/>
+
+</Page>") as FrameworkElement;
+
+            Assert.IsNotNull(treeRoot, "Could not load XAML tree.");
+
+            await LoadTestContentAsync(treeRoot);
+
+            var tokenBox = treeRoot.FindChild("tokenboxname") as TokenizingTextBox;
+            var autoSuggestBox = tokenBox?.FindDescendant<AutoSuggestBox>();
+
+            Assert.IsNotNull(tokenBox, "Could not find TokenizingTextBox in tree.");
+            Assert.IsNotNull(autoSuggestBox, "Could not find inner autosuggestbox");
+
+            await UnloadTestContentAsync(treeRoot);
+
+            // The AutoSuggestBox raises TextChanged from a timer, so the event can still be raised after the control has left the tree.
+            // By then the item must not be listening anymore, as it might not be alive (see the crash this test guards against).
+            autoSuggestBox.Text = "Detached";
+
+            await Task.Delay(500);
+
+            Assert.AreEqual("Some Text", tokenBox.Text, "Item reacted to its AutoSuggestBox after being unloaded.");
+        });
+    }
+
+    [TestCategory("Test_TokenizingTextBox_General")]
+    [TestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+    public async Task Test_ReloadedAutoSuggestBoxIsListenedTo()
+    {
+        await App.DispatcherQueue.EnqueueAsync(async () =>
+        {
+            var treeRoot = XamlReader.Load(
+@"<Page
+    xmlns=""http://schemas.microsoft.com/winfx/2006/xaml/presentation""
+    xmlns:x=""http://schemas.microsoft.com/winfx/2006/xaml""
+    xmlns:controls=""using:CommunityToolkit.WinUI.Controls"">
+
+    <controls:TokenizingTextBox x:Name=""tokenboxname"" TokenDelimiter="",""/>
+
+</Page>") as FrameworkElement;
+
+            Assert.IsNotNull(treeRoot, "Could not load XAML tree.");
+
+            await LoadTestContentAsync(treeRoot);
+
+            var tokenBox = treeRoot.FindChild("tokenboxname") as TokenizingTextBox;
+            var autoSuggestBox = tokenBox?.FindDescendant<AutoSuggestBox>();
+
+            Assert.IsNotNull(tokenBox, "Could not find TokenizingTextBox in tree.");
+            Assert.IsNotNull(autoSuggestBox, "Could not find inner autosuggestbox");
+
+            await UnloadTestContentAsync(treeRoot);
+            await LoadTestContentAsync(treeRoot);
+
+            autoSuggestBox.Text = "Token 1,";
+
+            await Task.Delay(500);
+
+            Assert.AreEqual(1 + 1, tokenBox.Items.Count, "Token not created after reloading the control.");
+            Assert.AreEqual("Token 1", tokenBox.Items[0]);
+        });
+    }
+
+    [TestCategory("Test_TokenizingTextBox_General")]
+    [TestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+    public async Task Test_RemovedControlWithPendingTextChangedDoesNotCrash()
+    {
+        await App.DispatcherQueue.EnqueueAsync(async () =>
+        {
+            for (int i = 0; i < 150; i++)
+            {
+                // The initial text raises a (delayed) TextChanged on the inner AutoSuggestBox, which can fire after
+                // the control is gone and collected. Nothing keeps the managed item alive, so it must not be called.
+                App.ContentRoot = XamlReader.Load(
+@"<Page
+    xmlns=""http://schemas.microsoft.com/winfx/2006/xaml/presentation""
+    xmlns:x=""http://schemas.microsoft.com/winfx/2006/xaml""
+    xmlns:controls=""using:CommunityToolkit.WinUI.Controls"">
+
+    <controls:TokenizingTextBox Text=""Some Text""/>
+
+</Page>") as FrameworkElement;
+
+                await Task.Delay(1);
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
+
+                App.ContentRoot = null;
+
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
+                GC.Collect();
+
+                await Task.Delay(0);
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
+            }
+        });
+    }
+    [TestCategory("Test_TokenizingTextBox_General")]
+    [TestMethod]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     public async Task Test_ChangeText()
     {
         await App.DispatcherQueue.EnqueueAsync(async () =>
