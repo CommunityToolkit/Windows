@@ -65,11 +65,7 @@ public sealed partial class TokenizingTextBoxSample : Page
     private void TokenItemCreating(object sender, TokenItemAddingEventArgs e)
     {
         // Take the user's text and convert it to our data type (if we have a matching one).
-#if !HAS_UNO
         e.Item = _samples.FirstOrDefault((item) => item.Text!.Contains(e.TokenText, StringComparison.CurrentCultureIgnoreCase));
-#else
-        e.Item = _samples.FirstOrDefault((item) => item.Text!.Contains(e.TokenText));
-#endif
         // Otherwise, create a new version of our data type
         if (e.Item == null)
         {
