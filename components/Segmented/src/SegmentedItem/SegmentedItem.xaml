@@ -361,8 +361,8 @@
     </ResourceDictionary.ThemeDictionaries>
 
     <x:String x:Key="SegmentedItemScaleAnimationDuration">00:00:00.167</x:String>
-    <win:BrushTransition x:Key="SegmentedItemBackgroundBrushTransition"
-                         Duration="0:0:0.083" />
+    <BrushTransition x:Key="SegmentedItemBackgroundBrushTransition"
+                     Duration="0:0:0.083" />
 
     <Style BasedOn="{StaticResource DefaultSegmentedItemStyle}"
            TargetType="local:SegmentedItem" />
@@ -658,21 +658,21 @@
                                          Margin="0,7,0,7"
                                          VerticalAlignment="Center">
                                     <ContentPresenter x:Name="PART_IconPresenter"
-                                                      win:HighContrastAdjustment="None"
                                                       Content="{TemplateBinding Icon}"
-                                                      Foreground="{TemplateBinding Foreground}" />
+                                                      Foreground="{TemplateBinding Foreground}"
+                                                      HighContrastAdjustment="None" />
                                 </Viewbox>
 
                                 <ContentPresenter x:Name="PART_ContentPresenter"
                                                   Margin="0,5,0,6"
                                                   VerticalAlignment="Center"
-                                                  win:HighContrastAdjustment="None"
                                                   win:OpticalMarginAlignment="TrimSideBearings"
                                                   BackgroundSizing="{TemplateBinding BackgroundSizing}"
                                                   Content="{TemplateBinding Content}"
                                                   ContentTransitions="{TemplateBinding ContentTransitions}"
                                                   FontWeight="{TemplateBinding FontWeight}"
-                                                  Foreground="{TemplateBinding Foreground}" />
+                                                  Foreground="{TemplateBinding Foreground}"
+                                                  HighContrastAdjustment="None" />
                             </StackPanel>
 
                             <Rectangle x:Name="PART_Pill"
@@ -893,21 +893,21 @@
                                          Margin="0,11,0,11"
                                          VerticalAlignment="Center">
                                     <ContentPresenter x:Name="PART_IconPresenter"
-                                                      win:HighContrastAdjustment="None"
                                                       Content="{TemplateBinding Icon}"
-                                                      Foreground="{TemplateBinding Foreground}" />
+                                                      Foreground="{TemplateBinding Foreground}"
+                                                      HighContrastAdjustment="None" />
                                 </Viewbox>
 
                                 <ContentPresenter x:Name="PART_ContentPresenter"
                                                   Margin="0,9,0,10"
                                                   VerticalAlignment="Center"
-                                                  win:HighContrastAdjustment="None"
                                                   win:OpticalMarginAlignment="TrimSideBearings"
                                                   BackgroundSizing="{TemplateBinding BackgroundSizing}"
                                                   Content="{TemplateBinding Content}"
                                                   ContentTransitions="{TemplateBinding ContentTransitions}"
                                                   FontWeight="{TemplateBinding FontWeight}"
-                                                  Foreground="{TemplateBinding Foreground}" />
+                                                  Foreground="{TemplateBinding Foreground}"
+                                                  HighContrastAdjustment="None" />
 
                             </StackPanel>
                             <Rectangle x:Name="PART_Pill"
@@ -1090,21 +1090,21 @@
                                          Width="16"
                                          VerticalAlignment="Center">
                                     <ContentPresenter x:Name="PART_IconPresenter"
-                                                      win:HighContrastAdjustment="None"
                                                       Content="{TemplateBinding Icon}"
-                                                      Foreground="{TemplateBinding Foreground}" />
+                                                      Foreground="{TemplateBinding Foreground}"
+                                                      HighContrastAdjustment="None" />
                                 </Viewbox>
 
                                 <ContentPresenter x:Name="PART_ContentPresenter"
                                                   Grid.Column="1"
                                                   VerticalAlignment="Center"
-                                                  win:HighContrastAdjustment="None"
                                                   win:OpticalMarginAlignment="TrimSideBearings"
                                                   BackgroundSizing="{TemplateBinding BackgroundSizing}"
                                                   Content="{TemplateBinding Content}"
                                                   ContentTransitions="{TemplateBinding ContentTransitions}"
                                                   FontWeight="{TemplateBinding FontWeight}"
-                                                  Foreground="{TemplateBinding Foreground}" />
+                                                  Foreground="{TemplateBinding Foreground}"
+                                                  HighContrastAdjustment="None" />
                             </Grid>
                         </Grid>
                     </ControlTemplate>
