@@ -66,11 +66,9 @@ public partial class Segmented : ListViewBase
     {
         var dir = e.Key switch
         {
-#if !HAS_UNO
             // Invert left/right when the flow direction is right to left
             VirtualKey.Left when FlowDirection is FlowDirection.RightToLeft => 1,
             VirtualKey.Right when FlowDirection is FlowDirection.RightToLeft => -1,
-#endif
 
             // Decrement if left/up or increment if right/up
             VirtualKey.Left or VirtualKey.Up => -1,

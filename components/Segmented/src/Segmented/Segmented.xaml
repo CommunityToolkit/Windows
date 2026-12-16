@@ -1,8 +1,7 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:local="using:CommunityToolkit.WinUI.Controls"
-                    xmlns:tk="using:CommunityToolkit.WinUI"
-                    xmlns:win="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+                    xmlns:tk="using:CommunityToolkit.WinUI">
 
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="ms-appx:///CommunityToolkit.WinUI.Controls.Segmented/SegmentedItem/SegmentedItem.xaml" />
@@ -50,8 +49,7 @@
             <Setter Property="SelectionMode" Value="Single" />
             <Setter Property="Orientation" Value="Horizontal" />
             <Setter Property="IsItemClickEnabled" Value="False" />
-            <win:Setter Property="SingleSelectionFollowsFocus"
-                        Value="False" />
+            <Setter Property="SingleSelectionFollowsFocus" Value="False" />
             <Setter Property="IsTabStop" Value="False" />
             <Setter Property="TabNavigation" Value="Once" />
             <Setter Property="ItemsPanel">
