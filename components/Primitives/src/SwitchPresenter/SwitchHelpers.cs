@@ -109,17 +109,10 @@ internal static partial class SwitchHelpers
         }
         else if (targetType.IsEnum && value is string str)
         {
-#if HAS_UNO
-            if (Enum.IsDefined(targetType, str))
-            {
-                return Enum.Parse(targetType, str);
-            }
-#else
             if (Enum.TryParse(targetType, str, out object? result))
             {
                 return result!;
             }
-#endif
 
             static object ThrowExceptionForKeyNotFound()
             {
