@@ -39,11 +39,9 @@
         <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
         <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
         <Setter Property="ScrollViewer.HorizontalScrollMode" Value="Disabled" />
-        <win:Setter Property="ScrollViewer.IsHorizontalRailEnabled"
-                    Value="True" />
+        <Setter Property="ScrollViewer.IsHorizontalRailEnabled" Value="True" />
         <Setter Property="ScrollViewer.VerticalScrollMode" Value="Enabled" />
-        <win:Setter Property="ScrollViewer.IsVerticalRailEnabled"
-                    Value="True" />
+        <Setter Property="ScrollViewer.IsVerticalRailEnabled" Value="True" />
         <Setter Property="ScrollViewer.ZoomMode" Value="Disabled" />
         <win:Setter Property="ScrollViewer.IsDeferredScrollingEnabled"
                     Value="False" />
@@ -151,15 +149,15 @@
 
             <ScrollViewer x:Name="ScrollViewer"
                           Grid.Row="1"
-                          win:AutomationProperties.AccessibilityView="Raw"
                           win:IsDeferredScrollingEnabled="{TemplateBinding ScrollViewer.IsDeferredScrollingEnabled}"
-                          win:IsHorizontalRailEnabled="{TemplateBinding ScrollViewer.IsHorizontalRailEnabled}"
-                          win:IsHorizontalScrollChainingEnabled="{TemplateBinding ScrollViewer.IsHorizontalScrollChainingEnabled}"
-                          win:IsVerticalRailEnabled="{TemplateBinding ScrollViewer.IsVerticalRailEnabled}"
-                          win:IsVerticalScrollChainingEnabled="{TemplateBinding ScrollViewer.IsVerticalScrollChainingEnabled}"
+                          AutomationProperties.AccessibilityView="Raw"
                           BringIntoViewOnFocusChange="{TemplateBinding ScrollViewer.BringIntoViewOnFocusChange}"
                           HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"
                           HorizontalScrollMode="{TemplateBinding ScrollViewer.HorizontalScrollMode}"
+                          IsHorizontalRailEnabled="{TemplateBinding ScrollViewer.IsHorizontalRailEnabled}"
+                          IsHorizontalScrollChainingEnabled="{TemplateBinding ScrollViewer.IsHorizontalScrollChainingEnabled}"
+                          IsVerticalRailEnabled="{TemplateBinding ScrollViewer.IsVerticalRailEnabled}"
+                          IsVerticalScrollChainingEnabled="{TemplateBinding ScrollViewer.IsVerticalScrollChainingEnabled}"
                           TabNavigation="{TemplateBinding TabNavigation}"
                           VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}"
                           VerticalScrollMode="{TemplateBinding ScrollViewer.VerticalScrollMode}"
