@@ -85,8 +85,8 @@
                 <controls:SettingsExpander Description="© 2023. All rights reserved."
                                            Header="Community Toolkit Gallery"
                                            HeaderIcon="{ui:BitmapIcon Source=ms-appx:///Assets/AppTitleBar.scale-200.png}">
-                    <TextBlock win:IsTextSelectionEnabled="True"
-                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                               IsTextSelectionEnabled="True"
                                Text="Version 8.0.0" />
                     <controls:SettingsExpander.Items>
                         <controls:SettingsCard HorizontalContentAlignment="Left"
