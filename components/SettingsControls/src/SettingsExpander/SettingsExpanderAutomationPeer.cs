@@ -79,8 +79,6 @@ public partial class SettingsExpanderAutomationPeer : FrameworkElementAutomation
           ExpandCollapseState.Collapsed :
           ExpandCollapseState.Expanded;
 
-        #if !HAS_UNO
         RaisePropertyChangedEvent(ExpandCollapsePatternIdentifiers.ExpandCollapseStateProperty, oldState, newState);
-        #endif
     }
 }
