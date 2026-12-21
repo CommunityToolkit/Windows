@@ -203,14 +203,10 @@ public sealed partial class MetadataControl : Control
 
     private void NotifyLiveRegionChanged()
     {
-#if !HAS_UNO
-{
         if (AutomationPeer.ListenerExists(AutomationEvents.LiveRegionChanged))
         {
             var peer = FrameworkElementAutomationPeer.FromElement(this);
             peer?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
         }
-    }
-#endif
     }
 }
