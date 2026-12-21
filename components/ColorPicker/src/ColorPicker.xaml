@@ -8,7 +8,6 @@
                     xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
                     xmlns:primitives="using:CommunityToolkit.WinUI.Controls.Primitives"
                     xmlns:ui="using:CommunityToolkit.WinUI"
-                    xmlns:win="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:winuiprimitives="using:Microsoft.UI.Xaml.Controls.Primitives">
 
     <SolidColorBrush x:Key="CheckerboardColor0"
@@ -262,7 +261,7 @@
                                                                            Grid.Column="1"
                                                                            MinWidth="256"
                                                                            MinHeight="256"
-                                                                           win:AutomationProperties.Name="Third Dimension"
+                                                                           AutomationProperties.Name="Third Dimension"
                                                                            Components="{TemplateBinding ColorSpectrumComponents}"
                                                                            CornerRadius="{StaticResource ControlCornerRadius}"
                                                                            MaxHue="{TemplateBinding MaxHue}"
@@ -280,7 +279,7 @@
                                                                       Margin="12,0,0,0"
                                                                       HorizontalAlignment="Center"
                                                                       VerticalAlignment="Stretch"
-                                                                      win:AutomationProperties.Name="Alpha Channel"
+                                                                      AutomationProperties.Name="Alpha Channel"
                                                                       Orientation="Vertical" />
                                     </Grid>
                                 </controls:Case>
@@ -313,7 +312,7 @@
                                                 <DataTemplate>
                                                     <Grid HorizontalAlignment="Stretch"
                                                           VerticalAlignment="Stretch"
-                                                          win:AutomationProperties.Name="{Binding Converter={StaticResource ColorToDisplayNameConverter}}"
+                                                          AutomationProperties.Name="{Binding Converter={StaticResource ColorToDisplayNameConverter}}"
                                                           ToolTipService.ToolTip="{Binding Converter={StaticResource ColorToDisplayNameConverter}}">
                                                         <Grid.Background>
                                                             <SolidColorBrush Color="{Binding}" />
@@ -358,7 +357,7 @@
                                                  Grid.Column="1"
                                                  Height="32"
                                                  HorizontalAlignment="Stretch"
-                                                 win:AutomationProperties.Name="Hexadecimal Color Input"
+                                                 AutomationProperties.Name="Hexadecimal Color Input"
                                                  CharacterCasing="Upper"
                                                  PlaceholderText="#"
                                                  Style="{StaticResource ColorInputTextBoxStyle}" />
@@ -370,7 +369,7 @@
                                         <muxc:NumberBox x:Name="Channel1NumberBox"
                                                         Grid.Row="1"
                                                         VerticalAlignment="Center"
-                                                        win:AutomationProperties.Name="Red Channel"
+                                                        AutomationProperties.Name="Red Channel"
                                                         PlaceholderText="R"
                                                         Style="{StaticResource ColorInputNumberBoxStyle}" />
                                         <primitives:ColorPickerSlider x:Name="Channel1Slider"
@@ -378,14 +377,14 @@
                                                                       Grid.Column="1"
                                                                       HorizontalAlignment="Stretch"
                                                                       VerticalAlignment="Center"
-                                                                      win:AutomationProperties.Name="Red Channel" />
+                                                                      AutomationProperties.Name="Red Channel" />
 
                                         <!--  Channel 2 RGB:Green HSV:Saturation  -->
 
                                         <muxc:NumberBox x:Name="Channel2NumberBox"
                                                         Grid.Row="2"
                                                         VerticalAlignment="Center"
-                                                        win:AutomationProperties.Name="Green Channel"
+                                                        AutomationProperties.Name="Green Channel"
                                                         PlaceholderText="G"
                                                         Style="{StaticResource ColorInputNumberBoxStyle}" />
 
@@ -394,14 +393,14 @@
                                                                       Grid.Column="1"
                                                                       HorizontalAlignment="Stretch"
                                                                       VerticalAlignment="Center"
-                                                                      win:AutomationProperties.Name="Green Channel" />
+                                                                      AutomationProperties.Name="Green Channel" />
 
 
                                         <!--  Channel 3 RGB:Blue HSV:Value  -->
                                         <muxc:NumberBox x:Name="Channel3NumberBox"
                                                         Grid.Row="3"
                                                         VerticalAlignment="Center"
-                                                        win:AutomationProperties.Name="Blue Channel"
+                                                        AutomationProperties.Name="Blue Channel"
                                                         PlaceholderText="B"
                                                         Style="{StaticResource ColorInputNumberBoxStyle}" />
 
@@ -410,7 +409,7 @@
                                                                       Grid.Column="1"
                                                                       HorizontalAlignment="Stretch"
                                                                       VerticalAlignment="Center"
-                                                                      win:AutomationProperties.Name="Blue Channel" />
+                                                                      AutomationProperties.Name="Blue Channel" />
 
 
                                         <!--  Alpha channel  -->
@@ -418,7 +417,7 @@
                                         <muxc:NumberBox x:Name="AlphaChannelNumberBox"
                                                         Grid.Row="4"
                                                         VerticalAlignment="Center"
-                                                        win:AutomationProperties.Name="Alpha Channel"
+                                                        AutomationProperties.Name="Alpha Channel"
                                                         PlaceholderText="A"
                                                         Style="{StaticResource ColorInputNumberBoxStyle}" />
 
@@ -427,7 +426,7 @@
                                                                       Grid.Column="1"
                                                                       HorizontalAlignment="Stretch"
                                                                       VerticalAlignment="Center"
-                                                                      win:AutomationProperties.Name="Alpha Channel" />
+                                                                      AutomationProperties.Name="Alpha Channel" />
 
                                     </Grid>
                                 </controls:Case>
