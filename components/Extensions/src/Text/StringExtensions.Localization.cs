@@ -142,11 +142,7 @@ public static partial class StringExtensions
 
         if (string.IsNullOrEmpty(result))
         {
-#if HAS_UNO
-            result = new ResourceLoader(resourcePath).GetString(resourceKey);
-#else
             result = ResourceLoader.GetForViewIndependentUse(resourcePath).GetString(resourceKey);
-#endif
         }
 #endif
 
