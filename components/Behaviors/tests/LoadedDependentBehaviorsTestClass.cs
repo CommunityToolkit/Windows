@@ -17,6 +17,10 @@ public partial class LoadedDependentBehaviorsTestClass : VisualUITestBase
     {
         var textBox = new TextBox { Text = "Test Text" };
 
+        // Keep a Loaded handler on the element: on WinUI, subscribing to Loaded on a loaded element after all of its
+        // Loaded handlers were removed (as LoadTestContentAsync does) resets IsLoaded and the event isn't raised again
+        textBox.Loaded += static (_, _) => { };
+
         await LoadTestContentAsync(textBox);
 
         Assert.IsTrue(textBox.IsLoaded, "TextBox didn't load.");
