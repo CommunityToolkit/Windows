@@ -17,9 +17,9 @@ public partial class StackedNotificationsBehaviorTestClass : VisualUITestBase
     public async Task NotificationBehaviorSingleTest(StackedNotificationsBehaviorsTestPage page)
     {
         var infobar = page.FindDescendant<MUXC.InfoBar>();
-        var queue = Interaction.GetBehaviors(infobar)[0] as StackedNotificationsBehavior;
-
         Assert.IsNotNull(infobar, "Could not find infobar control.");
+
+        var queue = Interaction.GetBehaviors(infobar)[0] as StackedNotificationsBehavior;
         Assert.IsNotNull(queue, "Could not find notification behavior.");
 
         Notification notification = new()
@@ -44,9 +44,9 @@ public partial class StackedNotificationsBehaviorTestClass : VisualUITestBase
     public async Task NotificationBehaviorOverrideTest(StackedNotificationsBehaviorsTestPage page)
     {
         var infobar = page.FindDescendant<MUXC.InfoBar>();
-        var queue = Interaction.GetBehaviors(infobar)[0] as StackedNotificationsBehavior;
-
         Assert.IsNotNull(infobar, "Could not find infobar control.");
+
+        var queue = Interaction.GetBehaviors(infobar)[0] as StackedNotificationsBehavior;
         Assert.IsNotNull(queue, "Could not find notification behavior.");
 
         infobar.Title = "Prior Title";
@@ -82,9 +82,9 @@ public partial class StackedNotificationsBehaviorTestClass : VisualUITestBase
     public async Task NotificationBehaviorDurationTest(StackedNotificationsBehaviorsTestPage page)
     {
         var infobar = page.FindDescendant<MUXC.InfoBar>();
-        var queue = Interaction.GetBehaviors(infobar)[0] as StackedNotificationsBehavior;
-
         Assert.IsNotNull(infobar, "Could not find infobar control.");
+
+        var queue = Interaction.GetBehaviors(infobar)[0] as StackedNotificationsBehavior;
         Assert.IsNotNull(queue, "Could not find notification behavior.");
 
         Notification notification = new()
@@ -113,9 +113,9 @@ public partial class StackedNotificationsBehaviorTestClass : VisualUITestBase
     public async Task NotificationBehaviorQueueBehindTest(StackedNotificationsBehaviorsTestPage page)
     {
         var infobar = page.FindDescendant<MUXC.InfoBar>();
-        var queue = Interaction.GetBehaviors(infobar)[0] as StackedNotificationsBehavior;
-
         Assert.IsNotNull(infobar, "Could not find infobar control.");
+
+        var queue = Interaction.GetBehaviors(infobar)[0] as StackedNotificationsBehavior;
         Assert.IsNotNull(queue, "Could not find notification behavior.");
 
         Notification notification1 = new()
@@ -155,9 +155,9 @@ public partial class StackedNotificationsBehaviorTestClass : VisualUITestBase
     public async Task NotificationBehaviorCancelCloseTest(StackedNotificationsBehaviorsTestPage page)
     {
         var infobar = page.FindDescendant<MUXC.InfoBar>();
-        var queue = Interaction.GetBehaviors(infobar)[0] as StackedNotificationsBehavior;
-
         Assert.IsNotNull(infobar, "Could not find infobar control.");
+
+        var queue = Interaction.GetBehaviors(infobar)[0] as StackedNotificationsBehavior;
         Assert.IsNotNull(queue, "Could not find notification behavior.");
 
         bool attemptedClose = false;
@@ -185,5 +185,72 @@ public partial class StackedNotificationsBehaviorTestClass : VisualUITestBase
 
         Assert.IsTrue(attemptedClose, "InfoBar never attempted to close.");
         Assert.IsTrue(infobar.IsOpen, "InfoBar didn't remain open.");
+    }
+
+    [UIThreadTestMethod]
+    public async Task NotificationBehaviorShowWhileDetachedTest(StackedNotificationsBehaviorsTestPage page)
+    {
+        var infobar = page.FindDescendant<MUXC.InfoBar>();
+        Assert.IsNotNull(infobar, "Could not find infobar control.");
+
+        var behaviors = Interaction.GetBehaviors(infobar);
+        var queue = behaviors[0] as StackedNotificationsBehavior;
+        Assert.IsNotNull(queue, "Could not find notification behavior.");
+
+        behaviors.Remove(queue);
+        Assert.IsNull(queue.AssociatedObject, "Behavior didn't detach.");
+
+        Notification notification = new()
+        {
+            Message = "Test Message",
+        };
+
+        // This only queues the notification while the behavior is detached
+        queue.Show(notification);
+
+        // Wait for UI update;
+        await EnqueueAsync(() => { });
+
+        Assert.IsFalse(infobar.IsOpen, "InfoBar opened while the behavior was detached.");
+
+        behaviors.Add(queue);
+
+        // Wait for UI update;
+        await EnqueueAsync(() => { });
+
+        Assert.IsTrue(infobar.IsOpen, "InfoBar didn't open after the behavior was attached again.");
+        Assert.AreEqual("Test Message", infobar.Message, "Message not equal to expected value");
+    }
+
+    [UIThreadTestMethod]
+    public async Task NotificationBehaviorDurationAfterReattachTest(StackedNotificationsBehaviorsTestPage page)
+    {
+        var infobar = page.FindDescendant<MUXC.InfoBar>();
+        Assert.IsNotNull(infobar, "Could not find infobar control.");
+
+        var behaviors = Interaction.GetBehaviors(infobar);
+        var queue = behaviors[0] as StackedNotificationsBehavior;
+        Assert.IsNotNull(queue, "Could not find notification behavior.");
+
+        Notification notification = new()
+        {
+            Message = "Test Message",
+            Duration = TimeSpan.FromMilliseconds(500),
+        };
+
+        queue.Show(notification);
+
+        // Wait for UI update;
+        await EnqueueAsync(() => { });
+
+        Assert.IsTrue(infobar.IsOpen, "InfoBar didn't open.");
+
+        // Detaching stops the dismiss timer, attaching again must start it for the notification still displayed
+        behaviors.Remove(queue);
+        behaviors.Add(queue);
+
+        await Task.Delay(600);
+
+        Assert.IsFalse(infobar.IsOpen, "InfoBar didn't close after the behavior was attached again.");
     }
 }

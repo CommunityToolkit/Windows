@@ -13,6 +13,7 @@
       <DependentUpon>StackedNotificationsBehaviorsTestPage.xaml</DependentUpon>
     </Compile>
     <Compile Include="$(MSBuildThisFileDirectory)StackedNotificationsBehaviorTestClass.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)LoadedDependentBehaviorsTestClass.cs" />
   </ItemGroup>
   <ItemGroup>
     <Page Include="$(MSBuildThisFileDirectory)StackedNotificationsBehaviorsTestPage.xaml">

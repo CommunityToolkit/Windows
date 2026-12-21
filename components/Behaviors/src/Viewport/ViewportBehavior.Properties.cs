@@ -70,9 +70,9 @@ public partial class ViewportBehavior
         {
             obj.EnteredViewport?.Invoke(obj.AssociatedObject, EventArgs.Empty);
 
-            if (!obj.IsAlwaysOn)
+            if (!obj.IsAlwaysOn && obj.AssociatedObject is { } element)
             {
-                Interaction.GetBehaviors(obj.AssociatedObject).Remove(obj);
+                Interaction.GetBehaviors(element).Remove(obj);
             }
         }
         else

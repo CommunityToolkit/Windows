@@ -30,7 +30,7 @@ public sealed partial class NavigateToUriAction : DependencyObject, IAction
         new PropertyMetadata(null));
 
     /// <inheritdoc/>
-    public object Execute(object sender, object parameter)
+    public object? Execute(object? sender, object? parameter)
     {
         if (NavigateUri != null)
         {

@@ -17,7 +17,6 @@ namespace CommunityToolkit.WinUI.Behaviors;
 /// <see cref="FrameworkElement"/> and executes its actions when the specified key and
 /// optional modifier keys are pressed. Supports capturing handled events.
 /// </summary>
-[TypeConstraint(typeof(FrameworkElement))]
 public class KeyDownTriggerBehavior : Trigger<FrameworkElement>
 {
     private KeyEventHandler? _handler;
@@ -113,6 +112,8 @@ public class KeyDownTriggerBehavior : Trigger<FrameworkElement>
     /// <inheritdoc/>
     protected override void OnAttached()
     {
+        base.OnAttached();
+
         _handler = OnPreviewKeyDown;
 
         AssociatedObject.AddHandler(
@@ -126,12 +127,14 @@ public class KeyDownTriggerBehavior : Trigger<FrameworkElement>
     {
         if (_handler is not null)
         {
-            AssociatedObject.RemoveHandler(
+            AssociatedObject?.RemoveHandler(
                 UIElement.PreviewKeyDownEvent,
                 _handler);
 
             _handler = null;
         }
+
+        base.OnDetaching();
     }
 
     /// <summary>

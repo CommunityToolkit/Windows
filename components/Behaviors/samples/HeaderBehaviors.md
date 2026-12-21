@@ -25,6 +25,11 @@ To use the behavior, place it on the _element in the header to be manipulated_.
 > This is different in 8.x than it was in 7.x where the behavior was placed on the parent containing element (e.g. `ListView`).
 > This change was made to enable more scenarios for these components.
 
+The animation is set up when the element is loaded, and again whenever its size changes, so an element that starts collapsed starts animating once it's shown. It's removed when the element is unloaded, so the element can be moved to a different `ScrollViewer`.
+
+> [!NOTE]
+> These behaviors derive from `LoadedDependentBehavior<FrameworkElement>` from the `Microsoft.Xaml.Behaviors.*` packages. Custom header behaviors deriving from `HeaderBehaviorBase` should override `AssignAnimation`, `StopAnimation` and `RemoveAnimation` (the `Initialize` and `Uninitialize` overrides were removed).
+
 ## FadeHeaderBehavior
 
 The FadeHeaderBehavior causes the element in the scrolling collection to fade in and out as the user scrolls at the top of the collection.
