@@ -2,6 +2,7 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using Microsoft.Xaml.Interactivity;
 using WinRT;
 
 namespace CommunityToolkit.WinUI.Behaviors;
@@ -9,7 +10,7 @@ namespace CommunityToolkit.WinUI.Behaviors;
 /// <summary>
 /// A class for listening to an element enter or exit the ScrollViewer viewport
 /// </summary>
-public partial class ViewportBehavior : BehaviorBase<FrameworkElement>
+public partial class ViewportBehavior : LoadedDependentBehavior<FrameworkElement>
 {
     /// <summary>
     /// The ScrollViewer hosting this element.
@@ -36,36 +37,21 @@ public partial class ViewportBehavior : BehaviorBase<FrameworkElement>
     /// </summary>
     public event EventHandler? ExitingViewport;
 
-    /// <summary>
-    /// Called after the behavior is attached to the <see cref="P:Microsoft.Xaml.Interactivity.Behavior.AssociatedObject" />.
-    /// </summary>
-    /// <remarks>
-    /// Override this to hook up functionality to the <see cref="P:Microsoft.Xaml.Interactivity.Behavior.AssociatedObject" />
-    /// </remarks>
-    protected override void OnAttached()
+    /// <inheritdoc/>
+    protected override void OnAssociatedObjectLoaded()
     {
-        base.OnAttached();
-
-        var parent = VisualTreeHelper.GetParent(AssociatedObject);
-        if (parent == null)
+        _hostScrollViewer = AssociatedObject!.FindAscendant<ScrollViewer>();
+        if (_hostScrollViewer == null)
         {
-            AssociatedObject.Loaded += AssociatedObject_Loaded;
-            return;
+            throw new InvalidOperationException("This behavior can only be attached to an element which has a ScrollViewer as a parent.");
         }
 
-        Init();
+        _hostScrollViewer.ViewChanged += ParentScrollViewer_ViewChanged;
     }
 
-    /// <summary>
-    /// Called when the behavior is being detached from its <see cref="P:Microsoft.Xaml.Interactivity.Behavior.AssociatedObject" />.
-    /// </summary>
-    /// <remarks>
-    /// Override this to unhook functionality from the <see cref="P:Microsoft.Xaml.Interactivity.Behavior.AssociatedObject" />
-    /// </remarks>
-    protected override void OnDetaching()
+    /// <inheritdoc/>
+    protected override void OnAssociatedObjectUnloaded()
     {
-        base.OnDetaching();
-
         if (_hostScrollViewer is not null)
         {
             _hostScrollViewer.ViewChanged -= ParentScrollViewer_ViewChanged;
@@ -78,9 +64,14 @@ public partial class ViewportBehavior : BehaviorBase<FrameworkElement>
     {
         var hostScrollViewer = (ScrollViewer)sender!;
 
-        var associatedElementRect = AssociatedObject
-            .TransformToVisual(_hostScrollViewer)
-            .TransformBounds(new Rect(0, 0, AssociatedObject.ActualWidth, AssociatedObject.ActualHeight));
+        if (AssociatedObject is not { } element)
+        {
+            return;
+        }
+
+        var associatedElementRect = element
+            .TransformToVisual(hostScrollViewer)
+            .TransformBounds(new Rect(0, 0, element.ActualWidth, element.ActualHeight));
 
         var hostScrollViewerRect = new Rect(0, 0, hostScrollViewer.ActualWidth, hostScrollViewer.ActualHeight);
 
@@ -107,22 +98,5 @@ public partial class ViewportBehavior : BehaviorBase<FrameworkElement>
         {
             IsInViewport = false;
         }
-    }
-
-    private void Init()
-    {
-        _hostScrollViewer = AssociatedObject.FindAscendant<ScrollViewer>();
-        if (_hostScrollViewer == null)
-        {
-            throw new InvalidOperationException("This behavior can only be attached to an element which has a ScrollViewer as a parent.");
-        }
-
-        _hostScrollViewer.ViewChanged += ParentScrollViewer_ViewChanged;
-    }
-
-    private void AssociatedObject_Loaded(object sender, RoutedEventArgs e)
-    {
-        AssociatedObject.Loaded -= AssociatedObject_Loaded;
-        Init();
     }
 }

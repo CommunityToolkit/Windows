@@ -38,6 +38,8 @@ or modified properties set on the parent `InfoBar` itself. They will be restored
 When a `Duration` is provided, if the user has their pointer over the message, it will not be dismissed. It will instead reset the time before
 being dismissed once the pointer has left the active notification.
 
+The behavior is detached while its `InfoBar` is unloaded. Notifications shown in the meantime are queued, and they are displayed once the `InfoBar` is loaded again.
+
 ## Migrating from InAppNotification
 
 If you previously used the `InAppNotification` component from the Windows Community Toolkit, like so:

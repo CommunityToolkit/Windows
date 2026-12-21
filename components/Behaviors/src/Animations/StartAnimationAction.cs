@@ -52,7 +52,7 @@ public sealed partial class StartAnimationAction : DependencyObject, IAction
 
     /// <inheritdoc/>
     [DynamicWindowsRuntimeCast(typeof(UIElement))]
-    public object Execute(object sender, object parameter)
+    public object? Execute(object? sender, object? parameter)
     {
         if (Animation is null)
         {
@@ -75,7 +75,7 @@ public sealed partial class StartAnimationAction : DependencyObject, IAction
                 Animation.Start(sender as UIElement);
             }
         }
-        return null!;
+        return null;
 
         static void ThrowArgumentNullException() => throw new ArgumentNullException(nameof(Animation));
     }

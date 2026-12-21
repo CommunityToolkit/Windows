@@ -9,17 +9,23 @@ using DQ = Windows.System.DispatcherQueue;
 using Microsoft.UI.Dispatching;
 using DQ = Microsoft.UI.Dispatching.DispatcherQueue;
 #endif
+using Microsoft.Xaml.Interactivity;
 
 namespace CommunityToolkit.WinUI.Behaviors;
 
 /// <summary>
 /// A behavior to add the stacked notification support to <see cref="MUXC.InfoBar"/>.
 /// </summary>
-public class StackedNotificationsBehavior : BehaviorBase<MUXC.InfoBar>
+/// <remarks>
+/// While the behavior is detached (for instance, while its <see cref="MUXC.InfoBar"/> is unloaded), notifications are only queued,
+/// and they are displayed once the behavior is attached again.
+/// </remarks>
+public class StackedNotificationsBehavior : Behavior<MUXC.InfoBar>
 {
     private readonly LinkedList<Notification> _stackedNotifications;
     private readonly DispatcherQueueTimer _dismissTimer;
     private Notification? _currentNotification;
+    private bool _isClosePending;
     private string? _initialTitle;
     private MUXC.InfoBarSeverity? _initialSeverity;
     private bool _initialIconVisible;
@@ -119,7 +125,7 @@ public class StackedNotificationsBehavior : BehaviorBase<MUXC.InfoBar>
         {
             // We close the notification. This will trigger the display of the next one.
             // See OnInfoBarClosed.
-            AssociatedObject.IsOpen = false;
+            Close();
             return;
         }
 
@@ -133,27 +139,51 @@ public class StackedNotificationsBehavior : BehaviorBase<MUXC.InfoBar>
     {
         _stackedNotifications.Clear();
 
-        AssociatedObject.IsOpen = false;
+        Close();
     }
 
     /// <inheritdoc/>
-    protected override bool Initialize()
+    protected override void OnAttached()
     {
+        base.OnAttached();
+
         AssociatedObject.Closed += OnInfoBarClosed;
         AssociatedObject.PointerEntered += OnPointerEntered;
         AssociatedObject.PointerExited += OnPointedExited;
-        return true;
+
+        if (_isClosePending)
+        {
+            // The current notification was removed while the behavior was detached. If the InfoBar is open, this
+            // raises Closed, which displays the next notification (the call to ShowNext below then does nothing).
+            _isClosePending = false;
+            AssociatedObject.IsOpen = false;
+        }
+
+        if (_currentNotification is not null && AssociatedObject.IsOpen)
+        {
+            // The timer was stopped when the behavior was detached, so it is started again for the notification still being displayed
+            StartTimer(_currentNotification.Duration);
+        }
+        else
+        {
+            // Display the notifications that were queued while the behavior was detached
+            ShowNext();
+        }
     }
 
     /// <inheritdoc/>
-    protected override bool Uninitialize()
+    protected override void OnDetaching()
     {
         StopTimer();
 
-        AssociatedObject.Closed -= OnInfoBarClosed;
-        AssociatedObject.PointerEntered -= OnPointerEntered;
-        AssociatedObject.PointerExited -= OnPointedExited;
-        return true;
+        if (AssociatedObject is { } infoBar)
+        {
+            infoBar.Closed -= OnInfoBarClosed;
+            infoBar.PointerEntered -= OnPointerEntered;
+            infoBar.PointerExited -= OnPointedExited;
+        }
+
+        base.OnDetaching();
     }
 
     private void OnInfoBarClosed(MUXC.InfoBar sender, MUXC.InfoBarClosedEventArgs args)
@@ -162,17 +192,36 @@ public class StackedNotificationsBehavior : BehaviorBase<MUXC.InfoBar>
         ShowNext();
     }
 
+    private void Close()
+    {
+        if (AssociatedObject is { } infoBar)
+        {
+            infoBar.IsOpen = false;
+        }
+        else
+        {
+            // The InfoBar is closed when the behavior is attached again
+            _isClosePending = true;
+        }
+    }
+
     private void ShowNext()
     {
-        if (AssociatedObject.IsOpen)
+        if (AssociatedObject is not { } infoBar)
+        {
+            // The behavior is detached: the queued notifications are displayed when it is attached again
+            return;
+        }
+
+        if (infoBar.IsOpen)
         {
             // One notification is already displayed. We wait for it to close
             return;
         }
 
         StopTimer();
-        AssociatedObject.IsOpen = false;
-        RestoreOverridenProperties();
+        infoBar.IsOpen = false;
+        RestoreOverridenProperties(infoBar);
 
         if (_stackedNotifications.Count == 0)
         {
@@ -184,60 +233,60 @@ public class StackedNotificationsBehavior : BehaviorBase<MUXC.InfoBar>
         _stackedNotifications.RemoveFirst();
 
         _currentNotification = notificationToDisplay;
-        SetNotification(notificationToDisplay);
-        AssociatedObject.IsOpen = true;
+        SetNotification(infoBar, notificationToDisplay);
+        infoBar.IsOpen = true;
 
         StartTimer(notificationToDisplay.Duration);
     }
 
-    private void SetNotification(Notification notification)
+    private void SetNotification(MUXC.InfoBar infoBar, Notification notification)
     {
         if (notification.Title != null)
         {
-            _initialTitle = AssociatedObject.Title;
-            AssociatedObject.Title = notification.Title;
+            _initialTitle = infoBar.Title;
+            infoBar.Title = notification.Title;
         }
         
-        AssociatedObject.Message = notification.Message ?? string.Empty;
+        infoBar.Message = notification.Message ?? string.Empty;
 
         if (notification.Overrides.HasFlag(NotificationOverrides.Severity))
         {
-            _initialSeverity = AssociatedObject.Severity;
-            AssociatedObject.Severity = notification.Severity!.Value;
+            _initialSeverity = infoBar.Severity;
+            infoBar.Severity = notification.Severity!.Value;
         }
 
         if (notification.Overrides.HasFlag(NotificationOverrides.IconVisible))
         {
-            _initialIconVisible = AssociatedObject.IsIconVisible;
-            AssociatedObject.IsIconVisible = notification.IsIconVisible;
+            _initialIconVisible = infoBar.IsIconVisible;
+            infoBar.IsIconVisible = notification.IsIconVisible;
         }
 
         if (notification.Overrides.HasFlag(NotificationOverrides.IconSource))
         {
-            _initialIconSource = AssociatedObject.IconSource;
-            AssociatedObject.IconSource = notification.IconSource!;
+            _initialIconSource = infoBar.IconSource;
+            infoBar.IconSource = notification.IconSource!;
         }
 
         if (notification.Overrides.HasFlag(NotificationOverrides.Content))
         {
-            _initialContent = AssociatedObject.Content;
-            AssociatedObject.Content = notification.Content!;
+            _initialContent = infoBar.Content;
+            infoBar.Content = notification.Content!;
         }
 
         if (notification.Overrides.HasFlag(NotificationOverrides.ContentTemplate))
         {
-            _initialContentTemplate = AssociatedObject.ContentTemplate;
-            AssociatedObject.ContentTemplate = notification.ContentTemplate!;
+            _initialContentTemplate = infoBar.ContentTemplate;
+            infoBar.ContentTemplate = notification.ContentTemplate!;
         }
 
         if (notification.Overrides.HasFlag(NotificationOverrides.ActionButton))
         {
-            _initialActionButton = AssociatedObject.ActionButton;
-            AssociatedObject.ActionButton = notification.ActionButton!;
+            _initialActionButton = infoBar.ActionButton;
+            infoBar.ActionButton = notification.ActionButton!;
         }
     }
 
-    private void RestoreOverridenProperties()
+    private void RestoreOverridenProperties(MUXC.InfoBar infoBar)
     {
         if (_currentNotification is null)
         {
@@ -246,37 +295,37 @@ public class StackedNotificationsBehavior : BehaviorBase<MUXC.InfoBar>
 
         if (_currentNotification.Title != null)
         {
-            AssociatedObject.Title = _initialTitle ?? string.Empty;
+            infoBar.Title = _initialTitle ?? string.Empty;
         }
 
         if (_currentNotification.Overrides.HasFlag(NotificationOverrides.Severity))
         {
-            AssociatedObject.Severity = _initialSeverity!.Value;
+            infoBar.Severity = _initialSeverity!.Value;
         }
 
         if (_currentNotification.Overrides.HasFlag(NotificationOverrides.IconVisible))
         {
-            AssociatedObject.IsIconVisible = _initialIconVisible;
+            infoBar.IsIconVisible = _initialIconVisible;
         }
 
         if (_currentNotification.Overrides.HasFlag(NotificationOverrides.IconSource))
         {
-            AssociatedObject.IconSource = _initialIconSource!;
+            infoBar.IconSource = _initialIconSource!;
         }
 
         if (_currentNotification.Overrides.HasFlag(NotificationOverrides.Content))
         {
-            AssociatedObject.Content = _initialContent!;
+            infoBar.Content = _initialContent!;
         }
 
         if (_currentNotification.Overrides.HasFlag(NotificationOverrides.ContentTemplate))
         {
-            AssociatedObject.ContentTemplate = _initialContentTemplate!;
+            infoBar.ContentTemplate = _initialContentTemplate!;
         }
 
         if (_currentNotification.Overrides.HasFlag(NotificationOverrides.ActionButton))
         {
-            AssociatedObject.ActionButton = _initialActionButton!;
+            infoBar.ActionButton = _initialActionButton!;
         }
     }
 
@@ -293,7 +342,7 @@ public class StackedNotificationsBehavior : BehaviorBase<MUXC.InfoBar>
 
     private void StopTimer() => _dismissTimer.Stop();
 
-    private void OnTimerTick(DispatcherQueueTimer sender, object args) => AssociatedObject.IsOpen = false;
+    private void OnTimerTick(DispatcherQueueTimer sender, object args) => Close();
 
     private void OnPointedExited(object sender, PointerRoutedEventArgs e) => StartTimer(_currentNotification?.Duration);
 

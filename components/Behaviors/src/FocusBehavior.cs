@@ -7,6 +7,7 @@ using Windows.System;
 #elif WINAPPSDK
 using Microsoft.UI.Dispatching;
 #endif
+using Microsoft.Xaml.Interactivity;
 using WinRT;
 
 namespace CommunityToolkit.WinUI.Behaviors;
@@ -20,7 +21,7 @@ namespace CommunityToolkit.WinUI.Behaviors;
 /// The focus can be set to another control if some controls will be loaded/unloaded later.
 /// </summary>
 [ContentProperty(Name = nameof(Targets))]
-public sealed class FocusBehavior : BehaviorBase<UIElement>
+public sealed class FocusBehavior : LoadedDependentBehavior<FrameworkElement>
 {
     /// <summary>
     /// The DP to store the <see cref="Targets"/> property value.
@@ -41,6 +42,7 @@ public sealed class FocusBehavior : BehaviorBase<UIElement>
         new PropertyMetadata(TimeSpan.FromMilliseconds(100)));
 
     private DispatcherQueueTimer _timer;
+    private bool _isLoaded;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="FocusBehavior"/> class.
@@ -75,6 +77,8 @@ public sealed class FocusBehavior : BehaviorBase<UIElement>
     /// <inheritdoc/>
     protected override void OnAssociatedObjectLoaded()
     {
+        _isLoaded = true;
+
         foreach (var target in Targets)
         {
             target.ControlChanged += OnTargetControlChanged;
@@ -84,24 +88,44 @@ public sealed class FocusBehavior : BehaviorBase<UIElement>
     }
 
     /// <inheritdoc/>
-    protected override bool Uninitialize()
+    protected override void OnAssociatedObjectUnloaded()
     {
+        _isLoaded = false;
+
         foreach (var target in Targets)
         {
             target.ControlChanged -= OnTargetControlChanged;
         }
 
         Stop();
-        return true;
     }
 
     private static void OnTargetsPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         var behavior = (FocusBehavior)d;
 
+        // Nothing is subscribed while the associated object isn't loaded, and the new targets are used once it is
+        if (!behavior._isLoaded)
+        {
+            return;
+        }
+
         if (e.OldValue is FocusTargetList oldTargets)
         {
+            foreach (var target in oldTargets)
+            {
+                target.ControlChanged -= behavior.OnTargetControlChanged;
+            }
+
             behavior.Stop(oldTargets);
+        }
+
+        if (e.NewValue is FocusTargetList newTargets)
+        {
+            foreach (var target in newTargets)
+            {
+                target.ControlChanged += behavior.OnTargetControlChanged;
+            }
         }
 
         behavior.ApplyFocus();

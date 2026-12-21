@@ -83,14 +83,16 @@ public class QuickReturnHeaderBehavior : HeaderBehaviorBase
             _scrollViewer.ViewChanged -= ScrollViewer_ViewChanged;
         }
 
+        _headerPosition = 0;
+
         base.RemoveAnimation();
     }
 
     private void ScrollViewer_ViewChanged(object? sender, ScrollViewerViewChangedEventArgs e)
     {
-        if (_animationProperties != null && _scrollViewer != null)
+        if (_animationProperties != null && _scrollViewer != null && AssociatedObject is { } header)
         {
-            var headerHeight = AssociatedObject.ActualHeight;
+            var headerHeight = header.ActualHeight;
             if (_headerPosition + headerHeight < _scrollViewer.VerticalOffset)
             {
                 // scrolling down: move header down, so it is just above screen
