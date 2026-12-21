@@ -167,9 +167,9 @@
                           ColumnSpacing="8"
                           Control.IsTemplateFocusTarget="True"
                           CornerRadius="{TemplateBinding CornerRadius}">
-                        <win:Grid.BackgroundTransition>
-                            <win:BrushTransition Duration="0:0:0.083" />
-                        </win:Grid.BackgroundTransition>
+                        <Grid.BackgroundTransition>
+                            <BrushTransition Duration="0:0:0.083" />
+                        </Grid.BackgroundTransition>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="Auto" />
@@ -288,7 +288,7 @@
                                       HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
                                       VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
                                       muxc:AnimatedIcon.State="Normal"
-                                      win:AutomationProperties.AccessibilityView="Raw"
+                                      AutomationProperties.AccessibilityView="Raw"
                                       Background="{TemplateBinding Background}"
                                       BackgroundSizing="{TemplateBinding BackgroundSizing}"
                                       BorderBrush="{TemplateBinding BorderBrush}"
@@ -297,9 +297,9 @@
                                       ContentTemplate="{TemplateBinding ContentTemplate}"
                                       ContentTransitions="{TemplateBinding ContentTransitions}"
                                       CornerRadius="{TemplateBinding CornerRadius}">
-                        <win:ContentPresenter.BackgroundTransition>
-                            <win:BrushTransition Duration="0:0:0.083" />
-                        </win:ContentPresenter.BackgroundTransition>
+                        <ContentPresenter.BackgroundTransition>
+                            <BrushTransition Duration="0:0:0.083" />
+                        </ContentPresenter.BackgroundTransition>
 
                         <VisualStateManager.VisualStateGroups>
                             <VisualStateGroup x:Name="CommonStates">
@@ -389,7 +389,7 @@
                                       HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
                                       VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
                                       muxc:AnimatedIcon.State="Normal"
-                                      win:AutomationProperties.AccessibilityView="Raw"
+                                      AutomationProperties.AccessibilityView="Raw"
                                       Background="{TemplateBinding Background}"
                                       BackgroundSizing="{TemplateBinding BackgroundSizing}"
                                       BorderBrush="{TemplateBinding BorderBrush}"
@@ -398,9 +398,9 @@
                                       ContentTemplate="{TemplateBinding ContentTemplate}"
                                       ContentTransitions="{TemplateBinding ContentTransitions}"
                                       CornerRadius="{TemplateBinding CornerRadius}">
-                        <win:ContentPresenter.BackgroundTransition>
-                            <win:BrushTransition Duration="0:0:0.083" />
-                        </win:ContentPresenter.BackgroundTransition>
+                        <ContentPresenter.BackgroundTransition>
+                            <BrushTransition Duration="0:0:0.083" />
+                        </ContentPresenter.BackgroundTransition>
 
                         <VisualStateManager.VisualStateGroups>
                             <VisualStateGroup x:Name="CommonStates">
