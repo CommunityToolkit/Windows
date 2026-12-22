@@ -9,8 +9,7 @@
         <TextBox PlaceholderText="Set the focus to this TextBox and press enter">
             <interactivity:Interaction.Behaviors>
                 <behaviors:KeyDownTriggerBehavior Key="Enter">
-                    <interactivity:CallMethodAction MethodName="IncrementCount"
-                                                    TargetObject="{x:Bind}" />
+                    <interactivity:InvokeCommandAction Command="{x:Bind IncrementCountCommand}" />
                 </behaviors:KeyDownTriggerBehavior>
             </interactivity:Interaction.Behaviors>
         </TextBox>

@@ -34,6 +34,9 @@ public sealed partial class SettingsExpanderDragHandleSample : Page
         },
     };
 
+    // For 'ChangeDependencyPropertyAction'. No 'x:Bind' syntax for 'Border' itself compiles on all of UWP, WinUI and Uno.
+    public static DependencyProperty DragHandleBackgroundProperty => Border.BackgroundProperty;
+
     public SettingsExpanderDragHandleSample()
     {
         this.InitializeComponent();

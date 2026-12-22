@@ -39,20 +39,20 @@
                                    Text="&#x283F;" />
                         <!--  Use Behaviors to hover on pointer  -->
                         <Interactivity:Interaction.Behaviors>
-                            <Interactivity:EventTriggerBehavior EventName="PointerEntered">
-                                <Interactivity:ChangePropertyAction PropertyName="Background">
-                                    <Interactivity:ChangePropertyAction.Value>
+                            <Interactivity:PointerEnteredTriggerBehavior>
+                                <Interactivity:ChangeDependencyPropertyAction DependencyProperty="{x:Bind local:SettingsExpanderDragHandleSample.DragHandleBackgroundProperty}">
+                                    <Interactivity:ChangeDependencyPropertyAction.Value>
                                         <SolidColorBrush Color="{ThemeResource ControlFillColorDefault}" />
-                                    </Interactivity:ChangePropertyAction.Value>
-                                </Interactivity:ChangePropertyAction>
-                            </Interactivity:EventTriggerBehavior>
-                            <Interactivity:EventTriggerBehavior EventName="PointerExited">
-                                <Interactivity:ChangePropertyAction PropertyName="Background">
-                                    <Interactivity:ChangePropertyAction.Value>
+                                    </Interactivity:ChangeDependencyPropertyAction.Value>
+                                </Interactivity:ChangeDependencyPropertyAction>
+                            </Interactivity:PointerEnteredTriggerBehavior>
+                            <Interactivity:PointerExitedTriggerBehavior>
+                                <Interactivity:ChangeDependencyPropertyAction DependencyProperty="{x:Bind local:SettingsExpanderDragHandleSample.DragHandleBackgroundProperty}">
+                                    <Interactivity:ChangeDependencyPropertyAction.Value>
                                         <SolidColorBrush Color="Transparent" />
-                                    </Interactivity:ChangePropertyAction.Value>
-                                </Interactivity:ChangePropertyAction>
-                            </Interactivity:EventTriggerBehavior>
+                                    </Interactivity:ChangeDependencyPropertyAction.Value>
+                                </Interactivity:ChangeDependencyPropertyAction>
+                            </Interactivity:PointerExitedTriggerBehavior>
                         </Interactivity:Interaction.Behaviors>
                     </Border>
                     <!--  Standard Settings Expander (could also just be a Card)  -->

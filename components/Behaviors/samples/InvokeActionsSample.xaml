@@ -19,9 +19,12 @@
                               IsSequential="True">
                 <ani:StartAnimationActivity Animation="{x:Bind FadeOutAnimation}" />
                 <ani:InvokeActionsActivity>
-                    <interactivity:ChangePropertyAction PropertyName="Foreground"
-                                                        TargetObject="{Binding ElementName=MyText}"
-                                                        Value="Purple" />
+                    <interactivity:ChangeDependencyPropertyAction DependencyProperty="{x:Bind local:InvokeActionsActivitySample.TextForegroundProperty}"
+                                                                  TargetObject="{x:Bind MyText}">
+                        <interactivity:ChangeDependencyPropertyAction.Value>
+                            <SolidColorBrush Color="Purple" />
+                        </interactivity:ChangeDependencyPropertyAction.Value>
+                    </interactivity:ChangeDependencyPropertyAction>
                     <!--<mediaactions:PlaySoundAction Source="Assets/Llama.mp3"/>-->
                 </ani:InvokeActionsActivity>
                 <ani:StartAnimationActivity Animation="{x:Bind FadeInAnimation}"
@@ -52,12 +55,15 @@
         </TextBlock>
 
         <interactivity:Interaction.Behaviors>
-            <interactivity:EventTriggerBehavior EventName="Click">
-                <interactivity:ChangePropertyAction PropertyName="Foreground"
-                                                    TargetObject="{Binding ElementName=MyText}"
-                                                    Value="White" />
-                <behaviors:StartAnimationAction Animation="{Binding ElementName=MoveAnimation}" />
-            </interactivity:EventTriggerBehavior>
+            <interactivity:ClickTriggerBehavior>
+                <interactivity:ChangeDependencyPropertyAction DependencyProperty="{x:Bind local:InvokeActionsActivitySample.TextForegroundProperty}"
+                                                              TargetObject="{x:Bind MyText}">
+                    <interactivity:ChangeDependencyPropertyAction.Value>
+                        <SolidColorBrush Color="White" />
+                    </interactivity:ChangeDependencyPropertyAction.Value>
+                </interactivity:ChangeDependencyPropertyAction>
+                <behaviors:StartAnimationAction Animation="{x:Bind MoveAnimation}" />
+            </interactivity:ClickTriggerBehavior>
         </interactivity:Interaction.Behaviors>
     </Button>
 </Page>

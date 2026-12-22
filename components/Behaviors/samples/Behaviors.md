@@ -16,6 +16,17 @@ The `Microsoft.Xaml.Behaviors.*` packages contains several useful triggers and a
 
 See also [XamlBehaviors Wiki](https://github.com/Microsoft/XamlBehaviors/wiki)
 
+## Trimming and Native AOT
+
+`EventTriggerBehavior`, `DataTriggerBehavior`, `ChangePropertyAction` and `CallMethodAction` use reflection, so they aren't safe to use in apps that are trimmed or published with Native AOT. Use these types from the `Microsoft.Xaml.Behaviors.*` packages instead:
+
+- A typed trigger for the event, such as `ClickTriggerBehavior`, `LoadedTriggerBehavior` or `PointerEnteredTriggerBehavior`.
+- `ChangeDependencyPropertyAction` to set a property:
+  - Set `DependencyProperty` with `x:Bind` to a static property. There's no single `x:Bind` syntax for a XAML type such as `TextBlock` that compiles on UWP, WinUI and Uno, so multi-platform code can expose it from code-behind, as the samples do.
+  - `Value` isn't converted, so give it an object of the property type, such as `<SolidColorBrush Color="Purple" />` or `<Visibility>Collapsed</Visibility>`.
+  - The target must have the property, or the app fails. Set `TargetObject` when the element the action is attached to doesn't have it.
+- `InvokeCommandAction` to call into your code.
+
 ## Creating custom behaviors
 
 To create a behavior that can only do its work while its element is loaded (because it needs the element's ancestors, size or composition visual), derive from `LoadedDependentBehavior<T>` from the `Microsoft.Xaml.Behaviors.*` packages. Set things up in `OnAssociatedObjectLoaded` and release them in `OnAssociatedObjectUnloaded`. The two are always called in pairs, including when the element is already loaded when the behavior is attached, and when the behavior is detached while its element is loaded.

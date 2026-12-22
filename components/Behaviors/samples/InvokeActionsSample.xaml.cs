@@ -9,6 +9,9 @@ namespace BehaviorsExperiment.Samples;
 [ToolkitSample(id: nameof(InvokeActionsActivitySample), "InvokeActionsActivity", description: $"A sample for showing how to create and use a {nameof(StartAnimationActivity)} behavior.")]
 public sealed partial class InvokeActionsActivitySample : Page
 {
+    // For 'ChangeDependencyPropertyAction'. No 'x:Bind' syntax for 'TextBlock' itself compiles on all of UWP, WinUI and Uno.
+    public static DependencyProperty TextForegroundProperty => TextBlock.ForegroundProperty;
+
     public InvokeActionsActivitySample()
     {
         this.InitializeComponent();

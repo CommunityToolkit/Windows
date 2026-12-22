@@ -54,9 +54,9 @@
         </Image>
 
         <interactivity:Interaction.Behaviors>
-            <interactivity:EventTriggerBehavior EventName="Click">
-                <behaviors:StartAnimationAction Animation="{Binding ElementName=MoveAnimation}" />
-            </interactivity:EventTriggerBehavior>
+            <interactivity:ClickTriggerBehavior>
+                <behaviors:StartAnimationAction Animation="{x:Bind MoveAnimation}" />
+            </interactivity:ClickTriggerBehavior>
         </interactivity:Interaction.Behaviors>
     </Button>
 </Page>

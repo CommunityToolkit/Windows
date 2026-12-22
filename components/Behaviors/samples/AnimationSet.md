@@ -133,19 +133,19 @@ Here is an example that shows how these new APIs can be used together:
 <Button>
     <!--Use StartAnimationAction to trigger the animation on click-->
     <Interactivity:Interaction.Behaviors>
-        <Interactions:EventTriggerBehavior EventName="Click">
+        <Interactivity:ClickTriggerBehavior>
             <behaviors:StartAnimationAction Animation="{x:Bind ScaleAnimation}" />
-        </Interactions:EventTriggerBehavior>
+        </Interactivity:ClickTriggerBehavior>
     </Interactivity:Interaction.Behaviors>
     <animations:Explicit.Animations>
         <animations:AnimationSet x:Name="ScaleAnimation">
             <animations:ScaleAnimation From="1" To="1.2"/>
 
-            <!--Use AnimationEndBehavior to invoke a command when the animation ends-->
+            <!--Use AnimationCompletedTriggerBehavior to invoke a command when the animation ends-->
             <Interactivity:Interaction.Behaviors>
-                <behaviors:AnimationEndBehavior>
-                    <Interactions:InvokeCommandAction Command="{x:Bind ViewModel.MyCommand}"/>
-                </behaviors:AnimationEndBehavior>
+                <behaviors:AnimationCompletedTriggerBehavior>
+                    <Interactivity:InvokeCommandAction Command="{x:Bind ViewModel.MyCommand}"/>
+                </behaviors:AnimationCompletedTriggerBehavior>
             </Interactivity:Interaction.Behaviors>
         </animations:AnimationSet>
     </animations:Explicit.Animations>
@@ -168,9 +168,9 @@ Here is an example of how the new `PipelineVisualFactory` type can be combined w
 <Button>
     <!--Behavior to trigger the animation on click-->
     <Interactivity:Interaction.Behaviors>
-        <Interactions:EventTriggerBehavior EventName="Click">
+        <Interactivity:ClickTriggerBehavior>
             <behaviors:StartAnimationAction Animation="{x:Bind MyAnimationSet}" />
-        </Interactions:EventTriggerBehavior>
+        </Interactivity:ClickTriggerBehavior>
     </Interactivity:Interaction.Behaviors>
 
     <!--VisualFactory to create and attach a custom Win2D/Composition pipeline-->
