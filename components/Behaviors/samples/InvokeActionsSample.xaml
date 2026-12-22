@@ -1,4 +1,5 @@
 ﻿<!--  Licensed to the .NET Foundation under one or more agreements. The .NET Foundation licenses this file to you under the MIT license. See the LICENSE file in the project root for more information.  -->
+<!--  'win' and 'not_win' are Uno's conditional prefixes. 'win' maps to the actions' namespace here, so it can mark their attributes.  -->
 <Page x:Class="BehaviorsExperiment.Samples.InvokeActionsActivitySample"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -8,7 +9,11 @@
       xmlns:interactivity="using:Microsoft.Xaml.Interactivity"
       xmlns:local="using:BehaviorsExperiment.Samples"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-      mc:Ignorable="d">
+      xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+      xmlns:not_win="http://uno.ui/not_win"
+      xmlns:win="using:Microsoft.Xaml.Interactivity"
+      xmlns:xaml="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      mc:Ignorable="d not_win">
 
     <Button Width="140"
             Height="140"
@@ -19,7 +24,8 @@
                               IsSequential="True">
                 <ani:StartAnimationActivity Animation="{x:Bind FadeOutAnimation}" />
                 <ani:InvokeActionsActivity>
-                    <interactivity:ChangeDependencyPropertyAction DependencyProperty="{x:Bind local:InvokeActionsActivitySample.TextForegroundProperty}"
+                    <interactivity:ChangeDependencyPropertyAction not_win:DependencyProperty="{x:Bind muxc:TextBlock.ForegroundProperty}"
+                                                                  win:DependencyProperty="{x:Bind xaml:TextBlock.ForegroundProperty}"
                                                                   TargetObject="{x:Bind MyText}">
                         <interactivity:ChangeDependencyPropertyAction.Value>
                             <SolidColorBrush Color="Purple" />
@@ -56,7 +62,8 @@
 
         <interactivity:Interaction.Behaviors>
             <interactivity:ClickTriggerBehavior>
-                <interactivity:ChangeDependencyPropertyAction DependencyProperty="{x:Bind local:InvokeActionsActivitySample.TextForegroundProperty}"
+                <interactivity:ChangeDependencyPropertyAction not_win:DependencyProperty="{x:Bind muxc:TextBlock.ForegroundProperty}"
+                                                              win:DependencyProperty="{x:Bind xaml:TextBlock.ForegroundProperty}"
                                                               TargetObject="{x:Bind MyText}">
                     <interactivity:ChangeDependencyPropertyAction.Value>
                         <SolidColorBrush Color="White" />

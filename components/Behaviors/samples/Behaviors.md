@@ -22,7 +22,7 @@ See also [XamlBehaviors Wiki](https://github.com/Microsoft/XamlBehaviors/wiki)
 
 - A typed trigger for the event, such as `ClickTriggerBehavior`, `LoadedTriggerBehavior` or `PointerEnteredTriggerBehavior`.
 - `ChangeDependencyPropertyAction` to set a property:
-  - Set `DependencyProperty` with `x:Bind` to a static property. There's no single `x:Bind` syntax for a XAML type such as `TextBlock` that compiles on UWP, WinUI and Uno, so multi-platform code can expose it from code-behind, as the samples do.
+  - Set `DependencyProperty` with `x:Bind`, naming the type with a prefix, such as `{x:Bind muxc:TextBlock.ForegroundProperty}` where `muxc` is `using:Microsoft.UI.Xaml.Controls`. On UWP, use a prefix for the XAML presentation namespace instead, which Uno doesn't support, so XAML shared between UWP and Uno sets both with [conditional namespaces](https://platform.uno/docs/articles/platform-specific-xaml.html), as the samples do. There, `win` maps to the action's namespace (`using:Microsoft.Xaml.Interactivity`) rather than the presentation namespace.
   - `Value` isn't converted, so give it an object of the property type, such as `<SolidColorBrush Color="Purple" />` or `<Visibility>Collapsed</Visibility>`.
   - The target must have the property, or the app fails. Set `TargetObject` when the element the action is attached to doesn't have it.
 - `InvokeCommandAction` to run a command. To only call a method when a control raises an event, a plain event handler is simpler.
