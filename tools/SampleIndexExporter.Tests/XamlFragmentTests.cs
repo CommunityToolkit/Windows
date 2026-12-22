@@ -195,6 +195,87 @@ public class XamlFragmentTests
     }
 
     [TestMethod]
+    [DataRow("win:Tag=\"{x:Bind xaml:Border.BackgroundProperty}\"\n        not_win:Tag=\"{x:Bind muxc:Border.BackgroundProperty}\"", DisplayName = "Windows spelling first")]
+    [DataRow("not_win:Tag=\"{x:Bind muxc:Border.BackgroundProperty}\"\n        win:Tag=\"{x:Bind xaml:Border.BackgroundProperty}\"", DisplayName = "Uno spelling first")]
+    public void AConditionalXBindPairIsPublishedWithTheSpellingThatWorksOnWindowsAndUno(string pair)
+    {
+        // 'win' shares the control's namespace, which is how WinUI allows it on the control's attributes.
+        var result = XamlFragment.Extract(
+            $"""
+            <Page x:Class="Sample.MySample"
+                  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                  xmlns:controls="using:CommunityToolkit.WinUI.Controls"
+                  xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+                  xmlns:not_win="http://uno.ui/not_win"
+                  xmlns:win="using:CommunityToolkit.WinUI.Controls"
+                  xmlns:xaml="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+            <controls:SettingsCard {pair} />
+            </Page>
+            """,
+            []);
+
+        Assert.IsNull(result.Error);
+        Assert.AreEqual("<controls:SettingsCard Tag=\"{x:Bind muxc:Border.BackgroundProperty}\" />", result.Xaml);
+        CollectionAssert.AreEqual(
+            new[]
+            {
+                "xmlns:controls=\"using:CommunityToolkit.WinUI.Controls\"",
+                "xmlns:muxc=\"using:Microsoft.UI.Xaml.Controls\"",
+            },
+            result.XmlnsImports.ToArray());
+    }
+
+    [TestMethod]
+    public void SeveralConditionalPairsOnOneElementKeepItsLayout()
+    {
+        var result = XamlFragment.Extract(
+            """
+            <Page x:Class="Sample.MySample"
+                  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                  xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+                  xmlns:not_win="http://uno.ui/not_win"
+                  xmlns:win="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+                <Button not_win:CommandParameter="{x:Bind muxc:Border.BackgroundProperty}"
+                        not_win:Tag="{x:Bind muxc:Border.PaddingProperty, Mode=OneWay}"
+                        win:CommandParameter="{x:Bind win:Border.BackgroundProperty}"
+                        win:Tag="{x:Bind win:Border.PaddingProperty, Mode=OneWay}" />
+            </Page>
+            """,
+            []);
+
+        Assert.IsNull(result.Error);
+        Assert.AreEqual(
+            """
+            <Button CommandParameter="{x:Bind muxc:Border.BackgroundProperty}"
+                    Tag="{x:Bind muxc:Border.PaddingProperty, Mode=OneWay}" />
+            """.ReplaceLineEndings("\n"),
+            result.Xaml);
+    }
+
+    [TestMethod]
+    public void ConditionalBindingsToDifferentMembersAreBothKept()
+    {
+        var result = XamlFragment.Extract(
+            """
+            <Page x:Class="Sample.MySample"
+                  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                  xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+                  xmlns:not_win="http://uno.ui/not_win"
+                  xmlns:win="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+            <Button win:Tag="{x:Bind win:Border.PaddingProperty}" not_win:Tag="{x:Bind muxc:Border.BackgroundProperty}" />
+            </Page>
+            """,
+            []);
+
+        Assert.IsNull(result.Error);
+        StringAssert.Contains(result.Xaml, "Border.PaddingProperty");
+        StringAssert.Contains(result.Xaml, "muxc:Border.BackgroundProperty");
+    }
+
+    [TestMethod]
     public void PageResourcesMoveOntoTheElementThatSurvives()
     {
         // <Page.Resources> belongs to the page the fragment discards. Left as it is, the
