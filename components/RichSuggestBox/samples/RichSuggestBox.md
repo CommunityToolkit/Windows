@@ -78,10 +78,12 @@ private void OnSuggestionChosen(RichSuggestBox sender, SuggestionChosenEventArgs
 private void OnSuggestionRequested(RichSuggestBox sender, SuggestionRequestedEventArgs args)
 {
   sender.ItemsSource = args.Prefix == "#"
-    ? _hashtags.Where(x => x.Text.Contains(args.QueryText, StringComparison.OrdinalIgnoreCase))
-    : _emails.Where(x => x.DisplayName.Contains(args.QueryText, StringComparison.OrdinalIgnoreCase));
+    ? _hashtags.Where(x => x.Text.Contains(args.QueryText, StringComparison.OrdinalIgnoreCase)).ToList()
+    : _emails.Where(x => x.DisplayName.Contains(args.QueryText, StringComparison.OrdinalIgnoreCase)).ToList();
 }
 ```
+
+Materialize the filtered items (for example with `ToList()`) before assigning them to `ItemsSource`. Lazy LINQ iterators can't be marshalled to the control when the app is published with Native AOT.
 
 ### Plain text only
 

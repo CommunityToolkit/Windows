@@ -70,7 +70,7 @@ public sealed partial class RichSuggestBoxPlainTextSample : Page
 
     private void SuggestingBox_SuggestionRequested(RichSuggestBox sender, SuggestionRequestedEventArgs args)
     {
-            sender.ItemsSource = this._emailSamples.Where(x => x.DisplayName.Contains(args.QueryText!, StringComparison.OrdinalIgnoreCase));
+            sender.ItemsSource = this._emailSamples.Where(x => x.DisplayName.Contains(args.QueryText!, StringComparison.OrdinalIgnoreCase)).ToList();
     }
 
     [DynamicWindowsRuntimeCast(typeof(Flyout))]
