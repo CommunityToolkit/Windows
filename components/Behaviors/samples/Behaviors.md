@@ -25,7 +25,7 @@ See also [XamlBehaviors Wiki](https://github.com/Microsoft/XamlBehaviors/wiki)
   - Set `DependencyProperty` with `x:Bind` to a static property. There's no single `x:Bind` syntax for a XAML type such as `TextBlock` that compiles on UWP, WinUI and Uno, so multi-platform code can expose it from code-behind, as the samples do.
   - `Value` isn't converted, so give it an object of the property type, such as `<SolidColorBrush Color="Purple" />` or `<Visibility>Collapsed</Visibility>`.
   - The target must have the property, or the app fails. Set `TargetObject` when the element the action is attached to doesn't have it.
-- `InvokeCommandAction` to call into your code.
+- `InvokeCommandAction` to run a command. To only call a method when a control raises an event, a plain event handler is simpler.
 
 ## Creating custom behaviors
 

@@ -169,9 +169,6 @@
       "name": "Behaviors",
       "description": "A behavior is a class that attaches to a XAML control and invokes an Action when triggered.",
       "nugetPackage": "CommunityToolkit.WinUI.Behaviors",
-      "usings": [
-        "CommunityToolkit.Mvvm.Input"
-      ],
       "curatedKeywords": [
         "Behaviors"
       ],
@@ -196,10 +193,9 @@
         {
           "header": "KeyDownTriggerBehavior",
           "details": "A behavior that listens to a key press event on the associated UIElement and triggers the set of actions.",
-          "xaml": "\u003CStackPanel MaxWidth=\u0022480\u0022\n            Spacing=\u00228\u0022\u003E\n    \u003CTextBox PlaceholderText=\u0022Set the focus to this TextBox and press enter\u0022\u003E\n        \u003Cinteractivity:Interaction.Behaviors\u003E\n            \u003Cbehaviors:KeyDownTriggerBehavior Key=\u0022Enter\u0022\u003E\n                \u003Cinteractivity:InvokeCommandAction Command=\u0022{x:Bind IncrementCountCommand}\u0022 /\u003E\n            \u003C/behaviors:KeyDownTriggerBehavior\u003E\n        \u003C/interactivity:Interaction.Behaviors\u003E\n    \u003C/TextBox\u003E\n\n    \u003CTextBlock\u003E\n        \u003CRun Text=\u0022Enter pressed\u0022 /\u003E\n        \u003CRun FontWeight=\u0022SemiBold\u0022\n             Text=\u0022{x:Bind Count, Mode=OneWay}\u0022 /\u003E\n        \u003CRun Text=\u0022times.\u0022 /\u003E\n    \u003C/TextBlock\u003E\n\u003C/StackPanel\u003E",
-          "code": "public int Count { get; set; }\n\n[RelayCommand]\nprivate void IncrementCount()\n{\n    Count\u002B\u002B;\n    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Count)));\n}\n\npublic event PropertyChangedEventHandler? PropertyChanged;",
-          "language": "csharp",
+          "xaml": "\u003CTextBox MaxWidth=\u0022480\u0022\n         PlaceholderText=\u0022Set the focus to this TextBox and press enter to make it blink\u0022\u003E\n    \u003Cani:Explicit.Animations\u003E\n        \u003Cani:AnimationSet x:Name=\u0022BlinkAnimation\u0022\u003E\n            \u003Cani:OpacityAnimation From=\u00221\u0022\n                                  To=\u00221\u0022\n                                  Duration=\u00220:0:0.6\u0022\u003E\n                \u003Cani:ScalarKeyFrame Key=\u00220.5\u0022\n                                    Value=\u00220.2\u0022 /\u003E\n            \u003C/ani:OpacityAnimation\u003E\n        \u003C/ani:AnimationSet\u003E\n    \u003C/ani:Explicit.Animations\u003E\n\n    \u003Cinteractivity:Interaction.Behaviors\u003E\n        \u003Cbehaviors:KeyDownTriggerBehavior Key=\u0022Enter\u0022\u003E\n            \u003Cbehaviors:StartAnimationAction Animation=\u0022{x:Bind BlinkAnimation}\u0022 /\u003E\n        \u003C/behaviors:KeyDownTriggerBehavior\u003E\n    \u003C/interactivity:Interaction.Behaviors\u003E\n\u003C/TextBox\u003E",
           "xmlnsImports": [
+            "xmlns:ani=\u0022using:CommunityToolkit.WinUI.Animations\u0022",
             "xmlns:behaviors=\u0022using:CommunityToolkit.WinUI.Behaviors\u0022",
             "xmlns:interactivity=\u0022using:Microsoft.Xaml.Interactivity\u0022"
           ],
