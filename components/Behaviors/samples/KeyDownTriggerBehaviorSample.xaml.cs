@@ -7,20 +7,10 @@ using CommunityToolkit.WinUI.Behaviors;
 namespace BehaviorsExperiment.Samples;
 
 [ToolkitSample(id: nameof(KeyDownTriggerBehaviorSample), nameof(KeyDownTriggerBehavior), description: $"A sample for showing how to use the {nameof(KeyDownTriggerBehavior)}.")]
-public sealed partial class KeyDownTriggerBehaviorSample : Page, INotifyPropertyChanged
+public sealed partial class KeyDownTriggerBehaviorSample : Page
 {
     public KeyDownTriggerBehaviorSample()
     {
         this.InitializeComponent();
     }
-
-    public int Count { get; set; }
-
-    public void IncrementCount()
-    {
-        Count++;
-        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Count)));
-    }
-
-    public event PropertyChangedEventHandler? PropertyChanged;
 }

@@ -6,7 +6,11 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:local="using:SettingsControlsExperiment.Samples"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-      mc:Ignorable="d">
+      xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+      xmlns:not_win="http://uno.ui/not_win"
+      xmlns:win="using:Microsoft.Xaml.Interactivity"
+      xmlns:xaml="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      mc:Ignorable="d not_win">
 
     <!--
         Enabled the List view to drag its items and reorder them around,
@@ -39,20 +43,22 @@
                                    Text="&#x283F;" />
                         <!--  Use Behaviors to hover on pointer  -->
                         <Interactivity:Interaction.Behaviors>
-                            <Interactivity:EventTriggerBehavior EventName="PointerEntered">
-                                <Interactivity:ChangePropertyAction PropertyName="Background">
-                                    <Interactivity:ChangePropertyAction.Value>
+                            <Interactivity:PointerEnteredTriggerBehavior>
+                                <Interactivity:ChangeDependencyPropertyAction not_win:DependencyProperty="{x:Bind muxc:Border.BackgroundProperty}"
+                                                                              win:DependencyProperty="{x:Bind xaml:Border.BackgroundProperty}">
+                                    <Interactivity:ChangeDependencyPropertyAction.Value>
                                         <SolidColorBrush Color="{ThemeResource ControlFillColorDefault}" />
-                                    </Interactivity:ChangePropertyAction.Value>
-                                </Interactivity:ChangePropertyAction>
-                            </Interactivity:EventTriggerBehavior>
-                            <Interactivity:EventTriggerBehavior EventName="PointerExited">
-                                <Interactivity:ChangePropertyAction PropertyName="Background">
-                                    <Interactivity:ChangePropertyAction.Value>
+                                    </Interactivity:ChangeDependencyPropertyAction.Value>
+                                </Interactivity:ChangeDependencyPropertyAction>
+                            </Interactivity:PointerEnteredTriggerBehavior>
+                            <Interactivity:PointerExitedTriggerBehavior>
+                                <Interactivity:ChangeDependencyPropertyAction not_win:DependencyProperty="{x:Bind muxc:Border.BackgroundProperty}"
+                                                                              win:DependencyProperty="{x:Bind xaml:Border.BackgroundProperty}">
+                                    <Interactivity:ChangeDependencyPropertyAction.Value>
                                         <SolidColorBrush Color="Transparent" />
-                                    </Interactivity:ChangePropertyAction.Value>
-                                </Interactivity:ChangePropertyAction>
-                            </Interactivity:EventTriggerBehavior>
+                                    </Interactivity:ChangeDependencyPropertyAction.Value>
+                                </Interactivity:ChangeDependencyPropertyAction>
+                            </Interactivity:PointerExitedTriggerBehavior>
                         </Interactivity:Interaction.Behaviors>
                     </Border>
                     <!--  Standard Settings Expander (could also just be a Card)  -->

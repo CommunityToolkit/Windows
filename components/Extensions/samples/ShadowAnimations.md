@@ -27,7 +27,6 @@ The following example uses a combination of behaviors and animations apis to cre
     xmlns:ui="using:CommunityToolkit.WinUI"
     xmlns:media="using:CommunityToolkit.WinUI.Media"
     xmlns:interactivity="using:Microsoft.Xaml.Interactivity"
-    xmlns:interactions="using:Microsoft.Xaml.Interactions.Core"
     xmlns:ani="using:CommunityToolkit.WinUI.Animations"
     xmlns:behaviors="using:CommunityToolkit.WinUI.Behaviors"/>
 
@@ -46,12 +45,12 @@ The following example uses a combination of behaviors and animations apis to cre
             </ani:AnimationSet>
         </ani:Explicit.Animations>
         <interactivity:Interaction.Behaviors>
-            <interactions:EventTriggerBehavior EventName="PointerEntered">
+            <interactivity:PointerEnteredTriggerBehavior>
                 <behaviors:StartAnimationAction Animation="{x:Bind ShadowEnterAnimation}"/>
-            </interactions:EventTriggerBehavior>
-            <interactions:EventTriggerBehavior EventName="PointerExited">
+            </interactivity:PointerEnteredTriggerBehavior>
+            <interactivity:PointerExitedTriggerBehavior>
                 <behaviors:StartAnimationAction Animation="{x:Bind ShadowExitAnimation}"/>
-            </interactions:EventTriggerBehavior>
+            </interactivity:PointerExitedTriggerBehavior>
         </interactivity:Interaction.Behaviors>
     </Image>
 ```

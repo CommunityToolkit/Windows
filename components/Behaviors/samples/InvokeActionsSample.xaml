@@ -8,7 +8,11 @@
       xmlns:interactivity="using:Microsoft.Xaml.Interactivity"
       xmlns:local="using:BehaviorsExperiment.Samples"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-      mc:Ignorable="d">
+      xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+      xmlns:not_win="http://uno.ui/not_win"
+      xmlns:win="using:Microsoft.Xaml.Interactivity"
+      xmlns:xaml="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      mc:Ignorable="d not_win">
 
     <Button Width="140"
             Height="140"
@@ -19,9 +23,13 @@
                               IsSequential="True">
                 <ani:StartAnimationActivity Animation="{x:Bind FadeOutAnimation}" />
                 <ani:InvokeActionsActivity>
-                    <interactivity:ChangePropertyAction PropertyName="Foreground"
-                                                        TargetObject="{Binding ElementName=MyText}"
-                                                        Value="Purple" />
+                    <interactivity:ChangeDependencyPropertyAction not_win:DependencyProperty="{x:Bind muxc:TextBlock.ForegroundProperty}"
+                                                                  win:DependencyProperty="{x:Bind xaml:TextBlock.ForegroundProperty}"
+                                                                  TargetObject="{x:Bind MyText}">
+                        <interactivity:ChangeDependencyPropertyAction.Value>
+                            <SolidColorBrush Color="Purple" />
+                        </interactivity:ChangeDependencyPropertyAction.Value>
+                    </interactivity:ChangeDependencyPropertyAction>
                     <!--<mediaactions:PlaySoundAction Source="Assets/Llama.mp3"/>-->
                 </ani:InvokeActionsActivity>
                 <ani:StartAnimationActivity Animation="{x:Bind FadeInAnimation}"
@@ -52,12 +60,16 @@
         </TextBlock>
 
         <interactivity:Interaction.Behaviors>
-            <interactivity:EventTriggerBehavior EventName="Click">
-                <interactivity:ChangePropertyAction PropertyName="Foreground"
-                                                    TargetObject="{Binding ElementName=MyText}"
-                                                    Value="White" />
-                <behaviors:StartAnimationAction Animation="{Binding ElementName=MoveAnimation}" />
-            </interactivity:EventTriggerBehavior>
+            <interactivity:ClickTriggerBehavior>
+                <interactivity:ChangeDependencyPropertyAction not_win:DependencyProperty="{x:Bind muxc:TextBlock.ForegroundProperty}"
+                                                              win:DependencyProperty="{x:Bind xaml:TextBlock.ForegroundProperty}"
+                                                              TargetObject="{x:Bind MyText}">
+                    <interactivity:ChangeDependencyPropertyAction.Value>
+                        <SolidColorBrush Color="White" />
+                    </interactivity:ChangeDependencyPropertyAction.Value>
+                </interactivity:ChangeDependencyPropertyAction>
+                <behaviors:StartAnimationAction Animation="{x:Bind MoveAnimation}" />
+            </interactivity:ClickTriggerBehavior>
         </interactivity:Interaction.Behaviors>
     </Button>
 </Page>

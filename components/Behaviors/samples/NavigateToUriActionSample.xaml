@@ -6,9 +6,9 @@
 
     <Button Content="Click to navigate">
         <interactivity:Interaction.Behaviors>
-            <interactivity:EventTriggerBehavior EventName="Click">
+            <interactivity:ClickTriggerBehavior>
                 <behaviors:NavigateToUriAction NavigateUri="https://aka.ms/toolkit/windows" />
-            </interactivity:EventTriggerBehavior>
+            </interactivity:ClickTriggerBehavior>
         </interactivity:Interaction.Behaviors>
     </Button>
 </Page>

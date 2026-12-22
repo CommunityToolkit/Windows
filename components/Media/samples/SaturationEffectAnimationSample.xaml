@@ -37,9 +37,9 @@
         </ani:Explicit.Animations>
 
         <interactivity:Interaction.Behaviors>
-            <interactivity:EventTriggerBehavior EventName="Loaded">
+            <interactivity:LoadedTriggerBehavior>
                 <behaviors:StartAnimationAction Animation="{x:Bind SaturationAnimation}" />
-            </interactivity:EventTriggerBehavior>
+            </interactivity:LoadedTriggerBehavior>
         </interactivity:Interaction.Behaviors>
     </Border>
 </Page>
