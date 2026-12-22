@@ -105,11 +105,11 @@ public sealed partial class RichSuggestBoxMultiplePrefixesSample : Page
     {
         if (args.Prefix == "#")
         {
-            sender.ItemsSource = this._samples.Where(x => x.Text.Contains(args.QueryText!, StringComparison.OrdinalIgnoreCase));
+            sender.ItemsSource = this._samples.Where(x => x.Text.Contains(args.QueryText!, StringComparison.OrdinalIgnoreCase)).ToList();
         }
         else
         {
-            sender.ItemsSource = this._emailSamples.Where(x => x.DisplayName.Contains(args.QueryText!, StringComparison.OrdinalIgnoreCase));
+            sender.ItemsSource = this._emailSamples.Where(x => x.DisplayName.Contains(args.QueryText!, StringComparison.OrdinalIgnoreCase)).ToList();
         }
     }
 }
