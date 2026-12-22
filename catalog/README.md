@@ -45,7 +45,7 @@ Each `xaml` value is the sample's markup with the sample app removed from it:
 - The `<Page>` wrapper and its `x:Class` are gone, along with design-time namespaces.
 - Options that the sample app renders as sliders and toggles are replaced by the value the app starts with, so the snippet shows the sample in the state the gallery opens it in. An option whose value cannot be written as a literal has its attribute removed instead of guessed at, which leaves the control at its own default.
 - `<Page.Resources>` moves onto the element that survives, so referenced keys stay in scope.
-- Conditional `win:` prefixes are dropped, since on Windows they name the same elements as no prefix at all.
+- Conditional `win:` prefixes are dropped, since on Windows they name the same elements as no prefix at all. Where an attribute is written twice only because `x:Bind` needs a different type prefix on Uno (`win:…="{x:Bind xaml:…}"` next to `not_win:…="{x:Bind muxc:…}"`), the `not_win:` spelling is published, unprefixed.
 - `xmlnsImports` lists only the namespace declarations the snippet actually uses.
 
 What changes is the environment, never what the sample demonstrates. A sample whose markup cannot be made pasteable is left out and reported rather than published broken.

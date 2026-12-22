@@ -50,9 +50,16 @@ internal static partial class XamlFragment
         "http://schemas.openxmlformats.org/markup-compatibility/2006",
     ];
 
-    /// <summary>A markup extension's prefix, e.g. the <c>ui</c> of <c>{ui:FontIcon ...}</c>.</summary>
-    [GeneratedRegex(@"\{\s*(?<prefix>[A-Za-z_][\w.-]*):")]
-    private static partial Regex MarkupExtensionPrefixRegex();
+    /// <summary>
+    /// A prefix on an element or attribute name, on a markup extension such as <c>{ui:FontIcon}</c>,
+    /// or on a type in a binding path such as <c>{x:Bind muxc:Border.BackgroundProperty}</c>.
+    /// </summary>
+    [GeneratedRegex(@"(?:</?|[\s{(,=])(?<prefix>[A-Za-z_][\w.-]*):(?=[A-Za-z_])")]
+    private static partial Regex UsedPrefixRegex();
+
+    /// <summary>An attribute only Windows reads, by Uno's conditional XAML, e.g. <c>win:Text="Hi"</c>.</summary>
+    [GeneratedRegex(@"(?<=\s)win:(?<name>[\w.]+)=""(?<value>[^""]*)""")]
+    private static partial Regex WindowsAttributeRegex();
 
     /// <summary>Two or more consecutive blank lines, left behind when an attribute is removed.</summary>
     [GeneratedRegex(@"\n[ \t]*\n[ \t]*\n")]
@@ -117,17 +124,16 @@ internal static partial class XamlFragment
         var declarations = NamespaceDeclarations(root);
         fragment = StripAliasPrefixes(fragment, declarations, out declarations);
 
-        XElement wrapper;
         try
         {
-            wrapper = ParseFragment(fragment, declarations);
+            ParseFragment(fragment, declarations);
         }
         catch (XmlException ex)
         {
             return Withheld($"the extracted fragment is not well-formed XML: {ex.Message}");
         }
 
-        var imports = UsedImports(wrapper, fragment, declarations);
+        var imports = UsedImports(fragment, declarations);
 
         return new XamlExtraction(fragment, imports, resolvedNames, droppedAttributes, Error: null);
     }
@@ -864,6 +870,8 @@ internal static partial class XamlFragment
     /// <c>&lt;TextBox&gt;</c> are the same element. Publishing the prefix would hand the reader
     /// a multi-platform concept they did not ask about, together with an xmlns they have to
     /// carry to make it parse. Dropping it leaves markup that is identical where it will run.
+    /// An <c>x:Bind</c> to a type is first settled by <see cref="CollapseConditionalBindings"/>,
+    /// as the type can't be resolved once the prefix is gone.
     /// </remarks>
     private static string StripAliasPrefixes(
         string fragment,
@@ -920,7 +928,8 @@ internal static partial class XamlFragment
             }
 
             var tag = fragment[open..(close + 1)];
-            var stripped = Regex.Replace(tag, $@"(?<=^</?){pattern}:", string.Empty);
+            var stripped = CollapseConditionalBindings(tag, aliases);
+            stripped = Regex.Replace(stripped, $@"(?<=^</?){pattern}:", string.Empty);
             stripped = Regex.Replace(stripped, $@"(?<=\s){pattern}:(?=[A-Za-z_])", string.Empty);
 
             builder.Append(fragment, index, open - index);
@@ -929,6 +938,51 @@ internal static partial class XamlFragment
         }
 
         return builder.ToString();
+    }
+
+    /// <summary>
+    /// Publish one spelling of a binding that conditional XAML writes twice.
+    /// </summary>
+    /// <remarks>
+    /// <c>x:Bind</c> can't name a XAML type the same way everywhere: WinUI and UWP need a prefix
+    /// for the presentation namespace, which Uno can't resolve. So samples write the attribute
+    /// twice, such as <c>win:DependencyProperty="{x:Bind xaml:Border.BackgroundProperty}"</c> and
+    /// <c>not_win:DependencyProperty="{x:Bind muxc:Border.BackgroundProperty}"</c>. The second
+    /// spelling compiles on both Windows App SDK and Uno, so it is the only one published,
+    /// unprefixed. Pairs that differ in more than the type's prefix are left alone.
+    /// </remarks>
+    private static string CollapseConditionalBindings(string tag, HashSet<string> aliases)
+    {
+        var aliasPrefix = $@"(?<![\w.-])(?:{string.Join('|', aliases.Select(Regex.Escape))}):";
+
+        foreach (Match windows in WindowsAttributeRegex().Matches(tag))
+        {
+            var parts = Regex.Split(windows.Groups["value"].Value, aliasPrefix);
+            if (parts.Length == 1)
+            {
+                continue;
+            }
+
+            // The same attribute for the other platforms, naming the type through another prefix
+            var value = string.Join(@"[\w.-]+:", parts.Select(Regex.Escape));
+            var portable = Regex.Match(
+                tag,
+                $@"(?<=\s)not_win:(?<attribute>{Regex.Escape(windows.Groups["name"].Value)}=""{value}"")");
+            if (!portable.Success)
+            {
+                continue;
+            }
+
+            // Publish it where the first of the pair was, so either order leaves the same layout
+            var current = Regex.Match(tag, $@"(?<=\s){Regex.Escape(windows.Value)}");
+            var (first, second) = current.Index < portable.Index ? (current, portable) : (portable, current);
+            tag = tag[..first.Index]
+                + portable.Groups["attribute"].Value
+                + tag[(first.Index + first.Length)..second.Index].TrimEnd()
+                + tag[(second.Index + second.Length)..];
+        }
+
+        return tag;
     }
 
     /// <summary>Width of the whitespace run that begins the line containing <paramref name="position"/>.</summary>
@@ -1091,7 +1145,7 @@ internal static partial class XamlFragment
     /// Parse the fragment on its own, under the declarations its file provided, so that a
     /// fragment referencing an undeclared prefix is caught here rather than by the reader.
     /// </summary>
-    private static XElement ParseFragment(string fragment, List<(string Prefix, string Uri)> declarations)
+    private static void ParseFragment(string fragment, List<(string Prefix, string Uri)> declarations)
     {
         var builder = new StringBuilder("<SampleIndexFragment");
 
@@ -1103,7 +1157,7 @@ internal static partial class XamlFragment
 
         builder.Append('>').Append(fragment).Append("</SampleIndexFragment>");
 
-        return XElement.Parse(builder.ToString(), LoadOptions.PreserveWhitespace);
+        XElement.Parse(builder.ToString(), LoadOptions.PreserveWhitespace);
     }
 
     /// <summary>
@@ -1115,35 +1169,16 @@ internal static partial class XamlFragment
     /// namespace are left out because every XAML file the reader could paste into already
     /// declares both, and the design-time namespaces are left out because they mean nothing
     /// outside a designer.
+    ///
+    /// <para>Use is read from the prefixes in the text, as two prefixes can name one namespace and
+    /// the parsed names can't tell which of them the reader needs. Commented-out markup is excluded:
+    /// a prefix used only there is not one they have to declare.</para>
     /// </remarks>
-    private static List<string> UsedImports(
-        XElement fragment,
-        string fragmentText,
-        List<(string Prefix, string Uri)> declarations)
+    private static List<string> UsedImports(string fragment, List<(string Prefix, string Uri)> declarations)
     {
-        var usedUris = new HashSet<string>(StringComparer.Ordinal);
-
-        foreach (var element in fragment.DescendantsAndSelf())
-        {
-            usedUris.Add(element.Name.NamespaceName);
-
-            foreach (var attribute in element.Attributes())
-            {
-                if (!attribute.IsNamespaceDeclaration)
-                {
-                    usedUris.Add(attribute.Name.NamespaceName);
-                }
-            }
-        }
-
-        // Markup extensions live inside attribute values, where the XML parser sees only text,
-        // so their prefixes have to be read from the text. Commented-out markup is excluded:
-        // a prefix used only there is not one the reader has to declare.
-        var usedPrefixes = new HashSet<string>(StringComparer.Ordinal);
-        foreach (Match match in MarkupExtensionPrefixRegex().Matches(WithoutComments(fragmentText)))
-        {
-            usedPrefixes.Add(match.Groups["prefix"].Value);
-        }
+        var usedPrefixes = UsedPrefixRegex().Matches(WithoutComments(fragment))
+            .Select(match => match.Groups["prefix"].Value)
+            .ToHashSet(StringComparer.Ordinal);
 
         var imports = new List<string>();
 
@@ -1154,7 +1189,7 @@ internal static partial class XamlFragment
                 continue;
             }
 
-            if (usedUris.Contains(uri) || usedPrefixes.Contains(prefix))
+            if (usedPrefixes.Contains(prefix))
             {
                 imports.Add($"xmlns:{prefix}=\"{uri}\"");
             }
