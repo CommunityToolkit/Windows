@@ -1,5 +1,4 @@
-﻿<!--  'win' and 'not_win' are Uno's conditional prefixes. 'win' maps to the actions' namespace here, so it can mark their attributes.  -->
-<Page x:Class="SettingsControlsExperiment.Samples.SettingsExpanderDragHandleSample"
+﻿<Page x:Class="SettingsControlsExperiment.Samples.SettingsExpanderDragHandleSample"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:Interactivity="using:Microsoft.Xaml.Interactivity"
