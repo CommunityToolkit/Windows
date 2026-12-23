@@ -28,7 +28,7 @@ To use the behavior, place it on the _element in the header to be manipulated_.
 The animation is set up when the element is loaded, and again whenever its size changes, so an element that starts collapsed starts animating once it's shown. It's removed when the element is unloaded, so the element can be moved to a different `ScrollViewer`.
 
 > [!NOTE]
-> These behaviors derive from `LoadedDependentBehavior<FrameworkElement>` from the `Microsoft.Xaml.Behaviors.*` packages. Custom header behaviors deriving from `HeaderBehaviorBase` should override `AssignAnimation`, `StopAnimation` and `RemoveAnimation` (the `Initialize` and `Uninitialize` overrides were removed).
+> These behaviors derive from `LoadedDependentBehavior<FrameworkElement>` from the `Microsoft.Xaml.Behaviors.*` packages. Custom header behaviors deriving from `HeaderBehaviorBase` should override `AssignAnimation`, `StopAnimation` and `RemoveAnimation` (the `Initialize` and `Uninitialize` overrides were removed). Overrides of `OnAssociatedObjectLoaded` and `OnAssociatedObjectUnloaded` now take the element as a parameter.
 
 ## FadeHeaderBehavior
 

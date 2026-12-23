@@ -42,7 +42,6 @@ public sealed class FocusBehavior : LoadedDependentBehavior<FrameworkElement>
         new PropertyMetadata(TimeSpan.FromMilliseconds(100)));
 
     private DispatcherQueueTimer _timer;
-    private bool _isLoaded;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="FocusBehavior"/> class.
@@ -75,10 +74,8 @@ public sealed class FocusBehavior : LoadedDependentBehavior<FrameworkElement>
     }
 
     /// <inheritdoc/>
-    protected override void OnAssociatedObjectLoaded()
+    protected override void OnAssociatedObjectLoaded(FrameworkElement associatedObject)
     {
-        _isLoaded = true;
-
         foreach (var target in Targets)
         {
             target.ControlChanged += OnTargetControlChanged;
@@ -88,10 +85,8 @@ public sealed class FocusBehavior : LoadedDependentBehavior<FrameworkElement>
     }
 
     /// <inheritdoc/>
-    protected override void OnAssociatedObjectUnloaded()
+    protected override void OnAssociatedObjectUnloaded(FrameworkElement associatedObject)
     {
-        _isLoaded = false;
-
         foreach (var target in Targets)
         {
             target.ControlChanged -= OnTargetControlChanged;
@@ -105,7 +100,7 @@ public sealed class FocusBehavior : LoadedDependentBehavior<FrameworkElement>
         var behavior = (FocusBehavior)d;
 
         // Nothing is subscribed while the associated object isn't loaded, and the new targets are used once it is
-        if (!behavior._isLoaded)
+        if (!behavior.IsAssociatedObjectLoaded)
         {
             return;
         }

@@ -38,9 +38,9 @@ public partial class ViewportBehavior : LoadedDependentBehavior<FrameworkElement
     public event EventHandler? ExitingViewport;
 
     /// <inheritdoc/>
-    protected override void OnAssociatedObjectLoaded()
+    protected override void OnAssociatedObjectLoaded(FrameworkElement associatedObject)
     {
-        _hostScrollViewer = AssociatedObject!.FindAscendant<ScrollViewer>();
+        _hostScrollViewer = associatedObject.FindAscendant<ScrollViewer>();
         if (_hostScrollViewer == null)
         {
             throw new InvalidOperationException("This behavior can only be attached to an element which has a ScrollViewer as a parent.");
@@ -50,7 +50,7 @@ public partial class ViewportBehavior : LoadedDependentBehavior<FrameworkElement
     }
 
     /// <inheritdoc/>
-    protected override void OnAssociatedObjectUnloaded()
+    protected override void OnAssociatedObjectUnloaded(FrameworkElement associatedObject)
     {
         if (_hostScrollViewer is not null)
         {
