@@ -71,6 +71,8 @@ public partial class SettingsCard : Button
 
         // This is perhaps indicative of an issue with the action icon requiring a concrete FontElement instead of a template
         ActionIcon = new FontIcon { Glyph = "\ue974", MirroredWhenRightToLeft = true };
+
+        Loaded += OnLoaded;
     }
 
     /// <inheritdoc />
@@ -279,6 +281,13 @@ public partial class SettingsCard : Button
         {
             DisableButtonInteraction();
         }
+    }
+
+    private void OnLoaded(object sender, RoutedEventArgs e)
+    {
+        // IsEnabledChanged is not raised while the card is out of the visual tree. Button restores CommonStates when loaded,
+        // but the custom BitmapHeaderIconStates group may be outdated.
+        CheckHeaderIconState();
     }
 
     private void OnIsEnabledChanged(object sender, DependencyPropertyChangedEventArgs e)
