@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
-    <MajorVersion>8</MajorVersion>
-    <MinorVersion>3</MinorVersion>
+    <MajorVersion>9</MajorVersion>
+    <MinorVersion>0</MinorVersion>
 
     <PackageIdPrefix>CommunityToolkit</PackageIdPrefix>
     <RepositoryDirectory>$([MSBuild]::EnsureTrailingSlash('$(MSBuildThisFileDirectory)'))</RepositoryDirectory>
