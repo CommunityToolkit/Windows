@@ -12,7 +12,10 @@ namespace CommunityToolkit.WinUI.Behaviors;
 public sealed class AutoSelectBehavior : LoadedDependentBehavior<TextBox>
 {
     /// <inheritdoc/>
-    protected override void OnAssociatedObjectLoaded(TextBox associatedObject) => associatedObject.SelectAll();
+    protected override void OnAssociatedObjectLoaded(TextBox associatedObject)
+    {
+        associatedObject.SelectAll();
+    }
 
     /// <inheritdoc/>
     protected override void OnAssociatedObjectUnloaded(TextBox associatedObject)
