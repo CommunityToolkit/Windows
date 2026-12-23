@@ -16,7 +16,9 @@ The Windows Community Toolkit is a collection of controls, helpers, and extensio
 
 We provide separate NuGet packages for the supported targets of each component: WinUI for UWP (WinUI 2), WinUI (Windows App SDK / WinUI 3), and Uno Platform.
 
-The [component list](./docs/component-list.md) shows which package variants are currently published.
+- `CommunityToolkit.Uwp.*`: WinUI for UWP apps
+- `CommunityToolkit.WinUI.*`: WinUI (Windows App SDK) apps
+- `CommunityToolkit.Uno.*`: Uno Platform (Uno.WinUI) apps
 
 ## Windows Community Toolkit Gallery app
 
