@@ -50,17 +50,17 @@ public abstract class HeaderBehaviorBase : LoadedDependentBehavior<FrameworkElem
     protected Visual? _headerVisual;
 
     /// <inheritdoc/>
-    protected override void OnAssociatedObjectLoaded()
+    protected override void OnAssociatedObjectLoaded(FrameworkElement associatedObject)
     {
         // The animation can't be assigned until the header has a size (e.g. when it starts collapsed), so it is retried on SizeChanged,
         // which also updates it when the size of the header changes
-        AssociatedObject!.SizeChanged += ScrollHeader_SizeChanged;
+        associatedObject.SizeChanged += ScrollHeader_SizeChanged;
 
         AssignAnimation();
     }
 
     /// <inheritdoc/>
-    protected override void OnAssociatedObjectUnloaded()
+    protected override void OnAssociatedObjectUnloaded(FrameworkElement associatedObject)
     {
         RemoveAnimation();
 
