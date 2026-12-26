@@ -149,9 +149,9 @@ private static void ForEachLinkInDocument(ITextDocument document, Action<ITextRa
         }
     }
 
-#if WINAPPSDK
-    internal static bool IsXamlRootAvailable { get; } = Windows.Foundation.Metadata.ApiInformation.IsPropertyPresent("Windows.UI.Xaml.UIElement", "XamlRoot");
+#if WINUI3
+    internal static bool IsXamlRootAvailable => true;
 #else
-    internal static bool IsXamlRootAvailable { get; } = Windows.Foundation.Metadata.ApiInformation.IsPropertyPresent("Microsoft.UI.Xaml.UIElement", "XamlRoot");
+    internal static bool IsXamlRootAvailable { get; } = Windows.Foundation.Metadata.ApiInformation.IsPropertyPresent("Windows.UI.Xaml.UIElement", "XamlRoot");
 #endif
 }
