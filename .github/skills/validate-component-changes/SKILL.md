@@ -14,10 +14,10 @@ Mirrors `.github/workflows/build.yml`; run from the repo root on Windows. Read `
 
 ## 1. Fast loop: one component
 ```powershell
-./tooling/ProjectHeads/GenerateSingleSampleHeads.ps1 -MultiTargets wasdk -winui 3 -componentPath $PWD\components\<Name> -Launch $false -IncludeReferencedProjects
+./tooling/ProjectHeads/GenerateSingleSampleHeads.ps1 -MultiTargets wasdk -winui 3 -componentPath $PWD\components\<Name> -Launch $false
 msbuild.exe components\<Name>\<Name>.slnx /restore -p:Configuration=Release /m
 ```
-Use `-MultiTargets uwp -winui 2` for WinUI 2. Before building, check the output for `Generated solution` and that the `.slnx` lists the expected projects (the message is printed even if a reference failed to resolve). Without `-IncludeReferencedProjects`, sibling components (Extensions, Triggers, ...) are not in the `.slnx` and get built as **Debug**, so the Release warning gate does not apply to them.
+Use `-MultiTargets uwp -winui 2` for WinUI 2. Before building, check the output for `Generated solution` and that the `.slnx` lists the expected projects (the message is printed even if a reference failed to resolve). With `-IncludeReferencedProjects:$false`, sibling components (Extensions, Triggers, ...) are not in the `.slnx` and get built as **Debug**, so the Release warning gate does not apply to them.
 
 Tests, as CI runs them (`Tests.Uwp` for WinUI 2):
 ```powershell
