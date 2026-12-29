@@ -131,7 +131,9 @@ public partial class RichSuggestBox
             return;
         }
 
-        if (token.ToString() != range.Text)
+        // Compare the visible text: RichEdit also returns the hidden HYPERLINK field instruction in Text, Uno doesn't.
+        range.GetText(TextGetOptions.NoHidden, out var visibleText);
+        if ($"\u200B{token.DisplayText}\u200B" != visibleText)
         {
             range.Delete(TextRangeUnit.Story, 0);
             token.Active = false;
