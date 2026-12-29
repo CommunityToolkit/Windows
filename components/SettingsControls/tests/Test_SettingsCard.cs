@@ -6,6 +6,8 @@ using CommunityToolkit.Tooling.TestGen;
 using CommunityToolkit.Tests;
 using CommunityToolkit.WinUI.Controls;
 using System.Windows.Input;
+using Windows.UI;
+using WinRT;
 
 #if WINAPPSDK
 using Microsoft.UI.Xaml.Automation.Provider;
@@ -172,5 +174,43 @@ public partial class SettingsCardTestClass : VisualUITestBase
             ExecuteCount++;
             LastParameter = parameter;
         }
+    }
+
+    [UIThreadTestMethod]
+    public async Task IsEnabledChangedWhileUnloadedTest()
+    {
+        var card = new SettingsCard { Header = "Header", HeaderIcon = new BitmapIcon() };
+
+        await LoadTestContentAsync(card);
+        var enabledLook = GetLook(card);
+
+        card.IsEnabled = false;
+        await CompositionTargetHelper.ExecuteAfterCompositionRenderingAsync(() => { });
+        var disabledLook = GetLook(card);
+
+        Assert.AreNotEqual(enabledLook.HeaderColor, disabledLook.HeaderColor);
+        Assert.AreNotEqual(enabledLook.IconOpacity, disabledLook.IconOpacity);
+
+        await UnloadTestContentAsync(card);
+        card.IsEnabled = true;
+        await LoadTestContentAsync(card);
+
+        Assert.AreEqual(enabledLook, GetLook(card), "Card enabled while unloaded doesn't look enabled.");
+
+        await UnloadTestContentAsync(card);
+        card.IsEnabled = false;
+        await LoadTestContentAsync(card);
+
+        Assert.AreEqual(disabledLook, GetLook(card), "Card disabled while unloaded doesn't look disabled.");
+    }
+
+    [DynamicWindowsRuntimeCast(typeof(ContentPresenter))]
+    [DynamicWindowsRuntimeCast(typeof(SolidColorBrush))]
+    private static (Color HeaderColor, double IconOpacity) GetLook(SettingsCard card)
+    {
+        var header = (ContentPresenter)card.FindDescendant(SettingsCard.HeaderPresenter)!;
+        var icon = card.FindDescendant(SettingsCard.HeaderIconPresenterHolder)!;
+
+        return (((SolidColorBrush)header.Foreground).Color, icon.Opacity);
     }
 }
